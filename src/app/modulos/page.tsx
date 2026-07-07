@@ -6,16 +6,6 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-const moduleLabels = [
-  "Inventario",
-  "POS / Ventas",
-  "CRM",
-  "Compras",
-  "Proyectos",
-  "Facturación",
-  "Reportes"
-] as const;
-
 export const metadata: Metadata = {
   title: "Módulos",
   description:
@@ -26,7 +16,7 @@ export default function ModulesPage() {
   return (
     <>
       <section className="section-space pb-10">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center">
+        <Container className="max-w-4xl">
           <div className="space-y-6">
             <span className="eyebrow">Módulos</span>
             <h1 className="text-balance text-5xl font-semibold tracking-[-0.05em] text-ink sm:text-6xl">
@@ -42,25 +32,6 @@ export default function ModulesPage() {
               <ButtonLink href="/planes" variant="secondary">
                 Ver planes
               </ButtonLink>
-            </div>
-          </div>
-
-          <div className="surface-panel overflow-hidden p-6 sm:p-8">
-            <div className="rounded-[24px] bg-pine p-5 text-white">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-100/80">Capas operativas</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em]">Activa lo que necesitas hoy</h2>
-              <p className="mt-3 text-sm leading-7 text-green-100/80">
-                Cada módulo se conecta con el resto para evitar herramientas sueltas y ampliar control cuando la
-                operación crece.
-              </p>
-            </div>
-
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {moduleLabels.map((item) => (
-                <div key={item} className="rounded-[22px] border border-[color:var(--line)] bg-white/85 px-4 py-4">
-                  <p className="text-sm font-semibold text-ink">{item}</p>
-                </div>
-              ))}
             </div>
           </div>
         </Container>
