@@ -14,3 +14,7 @@ pnpm-debug.log*
 # Local review logs
 .local-review*.log
 .local-review*.err
+
+# Local Codex review logs
+.local-*.log
+.local-*.err
