@@ -33,6 +33,7 @@ const partnerSteps = [
 ];
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/distribuidores" },
   title: "Distribuidores",
   description:
     "Consulta las condiciones del programa de distribuidores de Capella Ops y calcula una comisión de ejemplo."

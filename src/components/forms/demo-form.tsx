@@ -57,6 +57,9 @@ export function DemoForm({ initialPlan, initialPeriod }: { initialPlan: string; 
       }
 
       setSubmitted(true);
+      const plan = catalog.plans.find(item => item.name === form.plan)?.code ?? null;
+      const period = ["Mensual", "Anual"].includes(form.periodo) ? form.periodo : null;
+      window.dispatchEvent(new CustomEvent("capella:demo", { detail: { plan, period } }));
       setForm({ ...initialState, plan: form.plan, periodo: form.periodo });
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "No se pudo enviar la solicitud.");

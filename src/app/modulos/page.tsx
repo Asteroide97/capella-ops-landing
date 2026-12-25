@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/modulos" },
   title: "Módulos",
   description:
     "Conoce los módulos de Capella Ops para inventario, POS, CRM, compras, proyectos y reportes."

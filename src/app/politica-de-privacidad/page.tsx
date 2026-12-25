@@ -54,6 +54,7 @@ const privacySections = [
 ] as const;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/politica-de-privacidad" },
   title: "Política de privacidad",
   description:
     "Consulta la Política de Privacidad completa de Capella Ops sobre tratamiento de datos, seguridad, cookies, transferencias y derechos del usuario."
@@ -65,7 +66,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Legal"
       title="Política de Privacidad"
       description="Esta página contiene el texto completo aplicable al tratamiento de datos personales relacionado con Capella Ops."
-      lastUpdated="24 de diciembre de 2026"
+      lastUpdated="25 de diciembre de 2026"
       tableOfContents={privacySections}
     >
       <p>
@@ -253,10 +254,12 @@ export default function PrivacyPolicyPage() {
         pueden desactivarse.
       </p>
 
-      <h3>Cookies analíticas</h3>
+      <h3>Medición de la web comercial</h3>
       <p>
-        Nos ayudan a entender cómo se usa el sitio (páginas visitadas, tiempo de sesión, rutas de navegación) para
-        mejorar nuestro producto. Recopilan datos de forma agregada o pseudonimizada.
+        Medimos las páginas vistas, los clics hacia el registro y las solicitudes de demo aceptadas por el servicio
+        de correo. Estos eventos incluyen fecha, ruta y, para las demos, plan y periodo si se eligieron.
+        No usamos cookies para esta medición ni incluimos datos de contacto en los eventos.
+        El alojamiento puede generar registros técnicos de las solicitudes.
       </p>
 
       <h3>Cookies de preferencias</h3>

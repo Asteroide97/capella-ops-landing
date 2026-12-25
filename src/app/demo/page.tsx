@@ -6,6 +6,7 @@ import { DemoForm } from "@/components/forms/demo-form";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/demo" },
   title: "Solicitar demo",
   description:
     "Solicita una demo de Capella Ops y comparte qué necesitas ordenar en inventario, ventas, compras, clientes o proyectos."

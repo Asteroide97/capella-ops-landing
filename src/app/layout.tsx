@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 
+import { Visit } from "@/components/sections/visit";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 
@@ -63,6 +64,7 @@ export default function RootLayout({
       <body className={`${bodyFont.variable} ${displayFont.variable}`}>
         <div className="relative min-h-screen">
           <div className="absolute inset-x-0 top-0 -z-10 h-[540px] bg-[radial-gradient(circle_at_center,_rgba(27,138,90,0.18),_transparent_56%)]" />
+          <Visit />
           <Navbar />
           <main>{children}</main>
           <Footer />

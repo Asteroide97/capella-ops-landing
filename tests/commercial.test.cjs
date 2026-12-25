@@ -327,3 +327,49 @@ test("La calculadora de distribuidores usa cada mensualidad y el número de clie
     }
   }
 });
+
+test("Los eventos públicos solo aceptan vistas y clics de rutas permitidas",async t=>{
+ const { POST: receive } = load("@/app/api/metrics/route");
+ const lines=[];
+ t.mock.method(console,"info",s=>lines.push(s));
+ const send=(event,route,origin="https://www.capellaops.com")=>receive(new Request(
+   "https://www.capellaops.com/api/metrics?"+new URLSearchParams({event,path:route,extra:"private"}),{method:"POST",headers:{origin}}));
+ assert.equal((await send("demo_accepted","/demo")).status,400);
+ assert.equal((await send("view","/private")).status,400);
+ assert.equal((await send("view","/demo","https://example.invalid")).status,403);
+ assert.equal((await send("register_click","/planes")).status,204);
+ assert.equal((await send("view","/")).status,204);
+ assert.equal(lines.length,2);
+ assert.ok(!lines.join("").includes("private"));
+});
+test("Solo una demo aceptada genera conversión y nunca contiene datos de contacto",async t=>{
+ const lines=[];
+ t.mock.method(console,"info",s=>lines.push(s));
+ mailError={message:"test"};
+ try {assert.equal((await post(example)).status,500);} finally {mailError=null;}
+ assert.equal((await post({})).status,400);
+ assert.equal(lines.length,0);
+ assert.equal((await post({...example,plan:"Pro",periodo:"Anual"})).status,200);
+ assert.equal(lines.length,1);
+ assert.match(lines[0],/^capella_r11\|[a-f0-9-]{36}\|[\dT:.Z-]+\|demo_accepted\|\/demo\|pro\|anual$/);
+});
+if(process.env.CAPELLA_CHECK_BUILD==="1")test("HTML de producción conserva Bing, canonicals, precios USD y redirecciones",()=>{
+ const dir=path.resolve(root,"../.next/server/app");
+ const read=page=>fs.readFileSync(path.join(dir,page+".html"),"utf8");
+ assert.match(read("index"),/<meta name="msvalidate.01" content="[A-F0-9]{32}"/);
+ for(const name of ["index","planes","modulos","producto","distribuidores","politica-de-privacidad","terminos-de-servicio"]){
+  const link=read(name).match(/<link rel="canonical" href="([^"]+)"/);
+  assert.equal(new URL(link[1]).href,"https://www.capellaops.com/"+(name==="index"?"":name));
+ }
+ const app=JSON.parse(read("planes").match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+ assert.equal(app["@type"],"SoftwareApplication");
+ assert.deepEqual(app.offers.map(o=>o.price),["14.99","152.90","24.99","254.90","39.99","407.90"]);
+ app.offers.forEach((o,i)=>{
+  assert.equal(o.priceCurrency,"USD");
+  assert.equal(o.priceSpecification.price,o.price);
+  assert.equal(o.priceSpecification.billingDuration.value,i%2?12:1);
+  assert.ok(o.priceSpecification.valueAddedTaxIncluded);
+ });
+ const {redirects}=require("../.next/routes-manifest.json");
+ for(const url of ["/home","/Home"])assert.ok(redirects.some(r=>new RegExp(r.regex).test(url)&&r.statusCode===308&&r.destination==="/"));
+});

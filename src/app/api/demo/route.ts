@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { metric } from "@/lib/metrics";
 import { Resend } from "resend";
 
 import {
@@ -78,6 +79,7 @@ export async function POST(request: Request) {
       );
     }
 
+    metric("demo_accepted", "/demo", payload.plan, payload.periodo);
     return NextResponse.json(
       {
         message: "Lead enviado correctamente."

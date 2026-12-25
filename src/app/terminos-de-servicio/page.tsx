@@ -68,6 +68,7 @@ const termsSections = [
 ] as const;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terminos-de-servicio" },
   title: "Términos de servicio",
   description:
     "Consulta los Términos de Servicio completos de Capella Ops sobre uso de la plataforma, planes, pagos, limitaciones, propiedad intelectual y jurisdicción."

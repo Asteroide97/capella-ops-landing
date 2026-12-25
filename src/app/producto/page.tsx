@@ -32,6 +32,7 @@ const productLayers = [
 ] as const;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/producto" },
   title: "Producto",
   description:
     "Sistema operativo para controlar inventario, ventas, clientes, compras, proyectos y reportes desde una sola plataforma."
