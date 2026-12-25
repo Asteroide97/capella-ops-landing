@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { moduleCatalog, modulePlans } from "@/lib/site";
+import { moduleCatalog } from "@/lib/site";
+import { PlanComparison } from "@/components/sections/plan-comparison";
 import { ModuleCard } from "@/components/marketing/module-card";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -9,7 +10,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export const metadata: Metadata = {
   title: "Módulos",
   description:
-    "Conoce los módulos de Capella Ops para inventario, POS, CRM, compras, proyectos, facturación y reportes."
+    "Conoce los módulos de Capella Ops para inventario, POS, CRM, compras, proyectos y reportes."
 };
 
 export default function ModulesPage() {
@@ -41,8 +42,8 @@ export default function ModulesPage() {
         <Container className="space-y-10">
           <SectionHeading
             eyebrow="Cobertura funcional"
-            title="Cada módulo explica una parte concreta del control operativo."
-            description="La idea no es sumar herramientas por separado, sino cubrir inventario, ventas, clientes y ejecución con piezas conectadas."
+            title="Qué puedes hacer con cada módulo"
+            description="Revisa las tareas de tu equipo y el plan que las incluye."
             align="center"
           />
 
@@ -56,47 +57,7 @@ export default function ModulesPage() {
 
       <section className="section-space pt-0">
         <Container className="space-y-10">
-          <SectionHeading
-            eyebrow="Módulos por plan"
-            title="La cobertura cambia por etapa operativa y profundidad del control."
-            description="Cada plan amplía la capacidad del sistema manteniendo la lógica comercial actual de Capella Ops."
-            align="center"
-          />
-
-          <div className="grid gap-5 xl:grid-cols-3">
-            {modulePlans.map((plan, index) => (
-              <article
-                key={plan.name}
-                className={`rounded-[26px] border p-6 ${
-                  index === 1
-                    ? "border-green-700/20 bg-pine text-white"
-                    : "border-[color:var(--line)] bg-white/85"
-                }`}
-              >
-                <p
-                  className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-                    index === 1 ? "text-green-100/80" : "text-green-700"
-                  }`}
-                >
-                  Plan {plan.name}
-                </p>
-                <ul className="mt-5 space-y-3">
-                  {plan.items.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span
-                        className={`mt-2 h-2 w-2 shrink-0 rounded-full ${
-                          index === 1 ? "bg-green-300" : "bg-green-600"
-                        }`}
-                      />
-                      <span className={`text-sm leading-7 ${index === 1 ? "text-green-50" : "text-slate-700"}`}>
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+          <PlanComparison />
         </Container>
       </section>
 

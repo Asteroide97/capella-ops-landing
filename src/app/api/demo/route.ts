@@ -23,6 +23,13 @@ export async function POST(request: Request) {
     );
   }
 
+  if (rawPayload && typeof rawPayload === "object" &&
+      ["telefono", "plan", "periodo", "mensaje"].some(key =>
+        Object.hasOwn(rawPayload, key) && typeof Reflect.get(rawPayload, key) !== "string"
+      )) {
+    return NextResponse.json({ error: "Revisa el formato de los campos opcionales." }, { status: 400 });
+  }
+
   const payload = parseDemoLeadPayload(rawPayload);
   const validation = validateDemoLeadPayload(payload);
 

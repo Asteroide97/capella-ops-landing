@@ -3,9 +3,9 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 
 const heroHighlights = [
-  ["Operación unificada", "Inventario, ventas y seguimiento en el mismo flujo."],
-  ["Listo para crecer", "Módulos configurables según el ritmo del negocio."],
-  ["Control visible", "Decisiones con reportes y alertas sobre la mesa."]
+  ["Compras e inventario", "Recibe pedidos y revisa existencias por almacén."],
+  ["Permisos por rol", "Define quién puede vender o recibir material."],
+  ["Historial de movimientos", "Consulta las entradas y salidas de cada material."]
 ] as const;
 
 export function Hero() {
@@ -15,14 +15,13 @@ export function Hero() {
         <div className="grid gap-8 lg:grid-cols-[minmax(380px,0.95fr)_minmax(540px,1.05fr)] lg:items-start lg:gap-10 xl:gap-12">
           <div className="space-y-6 lg:max-w-[39rem] lg:space-y-7">
             <div className="space-y-4">
-              <span className="eyebrow">Command center para negocios</span>
+              <span className="eyebrow">Gestión para negocios</span>
               <p className="text-sm font-semibold uppercase tracking-[0.32em] text-green-700">Capella Ops</p>
               <h1 className="text-balance max-w-3xl text-5xl font-semibold tracking-[-0.06em] text-ink sm:text-6xl lg:text-[4rem] lg:leading-[0.96] xl:text-[4.35rem]">
-                El sistema operativo para controlar inventario, ventas y operaciones
+                Controla tu inventario y las ventas de tu negocio
               </h1>
               <p className="max-w-2xl text-balance text-lg leading-8 text-slate-700 sm:text-xl">
-                Unifica inventario, POS, clientes, compras, proyectos y reportes en una sola plataforma diseñada para
-                negocios que necesitan orden, visibilidad y control.
+                Consulta qué tienes en almacén y qué necesitas reponer. Elige Pro para vender en mostrador o Total para gestionar también clientes y proyectos.
               </p>
             </div>
 

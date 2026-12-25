@@ -1,0 +1,20 @@
+# Capella Ops
+
+> Software de gestión para negocios en México. Permite controlar existencias por almacén, gestionar compras y, según el plan, registrar ventas y dar seguimiento a clientes y proyectos.
+
+## Información oficial
+
+- [Producto](https://www.capellaops.com/producto): descripción de la plataforma.
+- [Módulos](https://www.capellaops.com/modulos): inventario, punto de venta, CRM y proyectos.
+- [Planes](https://www.capellaops.com/planes): precios en pesos mexicanos y límites por plan.
+- [Solicitar una demostración](https://www.capellaops.com/demo): contacto con un asesor.
+- [Descripción ampliada](https://www.capellaops.com/llms-full.txt): funciones, límites y ejemplos de uso.
+
+## Disponibilidad
+
+La prueba gratuita dura 15 días. La contratación se gestiona con un asesor.
+
+## Documentos legales
+
+- [Política de privacidad](https://www.capellaops.com/politica-de-privacidad)
+- [Términos de servicio](https://www.capellaops.com/terminos-de-servicio)

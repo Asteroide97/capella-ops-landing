@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { moduleCatalog } from "@/lib/site";
 import { DistributorCalculator } from "@/components/marketing/distributor-calculator";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -9,9 +10,9 @@ const whatsappUrl =
   "https://wa.me/528130822452?text=Hola,%20quiero%20ser%20distribuidor%20de%20Capella%20Ops";
 
 const partnerBullets = [
-  "Sin inversión inicial",
-  "Ingresos recurrentes por clientes activos",
-  "Producto SaaS listo para vender",
+  "Condiciones por convenio",
+  "Comisiones según convenio",
+  "Demostraciones por tipo de negocio",
   "Soporte comercial y técnico",
   "Ideal para consultores, agencias e implementadores"
 ];
@@ -31,20 +32,10 @@ const partnerSteps = [
   }
 ];
 
-const modulesForPartners = [
-  "Inventario",
-  "POS",
-  "CRM",
-  "Compras",
-  "Gestión de proyectos",
-  "Facturación configurable",
-  "Reportes"
-];
-
 export const metadata: Metadata = {
   title: "Distribuidores",
   description:
-    "Conviértete en distribuidor de Capella Ops y genera ingresos recurrentes ofreciendo una plataforma B2B para inventario, ventas, clientes y proyectos."
+    "Consulta las condiciones del programa de distribuidores de Capella Ops y calcula una comisión de ejemplo."
 };
 
 export default function DistributorsPage() {
@@ -87,12 +78,12 @@ export default function DistributorsPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-100/80">Comisión sugerida</p>
                 <p className="mt-3 text-4xl font-semibold tracking-[-0.05em] text-white">30%</p>
                 <p className="mt-3 text-sm leading-7 text-green-100/80">
-                  Sobre la mensualidad del cliente durante los primeros 12 meses como referencia comercial editable.
+                  Ejemplo sobre la mensualidad durante los primeros 12 meses. La comisión depende del convenio firmado.
                 </p>
               </div>
               <div className="rounded-[24px] border border-[color:var(--line)] bg-white/85 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-700">Sin inversión inicial</p>
-                <p className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-ink">Listo para vender</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-700">Condiciones por convenio</p>
+                <p className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-ink">Apoyo en ventas</p>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
                   Puedes entrar al programa, usar la demo y apoyarte en materiales comerciales sin desarrollar un
                   producto propio.
@@ -122,7 +113,7 @@ export default function DistributorsPage() {
           <SectionHeading
             eyebrow="Ingresos estimados"
             title="¿Cuánto puedes ganar?"
-            description="La referencia comercial es simple: comisión sugerida de 30% y un ingreso recurrente ligado a clientes activos."
+            description="Calcula un ejemplo de ingresos por clientes activos. La comisión final se acuerda por convenio."
             align="center"
           />
           <DistributorCalculator />
@@ -134,7 +125,7 @@ export default function DistributorsPage() {
           <SectionHeading
             eyebrow="Cómo funciona"
             title="Tres pasos para entrar al programa y empezar a vender."
-            description="El flujo comercial está pensado para ser corto: registro, presentación y comisión por clientes activos."
+            description="Solicita tu registro, presenta la plataforma y recibe la comisión acordada por los clientes activos."
             align="center"
           />
           <div className="grid gap-5 xl:grid-cols-3">
@@ -153,17 +144,17 @@ export default function DistributorsPage() {
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
           <SectionHeading
             eyebrow="Qué vendes"
-            title="Una plataforma comercializable con módulos claros y casos de uso directos."
-            description="Capella Ops se presenta como una solución operativa para negocios que necesitan más control en inventario, ventas, clientes y ejecución."
+            title="Qué incluye cada plan para tus clientes"
+            description="Todos los planes incluyen inventario y compras. Pro y Total permiten vender en mostrador. Total añade CRM y proyectos."
           />
 
           <div className="surface-panel p-6 sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
-              {modulesForPartners.map((module) => (
-                <div key={module} className="rounded-[22px] border border-[color:var(--line)] bg-white/85 px-4 py-4">
-                  <p className="text-sm font-semibold text-ink">{module}</p>
+              {moduleCatalog.map((module) => (
+                <div key={module.title} className="rounded-[22px] border border-[color:var(--line)] bg-white/85 px-4 py-4">
+                  <p className="text-sm font-semibold text-ink">{module.title}</p>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
-                    Módulo comercializable dentro de una propuesta operativa más completa.
+                    {module.status} · {module.description}
                   </p>
                 </div>
               ))}

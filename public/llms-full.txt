@@ -1,0 +1,50 @@
+# Capella Ops para negocios en México
+
+Capella Ops es una plataforma web para administrar inventario, compras y ventas. El plan Total también incorpora gestión comercial y de proyectos. La página pública es https://www.capellaops.com/ y el acceso para usuarios es https://app.capellaops.com/.
+
+## ¿Cuánto cuesta Capella Ops?
+
+Precios en MXN con IVA incluido. El precio anual incluye el 15 % de descuento sobre doce mensualidades y se redondea al peso más cercano. El propietario cuenta como usuario.
+
+### Básico
+
+$299 MXN al mes o $3,050 MXN al año. Incluye 2 usuarios y 1 almacén.
+
+- Entradas, salidas y ajustes.
+- Kardex y alertas de existencias.
+- Proveedores y órdenes de compra.
+
+### Pro
+
+$499 MXN al mes o $5,090 MXN al año. Incluye 3 usuarios y 3 almacenes.
+
+- Todo lo incluido en Básico.
+- Punto de venta y tickets.
+- Turnos de caja e historial de ventas.
+
+### Total
+
+$799 MXN al mes o $8,150 MXN al año. Incluye 4 usuarios y varios almacenes. Si necesitas más de tres, consulta la capacidad con un asesor.
+
+- Todo lo incluido en Pro.
+- CRM, oportunidades y cotizaciones.
+- Cronogramas y avance de proyectos.
+
+## ¿Qué puede hacer cada empleado?
+
+El propietario y los administradores gestionan al equipo según sus permisos. Los roles operativos con acceso por almacén son Usuario, Almacenista, Cajero, Comprador y Supervisor. Las funciones disponibles dependen del plan y de los almacenes autorizados.
+
+- Un almacenista consulta existencias, solicita materiales y recibe órdenes de compra emitidas en los almacenes asignados.
+- En Pro y Total, un usuario puede consultar existencias y vender a precio de catálogo. Un cajero registra ventas en un turno abierto y consulta tickets.
+- En Total, el ejecutivo comercial gestiona clientes, oportunidades y cotizaciones. El gerente de proyectos organiza fechas, tareas y avances.
+
+## ¿Cómo se contrata?
+
+La prueba gratuita dura 15 días desde la verificación del teléfono por SMS. Para conocer las condiciones de contratación y elegir un plan, solicita una demostración con un asesor en https://www.capellaops.com/demo.
+
+## Referencias oficiales
+
+- https://www.capellaops.com/planes
+- https://www.capellaops.com/modulos
+- https://www.capellaops.com/terminos-de-servicio
+- https://www.capellaops.com/politica-de-privacidad

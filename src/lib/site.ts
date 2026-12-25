@@ -18,55 +18,10 @@ export const painPoints = [
   "Inventario llevado en hojas separadas, sin historial ni alertas de movimiento.",
   "Ventas registradas en distintos puntos y sin una foto clara del día.",
   "Seguimiento comercial que depende de WhatsApp, notas sueltas o memoria del equipo.",
-  "Compras, proyectos y cobranza operando sin un flujo compartido ni trazabilidad."
+  "Compras, proyectos y ventas operando sin un flujo compartido ni trazabilidad."
 ];
 
-export const modules = [
-  {
-    title: "Inventario",
-    status: "Trazabilidad en tiempo real",
-    description:
-      "Entradas, salidas, alertas y disponibilidad centralizada para operar con menos quiebres y menos reprocesos.",
-    bullets: ["Stock por sucursal", "Alertas de mínimos", "Movimientos auditables"]
-  },
-  {
-    title: "POS / Ventas",
-    status: "Operación diaria",
-    description:
-      "Registra ventas, visibilidad de tickets y desempeño del día con un punto de venta alineado a inventario y clientes.",
-    bullets: ["Cierres por turno", "Venta conectada al stock", "Indicadores diarios"]
-  },
-  {
-    title: "CRM",
-    status: "Seguimiento comercial",
-    description:
-      "Centraliza clientes, oportunidades, cobranza y contexto comercial sin dispersión entre canales.",
-    bullets: ["Pipeline y seguimiento", "Cobranza visible", "Historial por cliente"]
-  },
-  {
-    title: "Compras",
-    status: "Abastecimiento controlado",
-    description:
-      "Planea reposiciones con información útil, aprobaciones claras y entradas consistentes al inventario.",
-    bullets: ["Solicitudes internas", "Recepción vinculada", "Mejor control de proveedores"]
-  },
-  {
-    title: "Proyectos",
-    status: "Coordinación operativa",
-    description:
-      "Asigna tareas, hitos y responsables para que operaciones comerciales y proyectos compartan el mismo tablero.",
-    bullets: ["Estados claros", "Responsables visibles", "Avance por entregable"]
-  },
-  {
-    title: "Facturación",
-    status: "Configurable / próximamente",
-    description:
-      "Módulo pensado para integrarse al flujo operativo con una capa configurable según el modelo del negocio.",
-    bullets: ["Preparado para crecer", "Control documental", "Evolución por etapas"]
-  }
-] as const;
-
-export const flowSteps = ["Compra", "Inventario", "Venta", "Cliente", "Cobranza", "Reporte"];
+export const flowSteps = ["Compra", "Inventario", "Venta", "Cliente", "Seguimiento", "Reporte"];
 
 export const productProblems = [
   {
@@ -109,8 +64,8 @@ export const productDifferentiators = [
     description: "Compras, inventario, ventas, clientes y reportes comparten el mismo criterio operativo."
   },
   {
-    title: "Módulos configurables",
-    description: "La plataforma crece por capas para activar solo lo que la operación realmente necesita."
+    title: "Módulos por plan",
+    description: "El plan contratado determina los módulos disponibles."
   },
   {
     title: "Usuarios y roles",
@@ -129,124 +84,40 @@ export const productDifferentiators = [
 export const moduleCatalog = [
   {
     title: "Inventario",
-    status: "Control central",
-    description: "Controla el stock con movimientos auditables y visibilidad real por sucursal o frente operativo.",
+    status: "Todos los planes",
+    description: "Consulta existencias por almacén y revisa el historial de movimientos.",
     bullets: ["Entradas, salidas y ajustes", "Kardex y movimientos", "Alertas de stock"]
   },
   {
     title: "POS / Ventas",
-    status: "Operación comercial",
-    description: "Registra ventas con relación directa a inventario, productos y contexto de cliente.",
-    bullets: ["Registro de ventas", "Productos y ventas ilimitados", "Relación con clientes e inventario"]
+    status: "Pro y Total",
+    description: "Registra ventas de mostrador en un turno abierto y consulta los tickets.",
+    bullets: ["Registro de ventas", "Tickets y turnos de caja", "Historial de ventas"]
   },
   {
     title: "CRM",
-    status: "Seguimiento comercial",
+    status: "Total",
     description: "Centraliza clientes, oportunidades y acciones pendientes para no perder continuidad comercial.",
-    bullets: ["Seguimiento comercial", "Clientes y oportunidades", "Cobranza y seguimiento"]
+    bullets: ["Seguimiento comercial", "Clientes y oportunidades", "Actividades y cotizaciones"]
   },
   {
     title: "Compras",
-    status: "Abastecimiento",
+    status: "Todos los planes",
     description: "Ordena reposiciones, recepciones y control de proveedores dentro del mismo flujo operativo.",
     bullets: ["Órdenes de compra", "Recepción de inventario", "Control de proveedores"]
   },
   {
     title: "Proyectos",
-    status: "Ejecución",
-    description: "Da seguimiento a tareas, avances y entregables con mejor coordinación entre operación y cliente.",
-    bullets: ["Seguimiento operativo", "Tareas y avances", "Relación con clientes y entregas"]
+    status: "Total",
+    description: "Organiza tareas por proyecto y revisa sus fechas y avances.",
+    bullets: ["Seguimiento operativo", "Tareas y avances", "Cronograma del proyecto"]
   },
   {
-    title: "Facturación",
-    status: "Configurable",
-    description: "Se adapta a la etapa comercial del negocio y a la cobertura activada en cada plan.",
-    bullets: ["Facturación configurable", "Básico: 20 facturas al mes", "Pro: 50 facturas al mes / Total: ilimitadas"]
-  },
-  {
-    title: "Reportes",
-    status: "Visibilidad",
-    description: "Convierte la operación diaria en información útil para revisar desempeño y tomar decisiones.",
-    bullets: ["Reportes operativos", "Visibilidad por módulo", "Decisiones con datos"]
+    title: "Reportes de ventas",
+    status: "Pro y Total",
+    description: "Consulta la actividad del punto de venta según tus permisos.",
+    bullets: ["Ventas registradas", "Turnos de caja", "Consulta de tickets"]
   }
 ] as const;
 
-export const modulePlans = [
-  {
-    name: "Básico",
-    items: [
-      "Inventario, alertas y kardex",
-      "Reportes básicos",
-      "Productos y ventas ilimitados",
-      "20 facturas al mes"
-    ]
-  },
-  {
-    name: "Pro",
-    items: [
-      "Todo lo del Básico",
-      "POS, clientes y compras",
-      "Reportes operativos",
-      "50 facturas al mes"
-    ]
-  },
-  {
-    name: "Total",
-    items: [
-      "Todo lo del Pro",
-      "CRM, proyectos y cobranza",
-      "Cuentas por pagar y automatizaciones",
-      "Facturas ilimitadas"
-    ]
-  }
-] as const;
-
-export const pricingPlans = [
-  {
-    name: "Básico",
-    monthlyPrice: 299,
-    highlighted: false,
-    includedUsers: "Hasta 2 usuarios incluidos",
-    extraUsers: "Productos y ventas ilimitados",
-    description: "La base para ordenar inventario y operación diaria con cobertura comercial esencial.",
-    features: [
-      "Hasta 2 usuarios incluidos",
-      "Productos y ventas ilimitados",
-      "20 facturas al mes"
-    ]
-  },
-  {
-    name: "Pro",
-    monthlyPrice: 499,
-    highlighted: true,
-    includedUsers: "3 usuarios incluidos",
-    extraUsers: "Usuarios adicionales disponibles con costo adicional",
-    description:
-      "El plan comercial más balanceado para operaciones que ya necesitan más usuarios y mayor capacidad de facturación.",
-    features: [
-      "3 usuarios incluidos",
-      "Usuarios adicionales disponibles con costo adicional",
-      "Productos y ventas ilimitados",
-      "50 facturas al mes"
-    ]
-  },
-  {
-    name: "Total",
-    monthlyPrice: 799,
-    highlighted: false,
-    includedUsers: "4 usuarios incluidos",
-    extraUsers: "Usuarios adicionales disponibles con costo adicional",
-    description: "La capa completa para equipos que necesitan crecer sin límite práctico en facturación mensual.",
-    features: [
-      "4 usuarios incluidos",
-      "Usuarios adicionales disponibles con costo adicional",
-      "Productos y ventas ilimitados",
-      "Facturas ilimitadas"
-    ]
-  }
-] as const;
-
-export const pricingPeriodCopy = {
-  monthly: "Facturación mensual",
-  yearly: "Facturación anual con 15% de descuento"
-};
+export const modules = moduleCatalog;

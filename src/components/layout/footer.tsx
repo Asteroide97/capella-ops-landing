@@ -13,8 +13,7 @@ export function Footer() {
             Sistema operativo para inventario, ventas y control operativo.
           </p>
           <p className="text-sm text-slate-600">
-            Landing comercial independiente del portal interno, con programa de distribuidores y rutas legales listas
-            para acompañar la operación comercial.
+            Compara los planes o solicita una demostración para conocer las herramientas que necesita tu negocio.
           </p>
         </div>
 

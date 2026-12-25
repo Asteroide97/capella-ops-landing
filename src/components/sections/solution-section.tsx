@@ -9,15 +9,15 @@ export function SolutionSection() {
           <SectionHeading
             eyebrow="La solución"
             title="Capella Ops centraliza la operación para que el negocio se mueva con un solo criterio."
-            description="Más que un tablero bonito, la propuesta es un sistema operativo empresarial: módulos conectados, rutas claras y contexto compartido entre compras, inventario, ventas, clientes y seguimiento."
+            description="Recibe pedidos, consulta existencias y revisa los movimientos de cada almacén."
           />
 
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Una sola fuente de verdad", "Los equipos trabajan sobre el mismo flujo operativo, sin duplicar información."],
-              ["Control con contexto", "Cada movimiento importa: de dónde salió, a quién impacta y qué sigue después."],
-              ["Escalable por módulos", "Activa y acomoda capacidades según el nivel de operación del negocio."],
-              ["Más visibilidad ejecutiva", "Reportes y alertas ayudan a decidir más rápido, con menos intuición y más señal."]
+              ["Acceso por almacén", "Asigna a cada empleado los almacenes en los que puede operar."],
+              ["Historial de movimientos", "Consulta las entradas y salidas de cada material en el kardex."],
+              ["Ventas en mostrador", "En Pro y Total puedes registrar ventas y revisar los turnos de caja."],
+              ["Seguimiento comercial", "En Total puedes registrar oportunidades y preparar cotizaciones."]
             ].map(([title, detail], index) => (
               <div
                 key={title}

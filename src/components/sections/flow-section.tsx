@@ -8,8 +8,8 @@ export function FlowSection() {
       <Container className="space-y-10">
         <SectionHeading
           eyebrow="Flujo operativo"
-          title="Compra → Inventario → Venta → Cliente → Cobranza → Reporte"
-          description="La lógica del negocio se entiende mejor cuando los procesos están conectados. Capella Ops permite visualizar esa cadena completa, sin saltar entre herramientas."
+          title="Compra → Inventario → Venta → Cliente → Seguimiento → Reporte"
+          description="Ejemplo de trabajo con el plan Total. Cada paso se registra en su módulo según los permisos del equipo."
           align="center"
         />
 
@@ -23,12 +23,12 @@ export function FlowSection() {
                   </span>
                   <h3 className="text-2xl">{step}</h3>
                   <p className="text-sm leading-6 text-slate-600">
-                    {index === 0 && "Arranca el abastecimiento con criterio y aprobación visible."}
-                    {index === 1 && "Stock, movimientos y disponibilidad pasan a ser compartidos."}
-                    {index === 2 && "La venta ocurre con contexto del inventario y del rendimiento."}
-                    {index === 3 && "Cada interacción queda ligada al historial comercial."}
-                    {index === 4 && "Los pendientes dejan de esconderse entre mensajes sueltos."}
-                    {index === 5 && "La operación se convierte en información accionable."}
+                    {index === 0 && "Emite una orden de compra al proveedor."}
+                    {index === 1 && "Recibe los materiales y revisa las existencias."}
+                    {index === 2 && "Registra una venta en un turno de caja abierto."}
+                    {index === 3 && "Consulta la ficha del cliente en el CRM."}
+                    {index === 4 && "Prepara una cotización para una oportunidad."}
+                    {index === 5 && "Revisa las ventas del periodo."}
                   </p>
                 </div>
 

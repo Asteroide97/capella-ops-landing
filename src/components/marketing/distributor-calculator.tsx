@@ -2,12 +2,9 @@
 
 import { useMemo, useState } from "react";
 
-const planOptions = [
-  { name: "Básico", monthlyPrice: 299 },
-  { name: "Pro", monthlyPrice: 499 },
-  { name: "Total", monthlyPrice: 799 }
-] as const;
+import catalog from "@/lib/commercial.json";
 
+const planOptions = catalog.plans;
 const commissionRate = 0.3;
 
 function formatCurrency(value: number) {
@@ -31,14 +28,13 @@ export function DistributorCalculator() {
     <div className="surface-panel overflow-hidden p-6 sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-700">Calculadora visual</p>
-          <h3 className="text-3xl font-semibold tracking-[-0.04em] text-ink">¿Cuánto puedes ganar?</h3>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-700">Simulador de comisiones</p>
+          <h3 className="text-3xl font-semibold tracking-[-0.04em] text-ink">Elige un plan y el número de clientes</h3>
           <p className="text-sm leading-7 text-slate-700">
-            Comisión sugerida de referencia: 30% sobre la mensualidad del cliente durante los primeros 12 meses.
+            El ejemplo usa una comisión del 30 % sobre la mensualidad durante los primeros 12 meses.
           </p>
           <p className="text-sm leading-7 text-slate-500">
-            La comisión final puede variar según convenio comercial. Los ejemplos son estimados, antes de IVA y sujetos
-            a aprobación.
+            Este cálculo usa el precio mensual publicado. La base, los impuestos y la comisión final se definen en el convenio.
           </p>
         </div>
 
@@ -91,25 +87,13 @@ export function DistributorCalculator() {
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">
-        <div className="rounded-[22px] border border-[color:var(--line)] bg-white/85 p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-700">Básico</p>
-          <p className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-ink">{formatCurrency(299 * commissionRate)}</p>
-          <p className="mt-2 text-sm leading-6 text-slate-600">30% de $299 MXN al mes por cliente.</p>
-        </div>
-        <div className="rounded-[22px] border border-[color:var(--line)] bg-white/85 p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-700">Pro</p>
-          <p className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-ink">{formatCurrency(499 * commissionRate)}</p>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            10 clientes en Pro: {formatCurrency(10 * 499 * commissionRate)} al mes.
-          </p>
-        </div>
-        <div className="rounded-[22px] border border-[color:var(--line)] bg-white/85 p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-700">Total</p>
-          <p className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-ink">{formatCurrency(799 * commissionRate)}</p>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            25 clientes en Total: {formatCurrency(25 * 799 * commissionRate)} al mes.
-          </p>
-        </div>
+        {planOptions.map(plan => (
+          <div key={plan.code} className="rounded-[22px] border border-[color:var(--line)] bg-white/85 p-4">
+            <p className="text-sm font-semibold text-green-700">{plan.name}</p>
+            <p className="mt-3 text-2xl font-semibold text-ink">{formatCurrency(plan.monthlyPrice * commissionRate)}</p>
+            <p className="mt-2 text-sm text-slate-600">Ejemplo por cliente con mensualidad de {formatCurrency(plan.monthlyPrice)} MXN.</p>
+          </div>
+        ))}
       </div>
     </div>
   );

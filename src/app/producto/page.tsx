@@ -27,8 +27,8 @@ const productSignals = [
 
 const productLayers = [
   "Inventario y stock auditables",
-  "Ventas ligadas a clientes y productos",
-  "Compras, proyectos y reportes conectados"
+  "Ventas y tickets en Pro y Total",
+  "CRM y proyectos en Total"
 ] as const;
 
 export const metadata: Metadata = {
@@ -136,8 +136,8 @@ export default function ProductPage() {
         <Container className="space-y-10">
           <SectionHeading
             eyebrow="Cómo funciona"
-            title="Compra → Inventario → Venta → Cliente → Cobranza → Reporte"
-            description="Capella Ops conecta la cadena operativa para que cada etapa alimente a la siguiente con mejor contexto."
+            title="Compra → Inventario → Venta → Cliente → Seguimiento → Reporte"
+            description="Este ejemplo reúne funciones del plan Total. Consulta la comparación de planes para ver qué incluye cada uno."
             align="center"
           />
 

@@ -9,8 +9,8 @@ export function ModulesSection() {
       <Container className="space-y-10">
         <SectionHeading
           eyebrow="Módulos"
-          title="Cada módulo responde a una capa real de la operación."
-          description="Capella Ops se diseña para que cada área tenga claridad sin perder el hilo del negocio completo. La experiencia comercial muestra piezas conectadas, no herramientas sueltas."
+          title="¿Qué puedes hacer en cada plan?"
+          description="Todos los planes incluyen compras e inventario. Compara las funciones adicionales de Pro y Total."
           align="center"
         />
 

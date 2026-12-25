@@ -1,3 +1,5 @@
+import catalog from "@/lib/commercial.json";
+import { portalUrl } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 
@@ -10,16 +12,16 @@ export function CTASection() {
             <div className="space-y-4">
               <span className="eyebrow">Siguiente paso</span>
               <h2 className="text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl">
-                Si tu operación ya creció, también debe crecer la forma de controlarla.
+                Prueba Capella Ops con tu equipo
               </h2>
               <p className="max-w-2xl text-lg leading-8 text-slate-700">
-                Agenda una demo, revisa planes y empieza una prueba gratis de 15 días para evaluar cómo se vería
-                tu operación dentro de Capella Ops.
+                Elige el plan que quieras probar. Los {catalog.trialDays} días gratuitos comienzan al verificar tu teléfono por SMS.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <ButtonLink href="/demo">Cotizar expansión</ButtonLink>
+              <ButtonLink href={portalUrl + "/registro"}>Crear empresa</ButtonLink>
+              <ButtonLink href="/demo" variant="secondary">Solicitar demo</ButtonLink>
               <ButtonLink href="/planes" variant="secondary">
                 Ver planes
               </ButtonLink>

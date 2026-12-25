@@ -1,3 +1,6 @@
+import catalog from "./commercial.json";
+import { quotedPrice } from "./pricing";
+
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type DemoLeadPayload = {
@@ -6,6 +9,7 @@ export type DemoLeadPayload = {
   empresa: string;
   telefono: string;
   plan: string;
+  periodo: string;
   mensaje: string;
 };
 
@@ -31,6 +35,7 @@ export function parseDemoLeadPayload(payload: unknown): DemoLeadPayload {
     empresa: normalizeString(Reflect.get(body, "empresa")),
     telefono: normalizeString(Reflect.get(body, "telefono")),
     plan: normalizeString(Reflect.get(body, "plan")),
+    periodo: normalizeString(Reflect.get(body, "periodo")),
     mensaje: normalizeString(Reflect.get(body, "mensaje"))
   };
 }
@@ -44,12 +49,25 @@ export function validateDemoLeadPayload(payload: DemoLeadPayload) {
 
   if (!payload.email) {
     errors.push("El email es obligatorio.");
-  } else if (!emailRegex.test(payload.email)) {
+  } else if (payload.email.length > 254 || !emailRegex.test(payload.email) || /\.\.|^\.|\.@|@\./.test(payload.email)) {
     errors.push("El email no es válido.");
   }
 
   if (!payload.empresa) {
     errors.push("La empresa es obligatoria.");
+  }
+
+  if (payload.nombre.length > 120 || payload.empresa.length > 160) {
+    errors.push("Revisa la longitud del nombre y de la empresa.");
+  }
+  if (payload.plan && !catalog.plans.some(plan => plan.name === payload.plan)) {
+    errors.push("Selecciona un plan de la lista.");
+  }
+  if (payload.periodo && !["Mensual", "Anual"].includes(payload.periodo)) {
+    errors.push("Elige un periodo mensual o anual.");
+  }
+  if (payload.telefono && (payload.telefono.length > 30 || !/^\+?[0-9]{7,15}$/.test(payload.telefono.replace(/[ ().-]/g, "")))) {
+    errors.push("Revisa el teléfono o deja el campo vacío.");
   }
 
   if (payload.mensaje.length > 1000) {
@@ -75,6 +93,8 @@ export function buildDemoLeadEmail(payload: DemoLeadPayload) {
     ["Empresa", payload.empresa],
     ["Teléfono", payload.telefono || "No proporcionado"],
     ["Plan de interés", payload.plan || "No especificado"],
+    ["Periodo de pago", payload.periodo || "Por decidir"],
+    ["Precio de referencia", quotedPrice(payload.plan, payload.periodo) || "Por definir con el asesor"],
     ["Mensaje", payload.mensaje || "Sin mensaje"],
     ["Fecha/hora", submittedAt],
     ["Fuente", "Landing capellaops.com/demo"]

@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Legal"
       title="Política de Privacidad"
       description="Esta página contiene el texto completo aplicable al tratamiento de datos personales relacionado con Capella Ops."
-      lastUpdated="12 de mayo de 2026"
+      lastUpdated="24 de diciembre de 2026"
       tableOfContents={privacySections}
     >
       <p>
@@ -91,14 +91,14 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>Nombre completo del usuario</li>
         <li>Dirección de correo electrónico (usada como identificador de cuenta)</li>
-        <li>Número de teléfono (opcional, para soporte y verificación)</li>
+        <li>Número de teléfono obligatorio para verificar el registro por SMS y opcional para solicitar una demostración</li>
         <li>Nombre y datos de la empresa u organización</li>
         <li>Rol o cargo dentro de la empresa</li>
       </ul>
 
       <h3>2.2 Datos de facturación y pagos</h3>
       <ul>
-        <li>Datos de pago procesados de forma segura a través de Stripe (no almacenamos datos de tarjetas directamente)</li>
+        <li>Datos de contratación, plan, periodo, importe y referencia del pago cuando se contrate el servicio</li>
         <li>Historial de transacciones y suscripciones activas</li>
         <li>Información fiscal cuando sea requerida</li>
       </ul>
@@ -128,6 +128,7 @@ export default function PrivacyPolicyPage() {
         <li>
           Soporte técnico: atender solicitudes de ayuda, errores reportados o consultas sobre el uso de la plataforma.
         </li>
+        <li>Solicitudes de demostración: atender su consulta y contactar a la persona que proporcionó sus datos.</li>
         <li>Facturación y pagos: procesar suscripciones, emitir recibos y gestionar renovaciones o cancelaciones.</li>
         <li>
           Comunicaciones operativas: enviar notificaciones de sistema, alertas de seguridad y actualizaciones
@@ -185,7 +186,7 @@ export default function PrivacyPolicyPage() {
         información con los siguientes proveedores de servicios bajo estrictos acuerdos de confidencialidad:
       </p>
       <ul>
-        <li>Stripe: procesamiento de pagos y gestión de suscripciones.</li>
+        <li>Proveedores de mensajería y correo electrónico para la verificación por SMS y el seguimiento de solicitudes de demostración.</li>
         <li>Proveedores de infraestructura en la nube: almacenamiento seguro de datos y hosting de la aplicación.</li>
         <li>
           Herramientas de analítica: para medir el rendimiento del sitio y la plataforma (datos anonimizados o

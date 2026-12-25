@@ -19,13 +19,13 @@ const displayFont = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://capellaops.com"),
+  metadataBase: new URL("https://www.capellaops.com"),
   title: {
     default: "Capella Ops | Sistema operativo para inventario, ventas y operaciones",
     template: "%s | Capella Ops"
   },
   description:
-    "Landing comercial de Capella Ops, plataforma SaaS para controlar inventario, POS, CRM, compras, proyectos y reportes desde un solo sistema.",
+    "Capella Ops reúne inventario y compras, con punto de venta, CRM y proyectos según tu plan.",
   keywords: [
     "Capella Ops",
     "inventario",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Capella Ops",
     description:
       "El sistema operativo para controlar inventario, ventas y operaciones desde una sola plataforma.",
-    url: "https://capellaops.com",
+    url: "https://www.capellaops.com",
     siteName: "Capella Ops",
     locale: "es_MX",
     type: "website"

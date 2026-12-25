@@ -1,3 +1,5 @@
+import catalog from "@/lib/commercial.json";
+import Link from "next/link";
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/legal/legal-page";
@@ -77,7 +79,7 @@ export default function TermsOfServicePage() {
       eyebrow="Legal"
       title="Términos de Servicio"
       description="Esta página contiene el texto completo aplicable al acceso, uso y condiciones legales de Capella Ops."
-      lastUpdated="12 de mayo de 2026"
+      lastUpdated="24 de diciembre de 2026"
       tableOfContents={termsSections}
     >
       <p>
@@ -94,11 +96,11 @@ export default function TermsOfServicePage() {
       </p>
       <ul>
         <li>Registro y control de entradas y salidas de inventario</li>
-        <li>Gestión de múltiples almacenes y sucursales</li>
+        <li>Gestión de almacenes según el plan</li>
         <li>Trazabilidad de movimientos por usuario y fecha</li>
-        <li>Generación de reportes y exportación de datos</li>
-        <li>Alertas automáticas de stock mínimo</li>
-        <li>Escáner SKU desde dispositivos móviles</li>
+        <li>Consulta de movimientos de inventario y reportes de ventas según el plan</li>
+        <li>Consulta de alertas de existencias</li>
+        <li>Consulta de materiales por código</li>
       </ul>
       <p>
         Las funcionalidades disponibles varían según el plan contratado. La Empresa se reserva el derecho de
@@ -107,7 +109,7 @@ export default function TermsOfServicePage() {
 
       <h2 id="definiciones">2. Definiciones</h2>
       <ul>
-        <li>Plataforma: el software Capella Ops accesible vía web y/o aplicación móvil.</li>
+        <li>Plataforma: el software Capella Ops accesible desde un navegador web.</li>
         <li>Usuario: cualquier persona física que accede a la Plataforma mediante una cuenta registrada.</li>
         <li>Cuenta: el perfil de acceso individual asociado a un correo electrónico y contraseña.</li>
         <li>
@@ -181,27 +183,28 @@ export default function TermsOfServicePage() {
       <h2 id="planes-pagos-renovaciones-y-cancelaciones">5. Planes, pagos, renovaciones y cancelaciones</h2>
       <h3>5.1 Planes disponibles</h3>
       <p>
-        Capella Ops ofrece planes de suscripción mensual o anual con distintos niveles de funcionalidades y límites
-        operativos, según se detalla en la página de precios vigente.
+        Los <Link href="/planes#comparar">planes Básico, Pro y Total</Link> tienen distintos límites de usuarios y almacenes.
+        El plan Básico incluye inventario y compras. Pro añade el punto de venta y Total incorpora también CRM y proyectos.
       </p>
 
-      <h3>5.2 Facturación</h3>
+      <h3>5.2 Precio y contratación</h3>
       <p>
-        Los cargos se procesan al inicio de cada período de facturación a través de Stripe. Al contratar, el Usuario
-        autoriza cargos recurrentes hasta que cancele la suscripción. Los precios se muestran en pesos mexicanos (MXN)
-        e incluyen IVA y demás impuestos o retenciones aplicables, salvo que se indique expresamente lo contrario.
+        Los precios se expresan en pesos mexicanos (MXN) e incluyen IVA. El precio anual se calcula aplicando
+        un descuento de {catalog.annualDiscount} % a doce mensualidades y redondeando el total al peso más cercano.
+        Un asesor confirma el plan, el periodo, el importe total y el medio de pago con el Usuario antes de contratar.
       </p>
 
       <h3>5.3 Período de prueba</h3>
       <p>
-        Los nuevos registros tienen acceso a un período de prueba gratuito de 14 días sin requerir tarjeta de crédito,
-        salvo indicación contraria al momento del registro.
+        La prueba gratuita de {catalog.trialDays} días del plan elegido comienza al verificar el teléfono por SMS.
+        Solicitar una demostración no inicia la prueba. Para iniciar la prueba no se requiere tarjeta.
+        Al vencer, se suspende el acceso a los módulos operativos si no se ha activado una suscripción.
       </p>
 
-      <h3>5.4 Renovación automática</h3>
+      <h3>5.4 Renovación</h3>
       <p>
-        Las suscripciones se renuevan automáticamente al finalizar cada período. El Usuario puede cancelar en cualquier
-        momento desde su panel de configuración o contactando a soporte antes del siguiente ciclo de facturación.
+        Para continuar después de la prueba o renovar una suscripción, el Usuario puede contactar a un asesor
+        en contacto@capellaops.com. La prueba no genera cargos ni autoriza una suscripción de pago.
       </p>
 
       <h3>5.5 Cancelación y reembolsos</h3>
@@ -237,8 +240,7 @@ export default function TermsOfServicePage() {
 
       <h2 id="integraciones-con-terceros">7. Integraciones con terceros</h2>
       <p>
-        Capella Ops puede integrarse con servicios de terceros (por ejemplo, Stripe para pagos, herramientas de
-        analítica, etc.). El uso de estas integraciones está sujeto a los términos y políticas propias de cada
+        Capella Ops puede integrarse con servicios de terceros, como proveedores de verificación por SMS. El uso de estas integraciones está sujeto a los términos y políticas propias de cada
         proveedor, sobre los cuales la Empresa no tiene control ni responsabilidad.
       </p>
       <p>
@@ -296,7 +298,7 @@ export default function TermsOfServicePage() {
 
       <h3>10.2 Cancelación voluntaria</h3>
       <p>
-        El Usuario puede cancelar su cuenta en cualquier momento desde el panel de configuración. La cuenta
+        El Usuario puede solicitar la cancelación en cualquier momento mediante soporte@capellaops.com. La cuenta
         permanecerá activa hasta el final del período facturado.
       </p>
 

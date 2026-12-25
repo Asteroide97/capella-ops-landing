@@ -1,0 +1,329 @@
+// Run with node --test tests/commercial.test.cjs. No credentials or network required.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { compileFunction } = require("node:vm");
+const ts = require("typescript");
+const React = require("react");
+const { renderToStaticMarkup: render } = require("react-dom/server");
+const catalog = require("../src/lib/commercial.json");
+
+const root = path.join(__dirname, "../src");
+const messages = [];
+let mailError = null;
+class MailStub {
+  emails = {
+    async send(message) {
+      if (mailError) return { error: mailError };
+      messages.push(message);
+      return { error: null };
+    }
+  };
+}
+
+const env = {
+  RESEND_API_KEY: "local-test",
+  DEMO_LEADS_TO_EMAIL: "sales@example.invalid",
+  DEMO_LEADS_FROM_EMAIL: "web@example.invalid"
+};
+
+// Load the actual TS/TSX, including Next's link and response components.
+// Only the transport and the handler's environment are replaced.
+const loaded = new Map();
+function load(id, parent = root) {
+  if (id === "resend") return { Resend: MailStub };
+  if (!id.startsWith("@/") && !id.startsWith(".")) return require(id);
+  const base = id.startsWith("@/") ? path.join(root, id.slice(2)) : path.resolve(parent, id);
+  if (base.endsWith(".json")) return require(base);
+  if (loaded.has(base)) return loaded.get(base);
+  const fileName = fs.existsSync(base + ".ts") ? base + ".ts" : base + ".tsx";
+  const { outputText } = ts.transpileModule(fs.readFileSync(fileName, "utf8"), {
+    fileName,
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
+      jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,
+    }
+  });
+  const moduleExports = {};
+  compileFunction(outputText, ["exports", "require", "process"], { filename: fileName })(
+    moduleExports, dep => load(dep, path.dirname(fileName)), { env }
+  );
+  loaded.set(base, moduleExports);
+  return moduleExports;
+}
+
+const { PricingSection } = load("@/components/sections/pricing-section");
+const DemoPage = load("@/app/demo/page").default;
+const { POST } = load("@/app/api/demo/route");
+const example = { nombre: "Demo QA", empresa: "Pruebas & Co", email: "qa@example.invalid" };
+const post = data => POST(new Request("https://example.invalid/api/demo", {
+  method: "POST", body: typeof data === "string" ? data : JSON.stringify(data)
+}));
+const demo = async query => render(await DemoPage({ searchParams: Promise.resolve(query) }));
+
+if (process.env.CAPELLA_PORTAL) {
+  test("La web y el registro del portal publican exactamente el mismo catálogo", () => {
+    const file = path.resolve(process.env.CAPELLA_PORTAL, "frontend/src/commercial.json");
+    assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), catalog);
+  });
+}
+
+test("Comparación, condiciones y registro visibles desde Planes", () => {
+  const html = render(React.createElement(PricingSection));
+  assert.match(html, /15 días desde la verificación por SMS/);
+  assert.match(html, /MXN con IVA incluido/);
+  assert.match(html, /href="https:\/\/app\.capellaops\.com\/registro"/);
+  assert.match(html, /href="#comparar"/);
+  assert.match(html, /id="comparar"/);
+  assert.doesNotMatch(html, /factur|timbrado|CFDI/i);
+  assert.doesNotMatch(html, /ilimitad|Stripe|14 días/i);
+  const rows = [...html.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].map(m => m[1].replace(/<[^>]*>/g,""));
+  assert.ok(rows.includes("Mensual$299$499$799"));
+  assert.ok(rows.includes("Anual$3,050$5,090$8,150"));
+  assert.deepEqual(rows.slice(-5), [
+    "Inventario y kardexSíSíSí", "Compras y proveedoresSíSíSí", "Punto de venta y cajaNoSíSí",
+    "CRM y cotizacionesNoNoSí", "Gestión de proyectosNoNoSí",
+  ]);
+});
+
+for (const [code, name, monthly, year] of [
+  ["basico", "Básico", "$299", "$3,050"], ["pro", "Pro", "$499", "$5,090"], ["total", "Total", "$799", "$8,150"],
+]) {
+  for (const [periodo, label, price, unit] of [
+    ["mensual","Mensual",monthly,"mes"], ["anual","Anual",year,"año"],
+  ]) {
+    test(name + " " + label + " conserva selección e importe hasta el asesor", async () => {
+      const html = render(React.createElement(PricingSection, { initialPeriod: periodo }));
+      const card = html.split('aria-label="Plan ' + name + '"')[1].split("</article>")[0];
+      assert.ok(card.includes(">" + price + "</strong>"));
+      const href = card.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&");
+      assert.equal(href, "/demo?plan=" + code + "&periodo=" + periodo);
+      const query = Object.fromEntries(new URL(href, "https://example.invalid").searchParams);
+      const form = await demo(query);
+      assert.equal(form, await demo({ ...query }));
+      assert.ok(form.includes('selected="">' + name + "</option>"));
+      assert.ok(form.includes('selected="">' + label + "</option>"));
+      const quote = price + " MXN al " + unit + " con IVA incluido";
+      assert.ok(form.includes("Plan " + name + " · " + quote));
+      assert.match(form, /href="\/politica-de-privacidad"/);
+      const before = messages.length;
+      const result = await post({ ...example, telefono: "+52 (81) 1234-5678", plan: name, periodo: label });
+      assert.equal(result.status, 200);
+      assert.equal(messages.length, before + 1);
+      const msg = messages.at(-1);
+      assert.equal(msg.replyTo, example.email);
+      assert.ok(msg.text.includes("Plan de interés: " + name));
+      assert.ok(msg.text.includes("Periodo de pago: " + label));
+      assert.ok(msg.text.includes(quote) && msg.html.includes(quote));
+      assert.match(msg.html, /Pruebas &amp; Co/);
+    });
+  }
+}
+
+test("Selecciones ausentes, repetidas o desconocidas no generan precios", async () => {
+  for (const params of [{}, { plan: ["total", "pro"], periodo: ["anual", "mensual"] },
+    { plan: "inexistente", periodo: "trimestral" }]) {
+    const form = await demo(params);
+    assert.ok(form.includes('selected="">Aún no lo tengo definido'));
+    assert.ok(form.includes('selected="">Por decidir'));
+    assert.doesNotMatch(form, /MXN al (año|mes)/);
+  }
+  assert.equal((await post({ ...example, mensaje: "a".repeat(1000) })).status, 200);
+  assert.match(messages.at(-1).text, /Por definir con el asesor/);
+});
+
+test("Datos inválidos se rechazan antes del envío", async () => {
+  const before = messages.length;
+  const bad = [
+    { nombre: "  " }, { nombre: "a".repeat(121) }, { empresa: "a".repeat(161) }, { empresa: "" },
+    { email: "correo" }, { email: "a..b@example.invalid" }, { telefono: "abc" }, { telefono: "123" },
+    { telefono: "1".repeat(16) }, { plan: "Otro" }, { plan: ["Pro"] }, { periodo: "Bimestral" },
+    { periodo: {} }, { mensaje: "a".repeat(1001) },
+  ];
+  for (const change of bad) assert.equal((await post({ ...example, ...change })).status, 400);
+  assert.equal((await post("no es JSON")).status, 400);
+  assert.equal(messages.length, before);
+});
+
+test("Un fallo de correo o de configuración no confirma una solicitud", async () => {
+  const before = messages.length;
+  mailError = { message: "No disponible" };
+  assert.equal((await post(example)).status, 500);
+  mailError = null;
+  env.RESEND_API_KEY = "";
+  assert.equal((await post(example)).status, 500);
+  env.RESEND_API_KEY = "local-test";
+  assert.equal(messages.length, before);
+});
+
+test("500 combinaciones reproducibles de campos opcionales sin envío externo", async () => {
+  let seed = 20261214;
+  function pick(list) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return list[seed % list.length];
+  }
+  let accepted = 0;
+  const before = messages.length;
+  for (let i = 0; i < 500; i++) {
+    const [plan, planOk] = pick([["Básico",1], ["Pro",1], ["Total",1], ["",1], ["Otro",0], [[],0], [null,0]]);
+    const [periodo, periodOk] = pick([["",1], ["Anual",1], ["Mensual",1], ["Semanal",0], [22,0]]);
+    const [telefono, telOk] = pick([["",1], ["+52 81 1234 5678",1], ["1234567",1], ["abc",0], ["123456",0]]);
+    const [mensaje, msgOk] = pick([["",1], ["á".repeat(1000),1], ["Control de stock",1], ["a".repeat(1001),0], [{},0]]);
+    const ok = planOk && periodOk && telOk && msgOk;
+    const result = await post({ ...example, plan, periodo, telefono, mensaje });
+    assert.equal(result.status, ok ? 200 : 400, "iteración " + i);
+    if (ok) accepted++;
+    assert.equal(messages.length - before, accepted);
+  }
+  assert.ok(accepted > 0 && accepted < 500);
+});
+
+if (process.env.CAPELLA_CHECK_BUILD === "1") {
+  test("El HTML de producción incluye ambas tarifas en Planes y Módulos sin ejecutar JavaScript", () => {
+    const readPage = route => fs.readFileSync(path.resolve(root, "../.next/server/app", route + ".html"), "utf8")
+      .replace(/<(script|style)\b[^>]*>.*?<\/\1>/gsi, "").replace(/<[^>]*>/g, "").replace(/\s+/g," ");
+    for (const route of ["planes", "modulos"]) {
+      const body = readPage(route);
+      assert.match(body, /Mensual\$299\$499\$799Anual\$3,050\$5,090\$8,150/);
+      assert.match(body, /IVA incluido/);
+      assert.doesNotMatch(body, /factur|timbrado|CFDI/i);
+    }
+    const terms = readPage("terminos-de-servicio");
+    assert.match(terms, /15 días del plan elegido comienza al verificar el teléfono por SMS/);
+    assert.match(terms, /Un asesor confirma el plan/);
+    assert.match(readPage("index"), /Datos de ejemplo/);
+    for (const route of ["index", "producto", "planes", "modulos", "distribuidores", "terminos-de-servicio", "politica-de-privacidad"]) {
+      assert.doesNotMatch(readPage(route), /Stripe|14 días|cargos recurrentes|renovación automática|facturas ilimitadas|ventas ilimitadas/i);
+    }
+  });
+}
+
+test("La selección anual sobrevive al regreso y conserva el origen de campaña", t => {
+  // Exercise the component handler with in-memory history. No browser or live site.
+  let period = "mensual";
+  let mount;
+  const events = new EventTarget();
+  const location = new URL("https://example.invalid/planes?utm_source=qa#comparar");
+  const original = Object.getOwnPropertyDescriptor(global, "window");
+  t.after(() => {
+    if (original) Object.defineProperty(global, "window", original);
+    else delete global.window;
+  });
+  global.window = Object.assign(events, {
+    location,
+    history: { replaceState(_state, _title, url) { location.href = url.href; } }
+  });
+  t.mock.method(React, "useState", () => [period, next => { period = next; }]);
+  t.mock.method(React, "useEffect", setup => { mount = setup; });
+  const periods = [];
+  function walk(element) {
+    React.Children.forEach(element, child => {
+      if (!React.isValidElement(child)) return;
+      if (child.type === "button") periods.push(child);
+      else walk(child.props.children);
+    });
+  }
+  walk(PricingSection({}));
+  const cleanup = mount();
+  assert.equal(periods.length, 2);
+  periods.find(b => b.key === "anual").props.onClick();
+  const annual = location.href;
+  assert.equal(location.searchParams.get("periodo"), "anual");
+  assert.equal(location.searchParams.get("utm_source"), "qa");
+  assert.equal(location.hash, "#comparar");
+  periods.find(b => b.key === "mensual").props.onClick();
+  assert.equal(period, "mensual");
+  location.href = annual;
+  events.dispatchEvent(new Event("popstate"));
+  assert.equal(period, "anual");
+  cleanup();
+  period = "mensual";
+  const unmount = mount();
+  assert.equal(period, "anual");
+  unmount();
+});
+
+test("Las tarjetas y los campos de la demo pueden reducir su ancho en móvil", async () => {
+  for (const initialPeriod of ["mensual", "anual"]) {
+    const plans = render(React.createElement(PricingSection, {initialPeriod}));
+    assert.match(plans, /grid-cols-1[^"]*lg:grid-cols-3/);
+    assert.match(plans, /flex flex-wrap items-baseline/);
+    assert.equal((plans.match(/<article [^>]*min-w-0/g) || []).length, 3);
+    const form = await demo({plan: "total", periodo: initialPeriod});
+    assert.match(form, /<form [^>]*grid-cols-1[^>]*sm:grid-cols-2/);
+    assert.equal((form.match(/<(input|select) [^>]*w-full min-w-0/g) || []).length, 6);
+  }
+});
+
+test("Las guías públicas coinciden con los planes y no anuncian servicios fiscales", () => {
+  const guide = file => fs.readFileSync(path.resolve(root, "../public", file), "utf8");
+  const full = guide("llms-full.txt");
+  const short = guide("llms.txt");
+  assert.match(short, /https:\/\/www\.capellaops\.com\/llms-full\.txt/);
+  for (const doc of [short, full]) {
+    assert.doesNotMatch(doc, /factur|timbr|cfdi|ilimitad|automátic/i);
+    assert.ok(doc.includes(catalog.trialDays + " días"));
+    assert.ok(doc.includes("asesor"));
+  }
+  for (const plan of catalog.plans) {
+    const section = full.split("### " + plan.name + "\n")[1].split("\n##")[0];
+    const yearly = Math.round(plan.monthlyPrice * 12 * (100 - catalog.annualDiscount) / 100);
+    assert.ok(section.includes("$" + plan.monthlyPrice + " MXN al mes o $" + yearly.toLocaleString("es-MX") + " MXN al año"));
+    assert.ok(section.includes(plan.users + " usuarios"));
+    assert.ok(section.includes(plan.warehouses === null ? "varios almacenes" : plan.warehouses + " almac"));
+    for (const feature of plan.features) assert.ok(section.includes(feature), feature);
+  }
+});
+
+if (process.env.CAPELLA_CHECK_BUILD === "1") {
+  test("Oferta sin facturas y navegación pública coherente en el HTML generado", async () => {
+    const read = file => fs.readFileSync(path.resolve(root, "../.next/server/app", file), "utf8");
+    const sitemap = read("sitemap.xml.body");
+    const base = "https://www.capellaops.com";
+    const routes = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url]) => {
+      assert.equal(new URL(url).origin, base);
+      return new URL(url).pathname;
+    }));
+    assert.equal(routes.size, 8);
+    assert.ok(read("robots.txt.body").includes("Sitemap: " + base + "/sitemap.xml"));
+    for (const route of routes) {
+      const html = route === "/demo" ? await demo({}) : read((route.slice(1) || "index") + ".html");
+      assert.doesNotMatch(html, /CFDI|timbrado|facturas\b|facturación electrónica|ventas ilimitadas|Stripe/i);
+      if (!["/politica-de-privacidad", "/terminos-de-servicio"].includes(route)) {
+        assert.doesNotMatch(html, /\bfactur[a-záéíóú]+/i);
+      }
+      for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+        const link = new URL(href, base + route);
+        if (link.origin === base) assert.ok(routes.has(link.pathname), route + " -> " + href);
+      }
+    }
+  });
+}
+
+test("La calculadora de distribuidores usa cada mensualidad y el número de clientes", t => {
+  const { DistributorCalculator } = load("@/components/marketing/distributor-calculator");
+  let plan = "Pro", count = 10;
+  t.mock.method(React, "useState", init => typeof init === "number"
+    ? [count, n => { count = n; }] : [plan, name => { plan = name; }]);
+  t.mock.method(React, "useMemo", compute => compute());
+  const controls = [];
+  function walk(node) {
+    React.Children.forEach(node, c => {
+      if (!React.isValidElement(c)) return;
+      if (["button","input"].includes(c.type)) controls.push(c);
+      else walk(c.props.children);
+    });
+  }
+  walk(DistributorCalculator());
+  const slider = controls.find(c => c.type === "input");
+  for (const p of catalog.plans) {
+    controls.find(c => c.key === p.name).props.onClick();
+    for (const value of [slider.props.min, 10, slider.props.max]) {
+      slider.props.onChange({ target: {value: String(value)} });
+      const text = render(DistributorCalculator()).replace(/<[^>]+>/g,"");
+      const expected = new Intl.NumberFormat("es-MX", {style:"currency", currency:"MXN"}).format(p.monthlyPrice * Number(value) * 0.30);
+      assert.ok(text.includes(expected) && text.includes(value + " clientes activos con plan " + p.name));
+    }
+  }
+});

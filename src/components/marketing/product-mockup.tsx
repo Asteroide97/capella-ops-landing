@@ -1,8 +1,8 @@
 const kpiCards = [
-  { label: "STOCK", value: "94%", detail: "7 alertas resueltas" },
+  { label: "STOCK", value: "94%", detail: "7 artículos bajo el mínimo" },
   { label: "VENTAS", value: "$48.2k", detail: "18% sobre promedio" },
-  { label: "COBRANZA", value: "82%", detail: "Pendientes priorizados" },
-  { label: "PROYECTOS", value: "11", detail: "4 entregas activas" }
+  { label: "SEGUIMIENTO", value: "82%", detail: "Pendientes priorizados" },
+  { label: "PROYECTOS", value: "11", detail: "4 tareas abiertas" }
 ];
 
 export function ProductMockup() {
@@ -20,7 +20,7 @@ export function ProductMockup() {
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <div>
                 <p className="text-xs uppercase tracking-[0.22em] text-green-100/80">Capella Ops</p>
-                <h3 className="mt-2 text-lg font-semibold text-white">Control room</h3>
+                <h3 className="mt-2 text-lg font-semibold text-white">Datos de ejemplo · Plan Total</h3>
               </div>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-white/10">
                 <span className="h-3 w-3 rounded-full bg-green-300" />
@@ -28,7 +28,7 @@ export function ProductMockup() {
             </div>
 
             <div className="mt-6 space-y-3">
-              {["Inventario", "Ventas", "CRM", "Compras", "Proyectos", "Facturación"].map((item, index) => (
+              {["Inventario", "Ventas", "CRM", "Compras", "Proyectos", "Reportes"].map((item, index) => (
                 <div
                   key={item}
                   className={`rounded-2xl border px-4 py-3 text-sm ${
@@ -43,9 +43,9 @@ export function ProductMockup() {
             </div>
 
             <div className="mt-7 rounded-2xl border border-white/10 bg-white/5 p-4">
-              <p className="text-xs uppercase tracking-[0.2em] text-green-100/70">Estado operativo</p>
-              <p className="mt-3 whitespace-nowrap text-[2rem] font-semibold leading-none">98.4%</p>
-              <p className="mt-2 text-sm leading-6 text-green-100/70">Procesos dentro de ventana objetivo.</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-green-100/70">Inventario</p>
+              <p className="mt-3 whitespace-nowrap text-[2rem] font-semibold leading-none">154</p>
+              <p className="mt-2 text-sm leading-6 text-green-100/70">Materiales registrados.</p>
             </div>
           </aside>
 
@@ -73,7 +73,7 @@ export function ProductMockup() {
                     <h4 className="mt-1.5 text-lg">Visibilidad de operación</h4>
                   </div>
                   <div className="inline-flex items-center gap-2 rounded-full border border-green-700/15 bg-green-50 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-green-800">
-                    sincronizado
+                    Ejemplo
                   </div>
                 </div>
 
@@ -106,7 +106,7 @@ export function ProductMockup() {
                       <div className="mt-4 space-y-3">
                         {[
                           "SKU POS-087 por debajo del mínimo",
-                          "2 documentos listos para revisión"
+                          "2 órdenes por recibir"
                         ].map((alert, index) => (
                           <div key={alert} className="flex items-start gap-3 rounded-2xl bg-slate-50 px-3 py-3">
                             <span
@@ -125,7 +125,7 @@ export function ProductMockup() {
                     {[
                       ["154", "artículos activos"],
                       ["12", "bajo observación"],
-                      ["2", "documentos pendientes"]
+                      ["2", "órdenes pendientes"]
                     ].map(([value, label]) => (
                       <div
                         key={label}
@@ -143,7 +143,7 @@ export function ProductMockup() {
                 <div className="control-card animate-drift p-5">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-green-700">CRM / cobranza</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-green-700">CRM / actividades</p>
                       <h4 className="mt-1.5 text-lg">Seguimiento vivo</h4>
                     </div>
                     <span className="rounded-full bg-green-50 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-green-800">
@@ -153,9 +153,9 @@ export function ProductMockup() {
 
                   <div className="mt-4 space-y-3">
                     {[
-                      ["Restaurante Norte", "Pago pendiente - vence hoy"],
+                      ["Restaurante Norte", "Cotización por revisar hoy"],
                       ["Clínica Delta", "Negociación cerrada - listo para alta"],
-                      ["Distribuidora MX", "Cobranza priorizada esta semana"]
+                      ["Distribuidora MX", "Llamada agendada esta semana"]
                     ].map(([name, detail]) => (
                       <div key={name} className="rounded-2xl border border-slate-200 px-4 py-3.5">
                         <p className="font-semibold text-ink">{name}</p>
