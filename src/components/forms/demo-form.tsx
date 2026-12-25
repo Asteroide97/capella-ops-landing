@@ -1,4 +1,5 @@
 "use client";
+import { allowed, campaign } from "@/lib/campaign";
 
 import catalog from "@/lib/commercial.json";
 import { quotedPrice } from "@/lib/pricing";
@@ -45,7 +46,8 @@ export function DemoForm({ initialPlan, initialPeriod }: { initialPlan: string; 
       const response = await fetch("/api/demo", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "X-Campaign": allowed() ? campaign() : "off"
         },
         body: JSON.stringify(form)
       });

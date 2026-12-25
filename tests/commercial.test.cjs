@@ -373,3 +373,42 @@ if(process.env.CAPELLA_CHECK_BUILD==="1")test("HTML de producción conserva Bing
  const {redirects}=require("../.next/routes-manifest.json");
  for(const url of ["/home","/Home"])assert.ok(redirects.some(r=>new RegExp(r.regex).test(url)&&r.statusCode===308&&r.destination==="/"));
 });
+
+test("R12: la campaña se conserva en la pestaña y se respeta GPC", t => {
+  const {campaign} = load("@/lib/campaign");
+  const storage = new Map();
+  const location = {search:"?utm_source=Google&utm_medium=cpc&utm_campaign=latam-01"};
+  const saved = ["window","sessionStorage","navigator"].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]);
+  t.after(()=>{for(const [k,v] of saved) if(v) Object.defineProperty(globalThis,k,v); else delete globalThis[k]});
+  for(const [key,value] of Object.entries({window:{location},navigator:{},sessionStorage:{
+    getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}}))
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+  assert.equal(campaign(),"google/cpc/latam-01");
+  location.search="";
+  assert.equal(campaign(),"google/cpc/latam-01");
+  navigator.globalPrivacyControl=true;
+  assert.equal(campaign(),"-");
+  navigator.globalPrivacyControl=false;
+  location.search="?utm_source=google&utm_medium=cpc&utm_campaign=person@example.invalid";
+  assert.equal(campaign(),"-");
+});
+
+test("R12: un reintento conserva el ID y un fallo no duplica el correo", async t=>{
+  const calls=[];
+  env.CAPELLA_METRICS_API="https://api.example.invalid";
+  env.CAPELLA_METRICS_KEY="x".repeat(32);
+  t.after(()=>{delete env.CAPELLA_METRICS_API; delete env.CAPELLA_METRICS_KEY});
+  t.mock.method(globalThis,"fetch",async (url,options)=>{
+    calls.push(JSON.parse(options.body));
+    return new Response(null,{status:503});
+  });
+  t.mock.method(console,"warn",()=>{});
+  const before=messages.length;
+  assert.equal((await post(example)).status,200);
+  assert.equal(messages.length,before+1);
+  assert.equal(calls.length,2);
+  assert.deepEqual(calls[0],calls[1]);
+  assert.equal(calls[0].event,"demo_accepted");
+  assert.equal(calls[0].campaign,"-");
+  assert.ok(!JSON.stringify(calls).includes("@"));
+});

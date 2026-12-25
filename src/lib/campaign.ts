@@ -1,0 +1,23 @@
+export const pages = ["/", "/planes", "/producto", "/modulos", "/demo", "/distribuidores"];
+export function allowed() {
+  return navigator.doNotTrack !== "1" &&
+    !("globalPrivacyControl" in navigator && navigator.globalPrivacyControl === true);
+}
+
+export function campaignKey(value: string | null) {
+  return value && /^(google|bing|facebook|instagram|meta|linkedin|whatsapp|newsletter|chatgpt)\/(cpc|paid_social|social|email|referral|organic)\/[a-z][a-z0-9_-]{0,39}$/.test(value) ? value : "-";
+}
+
+export function campaign() {
+  if (!allowed()) return "-";
+  const params = new URLSearchParams(window.location.search);
+  const fields = ["utm_source", "utm_medium", "utm_campaign"];
+  const tagged = fields.some(key => params.has(key));
+  const value = campaignKey(fields.map(key => params.get(key) ?? "").join("/").toLowerCase());
+  try {
+    if (tagged) sessionStorage.setItem("capella_campaign", value);
+    return campaignKey(sessionStorage.getItem("capella_campaign"));
+  } catch {
+    return value;
+  }
+}

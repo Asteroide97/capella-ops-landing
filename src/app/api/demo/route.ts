@@ -79,7 +79,10 @@ export async function POST(request: Request) {
       );
     }
 
-    metric("demo_accepted", "/demo", payload.plan, payload.periodo);
+    const source = request.headers.get("X-Campaign");
+    if (source !== "off" && request.headers.get("dnt") !== "1" && request.headers.get("sec-gpc") !== "1") {
+      await metric("demo_accepted", "/demo", payload.plan, payload.periodo, source ?? "-");
+    }
     return NextResponse.json(
       {
         message: "Lead enviado correctamente."

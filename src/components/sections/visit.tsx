@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { pages } from "@/lib/metrics";
+import { pages, campaign, allowed } from "@/lib/campaign";
 import { portalUrl } from "@/lib/site";
 
 function record(event: "view" | "register_click", path: string) {
   if (window.location.origin !== "https://www.capellaops.com" || navigator.doNotTrack === "1" ||
       ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl === true)) return;
-  const query = new URLSearchParams({ event, path });
+  const query = new URLSearchParams({ event, path, campaign: campaign() });
   void fetch("/api/metrics?" + query, {
     method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true
   }).catch(() => {});
@@ -28,7 +28,10 @@ export function Visit() {
     function clicked(event: MouseEvent) {
       if (event.defaultPrevented || !event.isTrusted || !(event.target instanceof Element)) return;
       const anchor = event.target.closest("a");
-      if (anchor?.href === portalUrl + "/registro") record("register_click", path);
+      if (anchor?.href.split("#")[0] !== portalUrl + "/registro") return;
+      const value = campaign();
+      anchor.href = portalUrl + "/registro" + (allowed() && value !== "-" ? "#campaign=" + value : "");
+      record("register_click", path);
     }
     document.addEventListener("click", clicked);
     return () => document.removeEventListener("click", clicked);

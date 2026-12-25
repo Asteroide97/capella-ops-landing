@@ -1,15 +1,30 @@
 import catalog from "./commercial.json";
 
-export const pages = ["/", "/planes", "/producto", "/modulos", "/demo", "/distribuidores"];
+import { campaignKey, pages } from "./campaign";
+export { pages };
 
-export function metric(event: "view" | "register_click" | "demo_accepted", path: string, plan = "", period = "") {
+export async function metric(event: "view" | "register_click" | "demo_accepted", path: string,
+                             plan = "", period = "", campaign = "-") {
   if (!pages.includes(path)) return;
   const code = catalog.plans.find(p => p.name === plan)?.code ?? "-";
   const cycle = period === "Mensual" ? "mensual" : period === "Anual" ? "anual" : "-";
-  // Only fixed catalog values, UTC time and a one-use event ID. Never log request or lead fields.
-  try {
-    console.info(["capella_r11", crypto.randomUUID(), new Date().toISOString(), event, path, code, cycle].join("|"));
-  } catch {
-    // Metrics cannot change the result of a demo submission.
+  const id = crypto.randomUUID();
+  console.info(["capella_r11", id, new Date().toISOString(), event, path, code, cycle].join("|"));
+  const api = process.env.CAPELLA_METRICS_API;
+  const key = process.env.CAPELLA_METRICS_KEY;
+  if (!api?.startsWith("https://") || !key || key.length < 32) return;
+  const body = JSON.stringify({id, event, path, plan: code, period: cycle, campaign: campaignKey(campaign)});
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(api + "/commercial/events", {
+        method: "POST", headers: {"Content-Type": "application/json", Authorization: "Bearer " + key},
+        body, redirect: "error", signal: AbortSignal.timeout(1500), cache: "no-store"
+      });
+      if (response.status === 204) return;
+      if (response.status < 500) break;
+    } catch {
+      // Reuse the same id on retry. A collection outage must never resend a demo.
+    }
   }
+  console.warn("capella_metrics_unavailable", id);
 }
