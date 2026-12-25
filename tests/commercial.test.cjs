@@ -72,15 +72,15 @@ if (process.env.CAPELLA_PORTAL) {
 test("Comparación, condiciones y registro visibles desde Planes", () => {
   const html = render(React.createElement(PricingSection));
   assert.match(html, /15 días desde la verificación por SMS/);
-  assert.match(html, /MXN con IVA incluido/);
+  assert.match(html, /USD con IVA incluido/);
   assert.match(html, /href="https:\/\/app\.capellaops\.com\/registro"/);
   assert.match(html, /href="#comparar"/);
   assert.match(html, /id="comparar"/);
   assert.doesNotMatch(html, /factur|timbrado|CFDI/i);
   assert.doesNotMatch(html, /ilimitad|Stripe|14 días/i);
   const rows = [...html.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].map(m => m[1].replace(/<[^>]*>/g,""));
-  assert.ok(rows.includes("Mensual$299$499$799"));
-  assert.ok(rows.includes("Anual$3,050$5,090$8,150"));
+  assert.ok(rows.includes("Mensual$14.99$24.99$39.99"));
+  assert.ok(rows.includes("Anual$152.90$254.90$407.90"));
   assert.deepEqual(rows.slice(-5), [
     "Inventario y kardexSíSíSí", "Compras y proveedoresSíSíSí", "Punto de venta y cajaNoSíSí",
     "CRM y cotizacionesNoNoSí", "Gestión de proyectosNoNoSí",
@@ -88,7 +88,7 @@ test("Comparación, condiciones y registro visibles desde Planes", () => {
 });
 
 for (const [code, name, monthly, year] of [
-  ["basico", "Básico", "$299", "$3,050"], ["pro", "Pro", "$499", "$5,090"], ["total", "Total", "$799", "$8,150"],
+  ["basico", "Básico", "$14.99", "$152.90"], ["pro", "Pro", "$24.99", "$254.90"], ["total", "Total", "$39.99", "$407.90"],
 ]) {
   for (const [periodo, label, price, unit] of [
     ["mensual","Mensual",monthly,"mes"], ["anual","Anual",year,"año"],
@@ -104,7 +104,7 @@ for (const [code, name, monthly, year] of [
       assert.equal(form, await demo({ ...query }));
       assert.ok(form.includes('selected="">' + name + "</option>"));
       assert.ok(form.includes('selected="">' + label + "</option>"));
-      const quote = price + " MXN al " + unit + " con IVA incluido";
+      const quote = price + " USD al " + unit + " con IVA incluido";
       assert.ok(form.includes("Plan " + name + " · " + quote));
       assert.match(form, /href="\/politica-de-privacidad"/);
       const before = messages.length;
@@ -127,7 +127,7 @@ test("Selecciones ausentes, repetidas o desconocidas no generan precios", async 
     const form = await demo(params);
     assert.ok(form.includes('selected="">Aún no lo tengo definido'));
     assert.ok(form.includes('selected="">Por decidir'));
-    assert.doesNotMatch(form, /MXN al (año|mes)/);
+    assert.doesNotMatch(form, /USD al (año|mes)/);
   }
   assert.equal((await post({ ...example, mensaje: "a".repeat(1000) })).status, 200);
   assert.match(messages.at(-1).text, /Por definir con el asesor/);
@@ -185,7 +185,7 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
       .replace(/<(script|style)\b[^>]*>.*?<\/\1>/gsi, "").replace(/<[^>]*>/g, "").replace(/\s+/g," ");
     for (const route of ["planes", "modulos"]) {
       const body = readPage(route);
-      assert.match(body, /Mensual\$299\$499\$799Anual\$3,050\$5,090\$8,150/);
+      assert.match(body, /Mensual\$14\.99\$24\.99\$39\.99Anual\$152\.90\$254\.90\$407\.90/);
       assert.match(body, /IVA incluido/);
       assert.doesNotMatch(body, /factur|timbrado|CFDI/i);
     }
@@ -268,8 +268,8 @@ test("Las guías públicas coinciden con los planes y no anuncian servicios fisc
   }
   for (const plan of catalog.plans) {
     const section = full.split("### " + plan.name + "\n")[1].split("\n##")[0];
-    const yearly = Math.round(plan.monthlyPrice * 12 * (100 - catalog.annualDiscount) / 100);
-    assert.ok(section.includes("$" + plan.monthlyPrice + " MXN al mes o $" + yearly.toLocaleString("es-MX") + " MXN al año"));
+    const yearly = plan.monthlyPrice * 12 * (1 - catalog.annualDiscount / 100);
+    assert.ok(section.includes("$" + plan.monthlyPrice + " USD al mes o $" + yearly.toFixed(2) + " USD al año"));
     assert.ok(section.includes(plan.users + " usuarios"));
     assert.ok(section.includes(plan.warehouses === null ? "varios almacenes" : plan.warehouses + " almac"));
     for (const feature of plan.features) assert.ok(section.includes(feature), feature);
@@ -322,7 +322,7 @@ test("La calculadora de distribuidores usa cada mensualidad y el número de clie
     for (const value of [slider.props.min, 10, slider.props.max]) {
       slider.props.onChange({ target: {value: String(value)} });
       const text = render(DistributorCalculator()).replace(/<[^>]+>/g,"");
-      const expected = new Intl.NumberFormat("es-MX", {style:"currency", currency:"MXN"}).format(p.monthlyPrice * Number(value) * 0.30);
+      const expected = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"}).format(p.monthlyPrice * Number(value) * 0.30);
       assert.ok(text.includes(expected) && text.includes(value + " clientes activos con plan " + p.name));
     }
   }

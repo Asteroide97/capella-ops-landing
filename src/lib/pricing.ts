@@ -1,11 +1,12 @@
 import catalog from "./commercial.json";
 
 export function annualTotal(monthly: number) {
-  return Math.round((monthly * 12 * (100 - catalog.annualDiscount)) / 100);
+  const cents = Math.round(monthly * 100);
+  return Math.round(cents * 12 * (100 - catalog.annualDiscount) / 100) / 100;
 }
 
 export function money(amount: number) {
-  return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(amount);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: catalog.currency }).format(amount);
 }
 
 export function planByCode(value: unknown) {
@@ -21,5 +22,5 @@ export function quotedPrice(name: string, period: string) {
   if (!plan || (period !== "Mensual" && period !== "Anual")) return "";
   const yearly = period === "Anual";
   const amount = yearly ? annualTotal(plan.monthlyPrice) : plan.monthlyPrice;
-  return money(amount) + " MXN al " + (yearly ? "año" : "mes") + " con IVA incluido";
+  return money(amount) + " USD al " + (yearly ? "año" : "mes") + " con IVA incluido";
 }

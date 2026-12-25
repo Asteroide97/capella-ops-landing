@@ -1,14 +1,14 @@
-# Capella Ops para negocios en México
+# Capella Ops para negocios en Latinoamérica
 
 Capella Ops es una plataforma web para administrar inventario, compras y ventas. El plan Total también incorpora gestión comercial y de proyectos. La página pública es https://www.capellaops.com/ y el acceso para usuarios es https://app.capellaops.com/.
 
 ## ¿Cuánto cuesta Capella Ops?
 
-Precios en MXN con IVA incluido. El precio anual incluye el 15 % de descuento sobre doce mensualidades y se redondea al peso más cercano. El propietario cuenta como usuario.
+Precios en USD con IVA incluido. El precio anual incluye el 15 % de descuento sobre doce mensualidades y se redondea al centavo más cercano. El propietario cuenta como usuario.
 
 ### Básico
 
-$299 MXN al mes o $3,050 MXN al año. Incluye 2 usuarios y 1 almacén.
+$14.99 USD al mes o $152.90 USD al año. Incluye 2 usuarios y 1 almacén.
 
 - Entradas, salidas y ajustes.
 - Kardex y alertas de existencias.
@@ -16,7 +16,7 @@ $299 MXN al mes o $3,050 MXN al año. Incluye 2 usuarios y 1 almacén.
 
 ### Pro
 
-$499 MXN al mes o $5,090 MXN al año. Incluye 3 usuarios y 3 almacenes.
+$24.99 USD al mes o $254.90 USD al año. Incluye 3 usuarios y 3 almacenes.
 
 - Todo lo incluido en Básico.
 - Punto de venta y tickets.
@@ -24,7 +24,7 @@ $499 MXN al mes o $5,090 MXN al año. Incluye 3 usuarios y 3 almacenes.
 
 ### Total
 
-$799 MXN al mes o $8,150 MXN al año. Incluye 4 usuarios y varios almacenes. Si necesitas más de tres, consulta la capacidad con un asesor.
+$39.99 USD al mes o $407.90 USD al año. Incluye 4 usuarios y varios almacenes. Si necesitas más de tres, consulta la capacidad con un asesor.
 
 - Todo lo incluido en Pro.
 - CRM, oportunidades y cotizaciones.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PricingSection } from "@/components/sections/pricing-section";
 
 export const metadata: Metadata = {
-  title: "Planes y precios en México",
+  title: "Planes y precios en USD",
   description: "Compara los planes Básico, Pro y Total de Capella Ops por precio, usuarios, almacenes y funciones incluidas."
 };
 

@@ -189,8 +189,8 @@ export default function TermsOfServicePage() {
 
       <h3>5.2 Precio y contratación</h3>
       <p>
-        Los precios se expresan en pesos mexicanos (MXN) e incluyen IVA. El precio anual se calcula aplicando
-        un descuento de {catalog.annualDiscount} % a doce mensualidades y redondeando el total al peso más cercano.
+        Los precios se expresan en dólares estadounidenses (USD) e incluyen IVA. El precio anual se calcula aplicando
+        un descuento de {catalog.annualDiscount} % a doce mensualidades y redondeando el total al centavo más cercano.
         Un asesor confirma el plan, el periodo, el importe total y el medio de pago con el Usuario antes de contratar.
       </p>
 

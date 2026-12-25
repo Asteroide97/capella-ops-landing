@@ -19,8 +19,8 @@ export function PlanComparison() {
     <section id="comparar" className="scroll-mt-24">
       <h2 className="mb-3 text-3xl sm:text-4xl">Compara los planes</h2>
       <p className="mb-6 text-sm">
-        Precios en MXN con IVA incluido. El total anual ya incluye el {catalog.annualDiscount} % de descuento
-        sobre 12 mensualidades y se redondea al peso más cercano.
+        Precios en USD con IVA incluido. El total anual ya incluye el {catalog.annualDiscount} % de descuento
+        sobre 12 mensualidades y se redondea al centavo más cercano.
       </p>
       <div className="overflow-hidden rounded-2xl border border-[color:var(--line)] bg-white">
         <table className="w-full table-fixed [overflow-wrap:anywhere] text-left text-xs sm:text-base">

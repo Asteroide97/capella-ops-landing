@@ -8,9 +8,9 @@ const planOptions = catalog.plans;
 const commissionRate = 0.3;
 
 function formatCurrency(value: number) {
-  return new Intl.NumberFormat("es-MX", {
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "MXN",
+    currency: catalog.currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   }).format(value);
@@ -34,7 +34,7 @@ export function DistributorCalculator() {
             El ejemplo usa una comisión del 30 % sobre la mensualidad durante los primeros 12 meses.
           </p>
           <p className="text-sm leading-7 text-slate-500">
-            Este cálculo usa el precio mensual publicado. La base, los impuestos y la comisión final se definen en el convenio.
+            Importes en USD. La estimación se redondea al centavo después de sumar las comisiones. La base, los impuestos y la comisión final se definen en el convenio.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export function DistributorCalculator() {
           <div key={plan.code} className="rounded-[22px] border border-[color:var(--line)] bg-white/85 p-4">
             <p className="text-sm font-semibold text-green-700">{plan.name}</p>
             <p className="mt-3 text-2xl font-semibold text-ink">{formatCurrency(plan.monthlyPrice * commissionRate)}</p>
-            <p className="mt-2 text-sm text-slate-600">Ejemplo por cliente con mensualidad de {formatCurrency(plan.monthlyPrice)} MXN.</p>
+            <p className="mt-2 text-sm text-slate-600">Ejemplo por cliente con mensualidad de {formatCurrency(plan.monthlyPrice)} USD.</p>
           </div>
         ))}
       </div>

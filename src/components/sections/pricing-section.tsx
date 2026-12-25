@@ -52,8 +52,8 @@ export function PricingSection({ initialPeriod = "mensual" }: { initialPeriod?: 
           ))}
         </div>
         <p role="status" className="mt-3 text-sm text-slate-600">
-          Precios en MXN con IVA incluido. {yearly
-            ? "Aplicamos el " + catalog.annualDiscount + " % de descuento a 12 mensualidades y redondeamos el total al peso más cercano."
+          Precios en USD con IVA incluido. {yearly
+            ? "Aplicamos el " + catalog.annualDiscount + " % de descuento a 12 mensualidades y redondeamos el total al centavo más cercano."
             : "El precio corresponde a un mes de servicio."}
         </p>
       </header>
@@ -71,9 +71,9 @@ export function PricingSection({ initialPeriod = "mensual" }: { initialPeriod?: 
               <p className="mt-2 text-sm leading-6 text-inherit lg:min-h-12">{plan.description}</p>
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 text-inherit">
                 <strong className="text-3xl tracking-tight sm:text-4xl">{money(yearly ? annual : plan.monthlyPrice)}</strong>
-                <span className="text-sm">{yearly ? "al año" : "al mes"}</span>
+                <span className="text-sm">{yearly ? "USD al año" : "USD al mes"}</span>
               </p>
-              {yearly && <p className="mt-2 text-sm text-inherit">Ahorras {money(plan.monthlyPrice * 12 - annual)} al año.</p>}
+              {yearly && <p className="mt-2 text-sm text-inherit">Ahorras {money(plan.monthlyPrice * 12 - annual)} USD al año.</p>}
               <p className="my-5 border-y border-green-500/30 py-3 text-sm font-semibold text-inherit">
                 {plan.users} usuarios · {plan.warehouses === null ? "Varios almacenes*" : plan.warehouses + (plan.warehouses === 1 ? " almacén" : " almacenes")}
               </p>
