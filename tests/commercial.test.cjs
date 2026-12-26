@@ -679,3 +679,99 @@ test("Una entrega rechazada conserva el identificador y el origen sin copiar la 
   await metric("view","/planes","","","google/cpc/qa");
   assert.equal(warning, "capella_metrics_unavailable|" + id + "|http_400|view|/planes|google/cpc/qa");
 });
+
+test("El informe pagina los archivos privados, filtra fechas, páginas y campañas de prueba", async t => {
+  const { filters, report, routes } = load("@/lib/web-report");
+  const { dashboard } = load("@/app/metricas/view");
+  const parse = s => filters(new URLSearchParams(s), Date.parse("2026-12-31"));
+  const q = "desde=2026-12-01&hasta=2026-12-31";
+  assert.equal(routes.length, 14);
+  for (const bad of ["pagina=/demo","desde=2026-02-30","desde=2026-11-01","hasta=2027-01-01","desde=2026-12-31&hasta=2026-12-30"])
+    assert.equal(parse(bad), null);
+  const records = new Map();
+  function add(path, event, campaign, date = "2026-12-01") {
+    const id = crypto.randomUUID();
+    records.set(date + path + "-" + event + "-" + id + ".json",
+      { path, event, campaign, id, timestamp: date + "T12:00:00Z" });
+  }
+  for (const path of routes) add(path, "view", "google/cpc/web");
+  add("/ayuda", "contact_click", "-", "2026-12-31");
+  add("/ayuda", "view", "google/cpc/qa_blob");
+  add("/ayuda", "view", "-", "2026-11-30");
+  add("/demo", "view", "-");
+  blob.list = async ({prefix,cursor}) => {
+    assert.equal(prefix, "2026-12-");
+    const files = [...records.keys()].map(pathname => ({pathname}));
+    return { blobs: cursor ? files.slice(4) : files.slice(0,4), hasMore: !cursor, cursor:"next" };
+  };
+  blob.get = async key => ({ statusCode:200,stream:JSON.stringify(records.get(key)) });
+  t.after(() => { delete blob.list; delete blob.get; });
+  const all = await report(parse(q));
+  assert.deepEqual(all.total, { views:14, clicks:1 });
+  assert.equal(all.excluded,1);
+  assert.equal(all.campaigns.get("google/cpc/web").views,14);
+  assert.equal(all.actions.contact_click,1);
+  const f = parse(q + "&pagina=/ayuda&qa=1");
+  const filtered = await report(f);
+  assert.deepEqual(filtered.total, {views:2,clicks:1});
+  assert.match(dashboard(f,filtered),/qa_blob/);
+  assert.doesNotMatch(dashboard(parse(q),all),/qa_blob/);
+});
+
+test("Panel privado con alta única, contraseña, TOTP de un uso, expiración y cierre de sesión", async t => {
+  const { NextRequest } = require("next/server");
+  const { createHash } = require("node:crypto");
+  const { GET, POST } = load("@/app/metricas/route");
+  const { authenticator, random, login, valid, account } = load("@/lib/web-admin");
+  const origin = "https://www.capellaops.com";
+  const key = random();
+  env.WEB_ADMIN_ACTIVATION_SHA256 = createHash("sha256").update(key).digest("hex");
+  let saved, writes = 0;
+  blob.get = async () => saved && {statusCode:200, stream:saved, blob:{etag:String(writes)}};
+  blob.list = async () => ({blobs:[],hasMore:false});
+  t.mock.method(blob, "put", async (name,body,opts) => {
+    assert.equal(name,"admin/web-v1.json");
+    assert.equal(opts.access,"private");
+    if (saved) assert.equal(opts.ifMatch, String(writes));
+    else assert.equal(opts.allowOverwrite,false);
+    saved = body;
+    writes++;
+  });
+  t.after(() => { delete blob.get; delete blob.list; delete env.WEB_ADMIN_ACTIVATION_SHA256; });
+  const submit = (data,cookie="",site=origin) => POST(new NextRequest(origin+"/metricas",{
+    method:"POST",headers:{origin:site,cookie},body:new URLSearchParams(data)
+  }));
+  const read = (cookie="") => GET(new NextRequest(origin+"/metricas",{headers:{cookie}}));
+  const anonymous = await read();
+  assert.match(anonymous.headers.get("cache-control"),/no-store/);
+  assert.doesNotMatch(await anonymous.text(),/Actividad diaria/);
+  assert.equal((await submit({accion:"activar",clave:key},"","https://example.invalid")).status,403);
+  assert.equal((await submit({accion:"activar",clave:"invalid"})).status,403);
+  const start = await submit({accion:"activar",clave:key});
+  assert.match(await start.text(),/data:image\/png/);
+  const setup = start.cookies.get("__Host-web-setup").value;
+  const secret = setup.split(".")[1];
+  const password = random();
+  const otp = authenticator(secret).generate();
+  const result = await submit({accion:"alta",password,otp},"__Host-web-setup="+setup);
+  assert.equal(result.status,303);
+  const session = result.cookies.get("__Host-web-session");
+  assert.ok(session.httpOnly && session.secure);
+  const cookie = session.name+"="+session.value;
+  for (const value of [password,key,secret,session.value]) assert.ok(!saved.includes(value));
+  assert.equal((await submit({accion:"activar",clave:key})).status,403);
+  assert.match(await (await read(cookie)).text(),/Actividad diaria/);
+  assert.equal(await login(password,otp),null);
+  assert.equal(await login(random(),otp),null);
+  assert.equal(valid(await account(),random()),false);
+  const now = Date.now();
+  t.mock.method(Date,"now",()=>now+3700000);
+  assert.equal(valid(await account(),session.value),false);
+  const fresh = authenticator(secret).generate({timestamp:Date.now()});
+  const second = await submit({accion:"entrar",password,otp:fresh});
+  assert.equal(second.status,303);
+  const current = second.cookies.get(session.name).value;
+  assert.ok(valid(await account(),current));
+  await submit({accion:"salir"},session.name+"="+current);
+  assert.equal(valid(await account(),current),false);
+});

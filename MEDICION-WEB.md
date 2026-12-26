@@ -26,3 +26,11 @@ Los registros tienen la retención del alojamiento. No se han añadido etiquetas
 En Vercel, abre Storage → capella-web-metrics desde capella-ops-landing. El SDK usa BLOB_STORE_ID y la identidad OIDC del proyecto. Mantén el almacén privado y la conexión en producción. Cada evento genera un JSON en la carpeta de su fecha UTC con ruta, evento, campaña validada, fecha e ID. Para contar eventos deduplica por ID y excluye las campañas de prueba con nombre que empiece por qa_. Los registros de ejecución son una segunda representación del mismo evento.
 
 Solo las seis rutas de collectorPages conservan el envío anterior. Si falla la escritura privada, la API responde 503 y registra capella_storage_unavailable sin redirigir el evento. Revisa estas alertas y la cuota de operaciones de Blob, pues cada evento consume una escritura. El histórico comienza con el despliegue y no caduca junto con los logs. No se ha configurado borrado automático.
+
+## Panel privado
+
+En https://www.capellaops.com/metricas el administrador puede consultar las 14 rutas en un intervalo de 1 a 31 días UTC. El periodo inicial abarca siete días. Las campañas cuyo nombre empieza por qa_ se excluyen salvo que se marque Incluir pruebas. Cada consulta enumera los meses implicados y lee los JSON coincidentes. Vigila la cuota de Blob conforme crezca el tráfico.
+
+Solo producción debe tener WEB_ADMIN_ACTIVATION_SHA256, la huella hexadecimal SHA-256 de una clave aleatoria de 32 bytes codificada en base64url sin relleno. El alta requiere esa clave, una contraseña de al menos 14 caracteres y la confirmación con TOTP. El QR se genera en la web. Conserva la contraseña y una copia protegida del autenticador por separado. Una vez creada la cuenta, la clave de activación no permite recuperar el acceso ni registrar otra cuenta.
+
+La cuenta única reside en el archivo privado admin/web-v1.json. El secreto TOTP se cifra mediante una clave derivada de la contraseña. Hay una sola sesión válida por vez, con caducidad de una hora. Cerrar sesión invalida la sesión en el servidor. La limitación de intentos en memoria es por instancia. Para deshabilitar el panel retira la variable de producción y vuelve a desplegar. No publiques el almacén ni expongas sus credenciales. El panel no forma parte del sitemap.
