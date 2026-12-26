@@ -13,7 +13,7 @@ Usa la URL final canónica de la guía en www.capellaops.com. Por ejemplo, para 
 | `capella_r11` | ID, fecha UTC, evento, ruta, plan y periodo. Cuenta ID distintos para vistas, clics de registro y solicitudes de demo aceptadas. |
 | `capella_campaign` | ID y campaña admitida. Une por ID con el evento anterior. Esta línea adicional no representa otra conversión. |
 | `capella_web` | Fecha UTC, evento, ruta de origen y campaña o guion. Los clics en planes, demo y enlaces de correo se registran exclusivamente en la web. |
-| `capella_metrics_unavailable` | El colector externo no confirmó el evento. Verifica el ID en los registros de la web. |
+| `capella_metrics_unavailable` | El colector externo no confirmó el evento. La línea incluye el mismo ID, el código HTTP o fallo de red, evento, ruta y campaña. Cuenta cada ID una sola vez. |
 
 Los eventos `demo_click`, `plans_click`, `contact_click` y `register_click` representan intención. Un clic en una dirección de correo no confirma que se envió un mensaje. Solo `demo_accepted` indica que el servicio de correo aceptó la solicitud. La campaña puede atribuirse a varias páginas. No hay identificadores de usuario para reconstruir recorridos individuales.
 

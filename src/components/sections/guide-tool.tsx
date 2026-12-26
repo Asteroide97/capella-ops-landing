@@ -12,6 +12,19 @@ const tasks = [
   "Entregar al siguiente turno la lista de pendientes."
 ];
 
+function downloadList(event: React.MouseEvent<HTMLAnchorElement>, text: string) {
+  // Use a local file URL in browsers that restrict data URL downloads.
+  const link = event.currentTarget;
+  if (!URL.createObjectURL) return;
+  const previous = link.href;
+  const url = URL.createObjectURL(new Blob(["\uFEFF", text], { type: "text/plain;charset=utf-8" }));
+  link.href = url;
+  window.setTimeout(() => {
+    if (link.href === url) link.href = previous;
+    URL.revokeObjectURL(url);
+  }, 10000);
+}
+
 function Checklist() {
   const [checked, setChecked] = useState<boolean[]>(() => tasks.map(() => false));
   const count = checked.filter(Boolean).length;
@@ -31,9 +44,13 @@ function Checklist() {
       </div>
       <p role="status">{count} de {tasks.length} tareas completadas</p>
       <div className="flex flex-wrap gap-3">
-        <a download="cierre-de-tienda.txt" href={"data:text/plain;charset=utf-8," + encodeURIComponent(text)} className="button-primary">Descargar lista</a>
+        <a onClick={event => downloadList(event, text)} download="cierre-de-tienda.txt" href={"data:text/plain;charset=utf-8," + encodeURIComponent(text)} className="button-primary">Descargar lista</a>
         <button type="button" className="button-secondary" onClick={() => setChecked(tasks.map(() => false))}>Reiniciar lista</button>
       </div>
+      <details>
+        <summary className="cursor-pointer py-2 font-semibold text-green-900">Ver lista para copiar</summary>
+        <textarea aria-label="Resumen del cierre" className="mt-2 w-full rounded-xl border p-3 text-base" rows={8} readOnly value={text} onFocus={event => event.currentTarget.select()} />
+      </details>
     </>
   );
 }

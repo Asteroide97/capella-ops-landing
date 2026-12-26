@@ -257,7 +257,7 @@ test("Las tarjetas y los campos de la demo pueden reducir su ancho en móvil", a
 });
 
 test("Las guías públicas coinciden con los planes y no anuncian servicios fiscales", () => {
-  const guide = file => fs.readFileSync(path.resolve(root, "../public", file), "utf8");
+  const guide = file => fs.readFileSync(path.resolve(root, "../public", file), "utf8").replaceAll("\r\n", "\n");
   const full = guide("llms-full.txt");
   const short = guide("llms.txt");
   assert.match(short, /https:\/\/www\.capellaops\.com\/llms-full\.txt/);
@@ -525,7 +525,7 @@ test("Nueve calculadoras manejan saldos, importes, plazos y datos no válidos", 
   assert.match(run("control-de-almacenes", [10, 12, 12, 10]).note, /diferencias/);
 });
 
-test("La lista descargable de cierre refleja las tareas marcadas y se reinicia", t => {
+test("La lista descargable de cierre refleja las tareas marcadas y se reinicia", async t => {
   const { GuideTool } = load("@/components/sections/guide-tool");
   let state;
   t.mock.method(React, "useState", init => {
@@ -549,7 +549,18 @@ test("La lista descargable de cierre refleja las tareas marcadas y se reinicia",
   assert.equal(file().match(/\[ \]/g).length, 5);
   controls().find(p => p.type === "checkbox").onChange();
   assert.equal(file().match(/\[x\]/g).length, 1);
-  controls().find(p => p.onClick).onClick();
+  const link = controls().find(p => p.download);
+  const previous = Object.getOwnPropertyDescriptor(globalThis,"window");
+  t.after(() => { if (previous) Object.defineProperty(globalThis,"window",previous); else delete globalThis.window; });
+  let clear;
+  globalThis.window = {setTimeout(fn) { clear = fn; }};
+  const anchor = {href:link.href};
+  link.onClick({currentTarget:anchor});
+  assert.ok(anchor.href.startsWith("blob:"));
+  assert.equal(await (await fetch(anchor.href)).text(), decodeURIComponent(link.href.split(",")[1]));
+  clear();
+  assert.equal(anchor.href,link.href);
+  controls().find(p => p.children === "Reiniciar lista").onClick();
   assert.doesNotMatch(file(), /\[x\]/);
 });
 
@@ -634,4 +645,20 @@ test("El navegador simulado registra una vista por ruta y distingue clics intern
   mod.Visit();
   listener({isTrusted:true,target:new Target("/demo")});
   assert.equal(captured.length,40);
+});
+
+test("Una entrega rechazada conserva el identificador y el origen sin copiar la respuesta", async t => {
+  const { metric } = load("@/lib/metrics");
+  env.CAPELLA_METRICS_API = "https://example.invalid";
+  env.CAPELLA_METRICS_KEY = "x".repeat(32);
+  t.after(() => { delete env.CAPELLA_METRICS_API; delete env.CAPELLA_METRICS_KEY; });
+  let warning, id;
+  t.mock.method(console, "info", () => {});
+  t.mock.method(console, "warn", line => { warning = line; });
+  t.mock.method(globalThis, "fetch", async (_,options) => {
+    id = JSON.parse(options.body).id;
+    return new Response("private", {status:400});
+  });
+  await metric("view","/ayuda","","","google/cpc/qa");
+  assert.equal(warning, "capella_metrics_unavailable|" + id + "|http_400|view|/ayuda|google/cpc/qa");
 });
