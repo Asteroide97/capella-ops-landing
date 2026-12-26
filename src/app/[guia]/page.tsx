@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Container } from "@/components/ui/container";
+import { guides } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return guides.map(({ slug }) => ({ guia: slug }));
+}
+
+type Props = { params: Promise<{ guia: string }> };
+
+async function getGuide({ params }: Props) {
+  const { guia } = await params;
+  return guides.find(item => item.slug === guia) ?? notFound();
+}
+
+export async function generateMetadata(props: Props) {
+  const guide = await getGuide(props);
+  return pageMetadata("/" + guide.slug, guide.title, guide.description);
+}
+
+export default async function GuidePage(props: Props) {
+  const guide = await getGuide(props);
+  const related = guides.find(item => item.slug === guide.related);
+  return (
+    <Container>
+      <article className="mx-auto max-w-3xl space-y-10 py-12 sm:py-20">
+        <header className="space-y-5">
+          <Link href="/modulos" className="font-semibold text-green-800 underline underline-offset-4">Ver todos los módulos</Link>
+          <h1 className="text-balance text-4xl sm:text-6xl">{guide.title}</h1>
+          <p className="font-semibold text-green-800">{guide.label}</p>
+          <p className="text-lg leading-8">{guide.description}</p>
+        </header>
+        <section className="space-y-5">
+          <h2 className="text-3xl">{guide.how}</h2>
+          <ol className="list-decimal space-y-4 pl-6 leading-7 marker:font-semibold marker:text-green-800">
+            {guide.steps.map(step => <li key={step} className="pl-2">{step}</li>)}
+          </ol>
+        </section>
+        <section className="surface-panel space-y-4 p-6 sm:p-9">
+          <h2 className="text-2xl">{guide.question}</h2>
+          <p>{guide.answer}</p>
+          {related && <Link className="inline-block font-semibold text-green-800 underline underline-offset-4" href={"/" + related.slug}>{related.title}</Link>}
+        </section>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="/planes">Comparar planes y precios</ButtonLink>
+          <ButtonLink href="/demo" variant="secondary">Solicitar demo</ButtonLink>
+        </div>
+      </article>
+    </Container>
+  );
+}

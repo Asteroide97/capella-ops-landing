@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import {
   flowSteps,
@@ -31,12 +31,11 @@ const productLayers = [
   "CRM y proyectos en Total"
 ] as const;
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/producto" },
-  title: "Producto",
-  description:
-    "Sistema operativo para controlar inventario, ventas, clientes, compras, proyectos y reportes desde una sola plataforma."
-};
+export const metadata = pageMetadata(
+  "/producto",
+  "Sistema de gestión para pequeñas empresas",
+  "Descubre cómo conectar pedidos, existencias y ventas en Capella Ops. Organiza a tu equipo por almacén y añade CRM y proyectos con Total."
+);
 
 export default function ProductPage() {
   return (
@@ -46,7 +45,7 @@ export default function ProductPage() {
           <div className="space-y-6">
             <span className="eyebrow">Producto</span>
             <h1 className="text-balance text-5xl font-semibold tracking-[-0.05em] text-ink sm:text-6xl">
-              Un sistema operativo para controlar tu negocio desde un solo lugar
+              Sistema de gestión para pequeñas empresas
             </h1>
             <p className="max-w-2xl text-balance text-lg leading-8 text-slate-700">
               Capella Ops centraliza inventario, ventas, clientes, compras, proyectos y reportes para que tu

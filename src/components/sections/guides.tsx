@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { Container } from "@/components/ui/container";
+import { guides } from "@/lib/guides";
+import catalog from "@/lib/commercial.json";
+
+export function GuideLinks() {
+  return (
+    <section className="pb-16">
+      <Container>
+        <h2 className="mb-6 text-3xl sm:text-4xl">Guías para gestionar tu negocio</h2>
+        <ul className="grid gap-x-12 lg:grid-cols-2">
+          {guides.map(guide => (
+            <li className="border-b border-green-900/15" key={guide.slug}>
+              <Link href={"/" + guide.slug} className="block py-4 font-semibold text-green-900 hover:underline">
+                {guide.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+const questions = [
+  ["¿Cuándo empieza la prueba gratuita?", `Los ${catalog.trialDays} días empiezan cuando verificas tu teléfono por SMS. Puedes probar cualquiera de los tres planes.`],
+  ["¿Qué plan necesito para vender en mostrador?", "Pro y Total incluyen punto de venta, tickets y turnos de caja. Básico incluye inventario y compras para un almacén."],
+  ["¿Cuántos almacenes puedo gestionar?", "Básico incluye un almacén y Pro hasta tres. Total admite varios almacenes. Si necesitas más de tres, confirma la capacidad con un asesor."],
+  ["¿El propietario cuenta como usuario?", "Sí. El límite de cada plan incluye al propietario. Cada persona accede a las funciones según su rol y los almacenes asignados."]
+];
+
+export function Questions() {
+  return (
+    <section>
+      <Container>
+        <div className="surface-panel p-6 sm:p-10">
+          <h2 className="mb-5 text-3xl sm:text-4xl">Preguntas frecuentes sobre Capella Ops</h2>
+          {questions.map(([question, answer]) => (
+            <details key={question} className="border-t border-green-900/15">
+              <summary className="cursor-pointer py-4 font-semibold">{question}</summary>
+              <p className="max-w-3xl pb-5">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

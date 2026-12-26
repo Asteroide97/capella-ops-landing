@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import catalog from "@/lib/commercial.json";
 import { planByCode, periodName } from "@/lib/pricing";
 import { DemoForm } from "@/components/forms/demo-form";
 import { Container } from "@/components/ui/container";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/demo" },
-  title: "Solicitar demo",
-  description:
-    "Solicita una demo de Capella Ops y comparte qué necesitas ordenar en inventario, ventas, compras, clientes o proyectos."
-};
+export const metadata = pageMetadata(
+  "/demo",
+  "Solicita una demo de inventario y ventas",
+  "Cuéntanos cómo gestionas compras, almacenes y ventas. Un asesor te mostrará qué funciones de Capella Ops puede usar tu equipo según el plan."
+);
 
 type Query = Record<string, string | string[] | undefined>;
 

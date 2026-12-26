@@ -1,18 +1,37 @@
 # Capella Ops
 
-> Software de gestión para negocios en Latinoamérica. Permite controlar existencias por almacén, gestionar compras y, según el plan, registrar ventas y dar seguimiento a clientes y proyectos.
+> Capella Ops es un software web de inventario y compras para negocios en Latinoamérica. Pro y Total incluyen punto de venta (POS) y reportes de ventas. Total añade gestión de clientes (CRM), cotizaciones y proyectos.
 
-## Información oficial
+## Guía de la web pública
 
-- [Producto](https://www.capellaops.com/producto): descripción de la plataforma.
-- [Módulos](https://www.capellaops.com/modulos): inventario, punto de venta, CRM y proyectos.
-- [Planes](https://www.capellaops.com/planes): precios en dólares estadounidenses (USD) y límites por plan.
-- [Solicitar una demostración](https://www.capellaops.com/demo): contacto con un asesor.
-- [Descripción ampliada](https://www.capellaops.com/llms-full.txt): funciones, límites y ejemplos de uso.
+- [Inicio](https://www.capellaops.com/): existencias por almacén, reposición y permisos del equipo.
+- [Producto](https://www.capellaops.com/producto): cómo se conectan compras, inventario, ventas y seguimiento comercial.
+- [Módulos](https://www.capellaops.com/modulos): tareas disponibles por plan, desde el kardex hasta los turnos de caja y los cronogramas.
+- [Planes y precios](https://www.capellaops.com/planes): tarifas mensuales y anuales en USD con IVA, usuarios incluidos y límites de almacenes.
+- [Demostración](https://www.capellaops.com/demo): solicita a un asesor una revisión de las funciones que necesita tu equipo.
+- [Distribuidores](https://www.capellaops.com/distribuidores): programa para consultores, agencias e implementadores. Las comisiones dependen del convenio.
+- [Guía completa](https://www.capellaops.com/llms-full.txt): comparativa de planes, preguntas frecuentes, roles y ejemplos de uso.
 
-## Disponibilidad
+## ¿Qué plan elegir?
 
-La prueba gratuita dura 15 días. La contratación se gestiona con un asesor.
+- Básico: inventario y compras para 2 usuarios y 1 almacén.
+- Pro: ventas en mostrador y caja para 3 usuarios y hasta 3 almacenes.
+- Total: CRM y proyectos para 4 usuarios y varios almacenes. Confirma con un asesor si necesitas más de 3.
+
+El propietario cuenta como usuario. La prueba de cualquier plan dura 15 días desde la verificación por SMS. La contratación se gestiona con un asesor. Contacto: contacto@capellaops.com.
+
+## Guías prácticas
+
+- [Software de inventario para pequeñas empresas](https://www.capellaops.com/software-de-inventario)
+- [Punto de venta con tickets y turnos de caja](https://www.capellaops.com/punto-de-venta)
+- [Control de almacenes y permisos por usuario](https://www.capellaops.com/control-de-almacenes)
+- [Sistema de inventario y ventas para comercios](https://www.capellaops.com/sistema-de-inventario-y-ventas)
+- [Kardex de inventario con entradas y salidas](https://www.capellaops.com/kardex-de-inventario)
+- [Software de inventario para ferreterías](https://www.capellaops.com/software-para-ferreterias)
+- [Software para tiendas con inventario y caja](https://www.capellaops.com/software-para-tiendas)
+- [Gestión de compras y órdenes a proveedores](https://www.capellaops.com/gestion-de-compras)
+- [CRM para pymes y seguimiento de cotizaciones](https://www.capellaops.com/crm-para-pymes)
+- [Gestión de proyectos, tareas y cronogramas](https://www.capellaops.com/gestion-de-proyectos)
 
 ## Documentos legales
 

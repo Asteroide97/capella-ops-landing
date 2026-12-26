@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+
+export const origin = "https://www.capellaops.com";
+
+export function pageMetadata(path: string, heading: string, description: string): Metadata {
+  const title = heading + " | Capella Ops";
+  const images = [{ url: origin + "/opengraph-image", width: 1200, height: 630, alt: "Capella Ops · Inventario, compras y punto de venta" }];
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title, description, images, url: path, siteName: "Capella Ops", locale: "es_MX", type: "website"
+    },
+    twitter: { card: "summary_large_image", title, description, images }
+  };
+}
+
+export const identity = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": origin + "/#organization",
+      name: "Capella Ops",
+      url: origin,
+      email: "contacto@capellaops.com",
+      logo: origin + "/icon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": origin + "/#website",
+      name: "Capella Ops",
+      url: origin,
+      inLanguage: "es",
+      publisher: { "@id": origin + "/#organization" }
+    }
+  ]
+};

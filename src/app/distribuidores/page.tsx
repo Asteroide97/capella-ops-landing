@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import { moduleCatalog } from "@/lib/site";
 import { DistributorCalculator } from "@/components/marketing/distributor-calculator";
@@ -32,12 +32,11 @@ const partnerSteps = [
   }
 ];
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/distribuidores" },
-  title: "Distribuidores",
-  description:
-    "Consulta las condiciones del programa de distribuidores de Capella Ops y calcula una comisión de ejemplo."
-};
+export const metadata = pageMetadata(
+  "/distribuidores",
+  "Programa de distribuidores de software de gestión",
+  "Conoce el programa de Capella Ops para consultores, agencias e implementadores. Simula comisiones por plan y consulta las condiciones del convenio."
+);
 
 export default function DistributorsPage() {
   return (

@@ -21,37 +21,7 @@ const displayFont = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.capellaops.com"),
-  title: {
-    default: "Capella Ops | Sistema operativo para inventario, ventas y operaciones",
-    template: "%s | Capella Ops"
-  },
-  description:
-    "Capella Ops reúne inventario y compras, con punto de venta, CRM y proyectos según tu plan.",
-  keywords: [
-    "Capella Ops",
-    "inventario",
-    "POS",
-    "CRM",
-    "compras",
-    "proyectos",
-    "SaaS empresarial",
-    "software de operaciones"
-  ],
-  openGraph: {
-    title: "Capella Ops",
-    description:
-      "El sistema operativo para controlar inventario, ventas y operaciones desde una sola plataforma.",
-    url: "https://www.capellaops.com",
-    siteName: "Capella Ops",
-    locale: "es_MX",
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Capella Ops",
-    description:
-      "Inventario, POS, clientes, compras y proyectos en una sola plataforma diseñada para negocios con operación real."
-  }
+  title: "Capella Ops"
 };
 
 export default function RootLayout({

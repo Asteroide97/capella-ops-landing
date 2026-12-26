@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { GuideLinks } from "@/components/sections/guides";
+import { pageMetadata } from "@/lib/seo";
 
 import { moduleCatalog } from "@/lib/site";
 import { PlanComparison } from "@/components/sections/plan-comparison";
@@ -7,12 +8,11 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/modulos" },
-  title: "Módulos",
-  description:
-    "Conoce los módulos de Capella Ops para inventario, POS, CRM, compras, proyectos y reportes."
-};
+export const metadata = pageMetadata(
+  "/modulos",
+  "Módulos de inventario, POS, compras, CRM y proyectos",
+  "Consulta las funciones de cada plan de Capella Ops, desde el kardex y las órdenes de compra hasta los tickets, las cotizaciones y los proyectos."
+);
 
 export default function ModulesPage() {
   return (
@@ -62,6 +62,7 @@ export default function ModulesPage() {
         </Container>
       </section>
 
+      <GuideLinks />
       <section className="section-space pt-0">
         <Container>
           <div className="surface-panel p-8 sm:p-10 lg:p-12">

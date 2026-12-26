@@ -285,7 +285,7 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
       assert.equal(new URL(url).origin, base);
       return new URL(url).pathname;
     }));
-    assert.equal(routes.size, 8);
+    assert.equal(routes.size, 18);
     assert.ok(read("robots.txt.body").includes("Sitemap: " + base + "/sitemap.xml"));
     for (const route of routes) {
       const html = route === "/demo" ? await demo({}) : read((route.slice(1) || "index") + ".html");
@@ -412,3 +412,45 @@ test("R12: un reintento conserva el ID y un fallo no duplica el correo", async t
   assert.equal(calls[0].campaign,"-");
   assert.ok(!JSON.stringify(calls).includes("@"));
 });
+
+test("Las guías son únicas, están relacionadas y aparecen en ambos archivos LLM", () => {
+  const { guides } = load("@/lib/guides");
+  const slugs = new Set(guides.map(g => g.slug));
+  assert.equal(slugs.size, 10);
+  assert.equal(slugs.size, guides.length);
+  const docs = ["llms.txt", "llms-full.txt"].map(file =>
+    fs.readFileSync(path.join(root, "../public", file), "utf8"));
+  for (const guide of guides) {
+    assert.ok(slugs.has(guide.related));
+    assert.notEqual(guide.related, guide.slug);
+    for (const doc of docs) assert.ok(doc.includes("https://www.capellaops.com/" + guide.slug + ")"));
+  }
+});
+
+if (process.env.CAPELLA_CHECK_BUILD === "1") {
+  test("Las guías se publican con metadatos propios y enlaces desde la portada", () => {
+    const { guides } = load("@/lib/guides");
+    const read = file => fs.readFileSync(path.resolve(root, "../.next/server/app", file), "utf8");
+    const home = read("index.html");
+    const sitemap = read("sitemap.xml.body");
+    const graph = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.deepEqual(graph["@graph"].map(node => node["@type"]), ["Organization", "WebSite"]);
+    const titles = new Set();
+    for (const { slug, title } of guides) {
+      const html = read(slug + ".html");
+      const url = "https://www.capellaops.com/" + slug;
+      assert.ok(sitemap.includes("<loc>" + url + "</loc>"));
+      assert.ok(home.includes('href="/' + slug + '"'));
+      assert.ok(html.includes('<link rel="canonical" href="' + url + '"'));
+      assert.ok(html.includes('<meta property="og:url" content="' + url + '"'));
+      assert.ok(html.includes('<meta property="og:title" content="' + title + ' | Capella Ops"'));
+      assert.ok(html.includes("<title>" + title + " | Capella Ops</title>"));
+      assert.equal(html.match(/<h1\b/g)?.length, 1);
+      assert.doesNotMatch(html, /noindex/i);
+      assert.ok(html.includes('property="og:image" content="https://www.capellaops.com/opengraph-image'));
+      assert.ok(html.includes('name="twitter:image" content="https://www.capellaops.com/opengraph-image'));
+      titles.add(title);
+    }
+    assert.equal(titles.size, guides.length);
+  });
+}

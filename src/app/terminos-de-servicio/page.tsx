@@ -1,6 +1,6 @@
 import catalog from "@/lib/commercial.json";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import { LegalPage } from "@/components/legal/legal-page";
 
@@ -67,12 +67,11 @@ const termsSections = [
   }
 ] as const;
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/terminos-de-servicio" },
-  title: "Términos de servicio",
-  description:
-    "Consulta los Términos de Servicio completos de Capella Ops sobre uso de la plataforma, planes, pagos, limitaciones, propiedad intelectual y jurisdicción."
-};
+export const metadata = pageMetadata(
+  "/terminos-de-servicio",
+  "Términos de servicio",
+  "Consulta los Términos de Servicio completos de Capella Ops sobre uso de la plataforma, planes, pagos, limitaciones, propiedad intelectual y jurisdicción."
+);
 
 export default function TermsOfServicePage() {
   return (

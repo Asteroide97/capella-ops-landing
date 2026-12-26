@@ -1,24 +1,29 @@
-import type { Metadata } from "next";
+import { GuideLinks, Questions } from "@/components/sections/guides";
+import { pageMetadata, identity } from "@/lib/seo";
 
 import { CTASection } from "@/components/sections/cta-section";
 import { Hero } from "@/components/sections/hero";
 import { ProblemSection } from "@/components/sections/problem-section";
 import { SolutionSection } from "@/components/sections/solution-section";
 
-export const metadata: Metadata = {
+export const metadata = {
   verification: { other: { "msvalidate.01": "7932A1C01B07588119D476506E62EED0" } },
-  alternates: { canonical: "/" },
-  title: "Sistema operativo para inventario, ventas y operaciones",
-  description:
-    "Capella Ops unifica inventario, POS, clientes, compras, proyectos y reportes para negocios que necesitan orden, visibilidad y control."
+  ...pageMetadata(
+    "/",
+    "Software de inventario y punto de venta",
+    "Controla existencias, compras y ventas con Capella Ops. Compara planes por almacenes y usuarios y prueba el sistema gratis durante 15 días."
+  )
 };
 
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(identity) }} />
       <Hero />
       <ProblemSection />
       <SolutionSection />
+      <GuideLinks />
+      <Questions />
       <CTASection />
     </>
   );

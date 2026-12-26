@@ -1,6 +1,16 @@
 # Capella Ops para negocios en Latinoamérica
 
-Capella Ops es una plataforma web para administrar inventario, compras y ventas. El plan Total también incorpora gestión comercial y de proyectos. La página pública es https://www.capellaops.com/ y el acceso para usuarios es https://app.capellaops.com/.
+Capella Ops es una plataforma web para administrar inventario, compras y ventas. El plan Total también incorpora gestión comercial y de proyectos. La página pública es https://www.capellaops.com/.
+
+## ¿Qué plan necesito?
+
+| Necesidad | Plan mínimo | Usuarios incluidos | Almacenes |
+| --- | --- | --- | --- |
+| Controlar inventario y compras en un almacén | Básico | 2 | 1 |
+| Vender en mostrador o trabajar con dos o tres almacenes | Pro | 3 | 3 |
+| Gestionar oportunidades, cotizaciones o proyectos | Total | 4 | Varios, consultar si son más de 3 |
+
+Consulta la [comparativa de planes](https://www.capellaops.com/planes) para confirmar precios y límites vigentes.
 
 ## ¿Cuánto cuesta Capella Ops?
 
@@ -30,6 +40,28 @@ $39.99 USD al mes o $407.90 USD al año. Incluye 4 usuarios y varios almacenes. 
 - CRM, oportunidades y cotizaciones.
 - Cronogramas y avance de proyectos.
 
+## ¿Cómo se usa Capella Ops?
+
+### ¿Cómo puedo saber qué materiales debo reponer?
+
+En todos los planes puedes consultar existencias por almacén y revisar las alertas de stock. El kardex muestra las entradas y salidas de cada material. Por ejemplo, si un artículo está por debajo del mínimo, puedes revisar sus últimos movimientos antes de preparar una orden de compra.
+
+### ¿Cómo se recibe una compra?
+
+1. El equipo de compras registra al proveedor y prepara la orden de compra.
+2. El almacenista recibe la orden emitida en un almacén que tenga asignado.
+3. El equipo comprueba la entrada en el kardex y consulta las existencias del almacén.
+
+### ¿Puedo vender y revisar los tickets con Básico?
+
+Básico incluye inventario y compras. Para vender en mostrador necesitas Pro o Total. El cajero registra ventas en un turno abierto. Los reportes de ventas permiten consultar las ventas registradas, los turnos de caja y los tickets según los permisos de cada persona.
+
+### ¿Cómo doy seguimiento a una cotización y a un proyecto?
+
+En Total, el equipo comercial registra al cliente, da seguimiento a la oportunidad, prepara la cotización y consulta las actividades pendientes. El equipo de proyectos puede organizar las tareas en un cronograma y revisar fechas y avances.
+
+Más información sobre el [producto](https://www.capellaops.com/producto) y los [módulos de cada plan](https://www.capellaops.com/modulos).
+
 ## ¿Qué puede hacer cada empleado?
 
 El propietario y los administradores gestionan al equipo según sus permisos. Los roles operativos con acceso por almacén son Usuario, Almacenista, Cajero, Comprador y Supervisor. Las funciones disponibles dependen del plan y de los almacenes autorizados.
@@ -38,9 +70,28 @@ El propietario y los administradores gestionan al equipo según sus permisos. Lo
 - En Pro y Total, un usuario puede consultar existencias y vender a precio de catálogo. Un cajero registra ventas en un turno abierto y consulta tickets.
 - En Total, el ejecutivo comercial gestiona clientes, oportunidades y cotizaciones. El gerente de proyectos organiza fechas, tareas y avances.
 
-## ¿Cómo se contrata?
+## ¿Cómo funciona la prueba gratuita y cómo se contrata?
 
 La prueba gratuita dura 15 días desde la verificación del teléfono por SMS. Para conocer las condiciones de contratación y elegir un plan, solicita una demostración con un asesor en https://www.capellaops.com/demo.
+
+Puedes probar cualquiera de los tres planes. Para preparar la demostración, indica cuántas personas usarán el sistema, cuántos almacenes manejas y si necesitas caja, CRM o proyectos. Contacto: contacto@capellaops.com.
+
+## ¿Cómo funciona el programa de distribuidores?
+
+Consultores, agencias e implementadores pueden presentar Capella Ops a sus clientes y ofrecer servicios de implementación, soporte o capacitación. El [simulador de comisiones](https://www.capellaops.com/distribuidores) utiliza como ejemplo el 30 % de la mensualidad durante los primeros 12 meses. La base de cálculo, los impuestos y la comisión definitiva dependen del convenio firmado.
+
+## Guías prácticas
+
+- [Software de inventario para pequeñas empresas](https://www.capellaops.com/software-de-inventario)
+- [Punto de venta con tickets y turnos de caja](https://www.capellaops.com/punto-de-venta)
+- [Control de almacenes y permisos por usuario](https://www.capellaops.com/control-de-almacenes)
+- [Sistema de inventario y ventas para comercios](https://www.capellaops.com/sistema-de-inventario-y-ventas)
+- [Kardex de inventario con entradas y salidas](https://www.capellaops.com/kardex-de-inventario)
+- [Software de inventario para ferreterías](https://www.capellaops.com/software-para-ferreterias)
+- [Software para tiendas con inventario y caja](https://www.capellaops.com/software-para-tiendas)
+- [Gestión de compras y órdenes a proveedores](https://www.capellaops.com/gestion-de-compras)
+- [CRM para pymes y seguimiento de cotizaciones](https://www.capellaops.com/crm-para-pymes)
+- [Gestión de proyectos, tareas y cronogramas](https://www.capellaops.com/gestion-de-proyectos)
 
 ## Referencias oficiales
 

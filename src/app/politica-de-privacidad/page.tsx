@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import { LegalPage } from "@/components/legal/legal-page";
 
@@ -53,12 +53,11 @@ const privacySections = [
   }
 ] as const;
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/politica-de-privacidad" },
-  title: "Política de privacidad",
-  description:
-    "Consulta la Política de Privacidad completa de Capella Ops sobre tratamiento de datos, seguridad, cookies, transferencias y derechos del usuario."
-};
+export const metadata = pageMetadata(
+  "/politica-de-privacidad",
+  "Política de privacidad",
+  "Consulta la Política de Privacidad completa de Capella Ops sobre tratamiento de datos, seguridad, cookies, transferencias y derechos del usuario."
+);
 
 export default function PrivacyPolicyPage() {
   return (

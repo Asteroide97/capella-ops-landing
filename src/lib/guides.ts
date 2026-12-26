@@ -1,0 +1,152 @@
+export const guides = [
+  {
+    slug: "software-de-inventario",
+    title: "Software de inventario para pequeñas empresas",
+    label: "¿Qué hace falta reponer?",
+    description: "Consulta existencias por almacén, registra entradas y salidas y revisa alertas de stock con Capella Ops. El inventario está incluido desde el plan Básico.",
+    how: "Cómo preparar una lista de reposición",
+    steps: [
+      "Selecciona un almacén y revisa los materiales bajo el mínimo.",
+      "Consulta el kardex de cada artículo para distinguir una salida habitual de un ajuste puntual.",
+      "Revisa las órdenes pendientes antes de pedir más unidades al proveedor."
+    ],
+    question: "¿Cuánto conviene pedir?",
+    answer: "Si quieres tener 30 piezas, quedan 12 y ya esperas 8, faltan 10 para alcanzar tu objetivo. Haz este cálculo con las entregas confirmadas y revisa si habrá más salidas antes de recibirlas.",
+    related: "kardex-de-inventario"
+  },
+  {
+    slug: "punto-de-venta",
+    title: "Punto de venta con tickets y turnos de caja",
+    label: "Ventas en mostrador",
+    description: "Registra ventas en un turno abierto y consulta tickets e historial de ventas. El punto de venta de Capella Ops está incluido en los planes Pro y Total.",
+    how: "Cómo revisar una venta al cambiar de turno",
+    steps: [
+      "Identifica el almacén y el turno en que se atendió al cliente.",
+      "Localiza la venta en el historial y consulta su ticket.",
+      "Contrasta los artículos y cantidades con lo que recibió el cliente antes de revisar el siguiente turno."
+    ],
+    question: "¿Por qué revisar el turno además del día?",
+    answer: "Si dos cajeros atienden el mismo mostrador, el total del día reúne ventas de ambos. Una diferencia detectada a mediodía se investiga mejor revisando los tickets del turno de la mañana. El acceso a los reportes depende del rol asignado.",
+    related: "software-para-tiendas"
+  },
+  {
+    slug: "control-de-almacenes",
+    title: "Control de almacenes y permisos por usuario",
+    label: "Existencias por ubicación",
+    description: "Consulta el inventario de cada almacén y asigna accesos según las tareas de tu equipo. Compara los límites de Básico, Pro y Total en Capella Ops.",
+    how: "Cómo investigar diferencias entre ubicaciones",
+    steps: [
+      "Cuenta las unidades de cada ubicación por separado y anota la hora del conteo.",
+      "Comprueba en qué almacén se registró la última recepción y revisa las salidas posteriores.",
+      "Verifica los permisos de quienes reciben material y documenta la causa antes de ajustar existencias."
+    ],
+    question: "¿Qué pasa si el total coincide?",
+    answer: "Si el sistema muestra 12 cajas en tienda y 8 en bodega, pero cuentas 10 en cada lugar, el total de 20 oculta una diferencia. Básico permite un almacén y Pro hasta tres. Para más de tres, confirma la capacidad de Total con un asesor.",
+    related: "kardex-de-inventario"
+  },
+  {
+    slug: "sistema-de-inventario-y-ventas",
+    title: "Sistema de inventario y ventas para comercios",
+    label: "De la recepción al ticket",
+    description: "Relaciona compras, movimientos de almacén y tickets de venta con Capella Ops. Aprende a revisar el saldo al final del día con Pro o Total.",
+    how: "Cómo conciliar las ventas con el inventario",
+    steps: [
+      "Anota la existencia inicial de un artículo y suma las recepciones del día.",
+      "Revisa las unidades vendidas en los tickets del mismo almacén y periodo.",
+      "Compara el saldo esperado con el kardex. Incluye otras salidas y ajustes una sola vez."
+    ],
+    question: "¿Cómo evitar contar dos veces una salida?",
+    answer: "Con 15 unidades iniciales, 6 recibidas y 4 vendidas, esperarías 17 unidades si no hubo otros movimientos. Si las cuatro piezas ya figuran como salida en el kardex, usa el ticket para comprobar esa salida y evita restarlas otra vez.",
+    related: "punto-de-venta"
+  },
+  {
+    slug: "kardex-de-inventario",
+    title: "Kardex de inventario con entradas y salidas",
+    label: "¿Qué es un kardex?",
+    description: "El kardex es el historial de movimientos de un artículo. Permite reconstruir su saldo a partir de entradas, salidas y ajustes. Está incluido en todos los planes de Capella Ops.",
+    how: "Cómo leer el kardex de un artículo",
+    steps: [
+      "Elige el material y el almacén. Parte de un saldo que hayas comprobado con un conteo físico.",
+      "Suma las entradas y resta las salidas en orden de fecha. Aplica cada ajuste con su signo.",
+      "Compara el último saldo con el conteo actual y busca el primer movimiento que explique la diferencia."
+    ],
+    question: "¿Cómo se calcula el saldo final?",
+    answer: "Supón que empiezas con 40 piezas, recibes 12, entregas 7 y registras un ajuste de menos 2 por daño. El saldo es 40 + 12 − 7 − 2 = 43 piezas. Si cuentas 42, queda una pieza por investigar.",
+    related: "software-de-inventario"
+  },
+  {
+    slug: "software-para-ferreterias",
+    title: "Software de inventario para ferreterías",
+    label: "Piezas, cajas y presentaciones",
+    description: "Organiza compras y existencias de tornillos, herramientas y materiales por almacén. Añade ventas en mostrador con los planes Pro y Total de Capella Ops.",
+    how: "Cómo evitar diferencias entre cajas y piezas",
+    steps: [
+      "Distingue medidas y presentaciones en el nombre del material, por ejemplo, tornillo de 6 mm y tornillo de 8 mm.",
+      "Acuerda con tu equipo en qué unidad se cuenta cada artículo antes de recibir al proveedor.",
+      "Revisa que el conteo físico y las salidas de mostrador estén expresados en la misma unidad."
+    ],
+    question: "¿Cómo registrar una compra por caja si vendes por pieza?",
+    answer: "Si recibes tres cajas de 50 tornillos y llevas el inventario por pieza, la entrada equivale a 150 tornillos. Tras vender 18 quedan 132. Comprueba el contenido por caja en cada pedido, especialmente cuando cambies de proveedor.",
+    related: "gestion-de-compras"
+  },
+  {
+    slug: "software-para-tiendas",
+    title: "Software para tiendas con inventario y caja",
+    label: "Cierre de tienda",
+    description: "Revisa existencias, tickets y turnos de caja antes de cerrar tu tienda. Conoce cómo organizar la reposición del día siguiente con Capella Ops Pro o Total.",
+    how: "Qué revisar antes de cerrar la tienda",
+    steps: [
+      "Consulta los tickets de los turnos del día e identifica los productos con más salidas.",
+      "Cuenta los artículos de alta rotación y compara las cantidades con el inventario de la tienda.",
+      "Separa los pedidos pendientes de recibir de los productos que aún necesitas comprar."
+    ],
+    question: "¿Qué conviene dejar al siguiente turno?",
+    answer: "Anota el artículo, las unidades disponibles y el pedido pendiente. Por ejemplo, si quedan dos paquetes de café y se esperan doce, el siguiente turno podrá comprobar la entrega antes de emitir otra orden y evitar una compra duplicada.",
+    related: "sistema-de-inventario-y-ventas"
+  },
+  {
+    slug: "gestion-de-compras",
+    title: "Gestión de compras y órdenes a proveedores",
+    label: "Recepción de materiales",
+    description: "Organiza proveedores, órdenes de compra y recepción de inventario en Capella Ops. Compras está disponible en Básico, Pro y Total.",
+    how: "Cómo comprobar un pedido al recibirlo",
+    steps: [
+      "Revisa el proveedor, los materiales y las cantidades de la orden emitida.",
+      "Cuenta la entrega en el almacén de destino y compara cada presentación con el pedido.",
+      "Comprueba las entradas en el kardex y comunica cualquier diferencia al responsable de compras."
+    ],
+    question: "¿Qué revisar si llega menos material del solicitado?",
+    answer: "Si pediste 25 cajas y llegan 22, identifica las tres faltantes en el documento de entrega y confirma con el proveedor si habrá un segundo envío. Antes de cerrar la revisión, contrasta las existencias con la cantidad que llegó físicamente.",
+    related: "control-de-almacenes"
+  },
+  {
+    slug: "crm-para-pymes",
+    title: "CRM para pymes y seguimiento de cotizaciones",
+    label: "Gestión comercial",
+    description: "Organiza clientes, oportunidades, actividades y cotizaciones con el CRM de Capella Ops. El plan Total incluye seguimiento comercial y gestión de proyectos.",
+    how: "Cómo dar seguimiento a una cotización",
+    steps: [
+      "Registra al cliente y concreta qué necesita comprar y para cuándo.",
+      "Vincula el seguimiento a una oportunidad comercial y prepara la cotización.",
+      "Define la próxima actividad, por ejemplo, confirmar las cantidades con el comprador el viernes."
+    ],
+    question: "¿En qué se diferencian un cliente y una oportunidad?",
+    answer: "Un cliente puede tener varias compras en evaluación. Si una empresa pide material para dos obras con fechas distintas, conviene tratar cada obra como una oportunidad para revisar su cotización y el siguiente contacto por separado.",
+    related: "gestion-de-proyectos"
+  },
+  {
+    slug: "gestion-de-proyectos",
+    title: "Gestión de proyectos, tareas y cronogramas",
+    label: "Planificación del trabajo",
+    description: "Organiza tareas, consulta fechas y revisa avances de proyectos en Capella Ops Total. Aprende a preparar un cronograma para una entrega con varias etapas.",
+    how: "Cómo preparar un cronograma de entrega",
+    steps: [
+      "Identifica la fecha acordada y separa el trabajo en tareas que puedas comprobar.",
+      "Ordena las tareas según lo que deba terminar primero y asigna fechas realistas.",
+      "En cada revisión, contrasta el avance con la próxima entrega y revisa las tareas pendientes."
+    ],
+    question: "¿Cómo detectar un retraso antes de la entrega?",
+    answer: "En una instalación prevista para el viernes, la revisión de materiales del miércoles puede condicionar todo el trabajo. Si falta una pieza, revisa la orden de compra y confirma su llegada antes de mantener la fecha de instalación.",
+    related: "gestion-de-compras"
+  }
+];

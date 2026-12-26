@@ -1,22 +1,25 @@
-import type { Metadata } from "next";
+import { pageMetadata, origin } from "@/lib/seo";
 import { PricingSection } from "@/components/sections/pricing-section";
 
 import catalog from "@/lib/commercial.json";
 import { annualTotal } from "@/lib/pricing";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/planes" },
-  title: "Planes y precios en USD",
-  description: "Compara los planes Básico, Pro y Total de Capella Ops por precio, usuarios, almacenes y funciones incluidas."
-};
+export const metadata = pageMetadata(
+  "/planes",
+  `Software de inventario desde $${catalog.plans[0].monthlyPrice} USD al mes`,
+  "Compara precios mensuales y anuales de Básico, Pro y Total con IVA incluido. Consulta los límites de usuarios y almacenes y elige qué plan probar."
+);
 
 
 export default function PlansPage() {
-  const url = "https://www.capellaops.com/planes";
+  const url = origin + "/planes";
   const app = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Capella Ops",
+    "@id": origin + "/#software",
+    publisher: { "@id": origin + "/#organization", "@type": "Organization", name: "Capella Ops" },
+    featureList: catalog.plans.flatMap(plan => plan.features),
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     inLanguage: "es",

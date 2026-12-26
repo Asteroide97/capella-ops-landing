@@ -1,3 +1,4 @@
+import catalog from "@/lib/commercial.json";
 import { ProductMockup } from "@/components/marketing/product-mockup";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -18,10 +19,13 @@ export function Hero() {
               <span className="eyebrow">Gestión para negocios</span>
               <p className="text-sm font-semibold uppercase tracking-[0.32em] text-green-700">Capella Ops</p>
               <h1 className="text-balance max-w-3xl text-5xl font-semibold tracking-[-0.06em] text-ink sm:text-6xl lg:text-[4rem] lg:leading-[0.96] xl:text-[4.35rem]">
-                Controla tu inventario y las ventas de tu negocio
+                Software de inventario y punto de venta para tu negocio
               </h1>
               <p className="max-w-2xl text-balance text-lg leading-8 text-slate-700 sm:text-xl">
-                Consulta qué tienes en almacén y qué necesitas reponer. Elige Pro para vender en mostrador o Total para gestionar también clientes y proyectos.
+                Controla existencias y compras desde ${catalog.plans[0].monthlyPrice} USD al mes. Para vender en mostrador, elige Pro o Total.
+              </p>
+              <p className="font-semibold text-green-800">
+                Prueba cualquier plan gratis durante {catalog.trialDays} días.
               </p>
             </div>
 

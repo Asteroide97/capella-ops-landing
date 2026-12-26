@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import catalog from "@/lib/commercial.json";
 import { annualTotal, money, periodName } from "@/lib/pricing";
@@ -95,7 +96,7 @@ export function PricingSection({ initialPeriod = "mensual" }: { initialPeriod?: 
       <div className="my-7 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-semibold text-green-800">
         <a href="#comparar" className="underline underline-offset-4">Comparar funciones</a>
         <a href={portalUrl + "/registro"} className="underline underline-offset-4">Iniciar prueba gratis</a>
-        <a href="/demo" className="underline underline-offset-4">Hablar con un asesor</a>
+        <Link href="/demo" className="underline underline-offset-4">Hablar con un asesor</Link>
       </div>
       <PlanComparison />
     </Container>
