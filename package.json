@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "test:render": "node --test tests/initial-html.test.cjs",
     "start": "next start",
     "lint": "next lint"
   },
