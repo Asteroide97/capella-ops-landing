@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const whatsappUrl =
-  "https://wa.me/528130822452?text=Hola,%20quiero%20ser%20distribuidor%20de%20Capella%20Ops";
+  "https://wa.me/528112548064?text=Hola,%20quiero%20ser%20distribuidor%20de%20Capella%20Ops";
 
 const partnerBullets = [
   "Condiciones por convenio",
