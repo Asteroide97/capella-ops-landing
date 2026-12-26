@@ -14,8 +14,8 @@ import { ProductMockup } from "@/components/marketing/product-mockup";
 
 export const metadata = pageMetadata(
   "/producto",
-  "Sistema de gestión para pequeñas empresas",
-  "Descubre cómo conectar pedidos, existencias y ventas en Capella Ops. Organiza a tu equipo por almacén y añade CRM y proyectos con Total."
+  "Sistema de inventario, compras y ventas para pymes",
+  "Controla inventario, compras, almacenes y ventas desde un solo sistema. Conoce Capella Ops y pruébalo gratis durante 15 días."
 );
 
 export default function ProductPage() {
@@ -53,7 +53,7 @@ export default function ProductPage() {
             </div>
           </div>
 
-          <ProductMockup />
+          <div id="recorrido" className="mx-auto w-full max-w-[590px] min-w-0 scroll-mt-28"><ProductMockup /></div>
         </Container>
       </section>
 

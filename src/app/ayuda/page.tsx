@@ -1,16 +1,24 @@
+import { Resources } from "@/components/sections/resources";
+import { Lessons } from "@/components/sections/lessons";
 import Link from "next/link";
 import { InfoPage } from "@/components/sections/info-page";
 import { guides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("/ayuda", "Ayuda y herramientas para tu negocio",
-  "Calcula el punto de reorden, revisa un kardex, descarga una lista de cierre o planifica una entrega con ejercicios gratuitos de Capella Ops.");
+export const metadata = pageMetadata("/ayuda", "Plantillas de inventario para Excel y calculadoras gratis",
+  "Descarga plantillas de inventario, kardex y corte de caja. Calcula precios, márgenes y stock de seguridad sin crear una cuenta.");
 
 export default function HelpPage() {
   return (
-    <InfoPage label="Ayuda" title="¿Qué necesitas resolver hoy?"
-      intro="Elige una tarea para abrir su ejercicio. Ajusta las cifras de ejemplo y revisa el resultado sin crear una cuenta ni modificar tus registros.">
-      <h2 className="text-2xl">Herramientas por tarea</h2>
+    <InfoPage label="Ayuda" title="Recursos gratuitos para tu negocio"
+      intro="Descarga formatos para Excel y practica con cifras de ejemplo. Los cálculos se hacen en tu dispositivo y no necesitas una cuenta.">
+      <nav aria-label="Recursos" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+        {[["calculadoras","Calculadoras"],["plantillas","Plantillas"],["guias","Guías"],["ejercicios","Ejercicios"]].map(([id,label])=>
+          <a key={id} href={"#"+id} className="button-secondary">{label}</a>)}
+      </nav>
+      <Resources />
+      <Lessons />
+      <h2 id="ejercicios" className="scroll-mt-28 text-2xl">Herramientas por tarea</h2>
       <ul className="grid gap-x-8 sm:grid-cols-2">
         {guides.map(guide => (
           <li key={guide.slug} className="border-t border-green-900/15">

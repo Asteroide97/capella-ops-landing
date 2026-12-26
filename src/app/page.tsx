@@ -10,7 +10,7 @@ export const metadata = {
   verification: { other: { "msvalidate.01": "7932A1C01B07588119D476506E62EED0" } },
   ...pageMetadata(
     "/",
-    "Software de inventario y punto de venta",
+    "Software de inventario y punto de venta en México",
     "Controla existencias, compras y ventas con Capella Ops. Compara planes por almacenes y usuarios y prueba el sistema gratis durante 15 días."
   )
 };

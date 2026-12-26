@@ -74,3 +74,5 @@ section,.filters{padding:16px}
 .legend{flex-wrap:wrap;gap:10px}
 .legend h2{width:100%}
 }
+
+.search-table{overflow:auto;max-width:100%}.search-table table{min-width:550px}.period{display:inline-block;padding:14px 18px 0 0}

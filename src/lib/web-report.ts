@@ -24,6 +24,7 @@ export type Counts = ReturnType<typeof counts>;
 
 export async function report(f: Filters) {
   const total = counts();
+  let demos = 0, organicDemos = 0;
   const pages = new Map(routes.filter(p => !f.page || p === f.page).map(p => [p, counts()]));
   const days = new Map(f.days.map(d => [d, counts()]));
   const campaigns = new Map<string, Counts>();
@@ -37,10 +38,15 @@ export async function report(f: Filters) {
     const d = timestamp.slice(0, 10);
     if (!pages.has(path) || !days.has(d) || seen.has(id) ||
         key !== d + path + "-" + event + "-" + id + ".json" ||
-        !(event === "view" || event === "register_click" || isWebClick(event))) return;
+        !(event === "demo_accepted" || event === "view" || event === "register_click" || isWebClick(event))) return;
     seen.add(id);
     const source = campaignKey(typeof campaign === "string" ? campaign : null);
     if (!f.qa && isTestCampaign(source)) { excluded++; return; }
+    if (event === "demo_accepted") {
+      demos++;
+      if (source.startsWith("google/organic/")) organicDemos++;
+      return;
+    }
     const row = campaigns.get(source) ?? counts();
     campaigns.set(source, row);
     for (const item of [total, pages.get(path)!, days.get(d)!, row]) {
@@ -61,5 +67,5 @@ export async function report(f: Filters) {
       cursor = batch.hasMore ? batch.cursor : undefined;
     } while (cursor);
   }
-  return { total, pages, days, campaigns, actions, excluded };
+  return { demos, organicDemos, total, pages, days, campaigns, actions, excluded };
 }

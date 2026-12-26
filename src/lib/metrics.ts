@@ -21,7 +21,7 @@ export async function metric(event: "view" | "register_click" | "demo_accepted" 
   }
 
   const record = { id, timestamp, event, path, campaign: source };
-  const storage = event === "demo_accepted" ? undefined : storeEvent(record);
+  const storage = storeEvent(record);
   // Test visits and website-only clicks never leave the website.
   if (collectorPages.includes(path) && !isWebClick(event) && !isTestCampaign(source)) {
     await forward(id, event, path, code, cycle, source);

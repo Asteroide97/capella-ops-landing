@@ -1,3 +1,4 @@
+import type { SearchReport } from "@/lib/search-console";
 import { routes, type Counts, type Filters, type report } from "@/lib/web-report";
 
 const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -45,7 +46,7 @@ function table(rows: Map<string, Counts>, campaign = false) {
   }).join("") || '<tr><td colspan="3">Sin actividad en este periodo.</td></tr>'}</tbody></table></section>`;
 }
 
-export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>) {
+export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, search?: SearchReport) {
   const max = Math.max(1, ...[...r.days.values()].flatMap(d => [d.views, d.clicks]));
   const campaignCount = r.campaigns.size - Number(r.campaigns.has("-"));
   const options = routes.map(p => `<option value="${p}" ${p === f.page ? "selected" : ""}>${label(p)}</option>`).join("");
@@ -65,7 +66,10 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>) {
 <button>Aplicar filtros</button><a href="/metricas">Restablecer</a></form>
 <div class="stats">${[["Visitas",r.total.views],["Clics",r.total.clicks],["Campañas", campaignCount]].map(([name,n]) =>
     `<section><span>${name}</span><b>${number(Number(n))}</b></section>`).join("")}</div>
-${!r.total.views && !r.total.clicks ? "<p>Sin actividad para estos filtros.</p>" : ""}
+<section><h2>Solicitudes de demo aceptadas</h2>
+<p>${r.demos} en total, ${r.organicDemos} atribuidas a Google orgánico. Se cuentan en /demo desde el inicio de esta medición. La atribución por campaña o referencia del navegador es aproximada.</p></section>
+${organicTable(f,search)}
+${!r.total.views && !r.total.clicks && !r.demos ? "<p>Sin actividad para estos filtros.</p>" : ""}
 ${r.excluded ? `<p>${r.excluded} eventos de prueba excluidos. Activa «Incluir pruebas» para consultarlos.</p>` : ""}
 <section><div class="legend"><h2>Actividad diaria</h2><span>Visitas</span><span>Clics</span></div>
 <div class="chart">${bars}</div>
@@ -76,4 +80,21 @@ ${Object.entries({Demo:r.actions.demo_click,Planes:r.actions.plans_click,Contact
     `<div class="action"><span>${name}</span><b>${n}</b><meter aria-label="${name}" value="${n}" max="${r.total.clicks || 1}"></meter></div>`).join("")}
 </section>${table(r.campaigns,true)}</div></div>
 <p>Las visitas cuentan vistas de página. Los clics indican intención. Las fechas incluyen ambos extremos y admiten hasta 31 días por consulta.</p>`;
+}
+
+function organicTable(f:Filters,s?:SearchReport) {
+  const title = "<h2>Google Search Console</h2>";
+  if (!s || s.state !== "ready") return "<section>"+title+"<p>"+
+    (s?.state==="unavailable"?"No se pudo consultar Google. Revisa el acceso y vuelve a intentar.":"Conexión de solo lectura pendiente de configurar.")+"</p></section>";
+  const rows = (label:string,data:[string,typeof s.current[number] | undefined][]) =>
+    `<div class="search-table" tabindex="0"><table><thead><tr><th>${label}</th><th>Impresiones</th><th>Clics</th><th>CTR</th><th>Posición</th></tr></thead>
+    <tbody>${data.map(([name,row])=>`<tr><td>${escape(name)}</td>${row?
+      `<td>${number(row.impressions)}</td><td>${number(row.clicks)}</td><td>${(row.ctr*100).toFixed(1)}%</td><td>${row.position.toFixed(1)}</td>`:
+      '<td colspan="4">Sin datos disponibles</td>'}</tr>`).join("")||'<tr><td colspan="5">Sin datos disponibles</td></tr>'}</tbody></table></div>`;
+  return `<section>${title}<p>Búsqueda web · ${f.page || "22 URL públicas"} · hora del Pacífico. Los días recientes pueden estar incompletos. Los datos agrupados por página pueden diferir del total del dominio.</p>
+    ${[7,28].map(n=>`<a class="period" href="?desde=${new Date(Date.parse(f.end)-(n-1)*86400000).toISOString().slice(0,10)}&amp;hasta=${f.end}&amp;pagina=${encodeURIComponent(f.page)}&amp;qa=${Number(f.qa)}">Comparar ${n} días</a>`).join("")}
+    ${rows("Periodo",[[f.start+" a "+f.end,s.current[0]],[s.previous.startDate+" a "+s.previous.endDate,s.prior[0]]])}
+    <details><summary>Consultas principales</summary>${rows("Consulta",s.queries.map(r=>[r.keys?.[0]??"",r]))}</details>
+    <details><summary>Resultados por página</summary>${rows("Página",s.urls.map(r=>[r.keys?.[0]?.replace("https://www.capellaops.com","")??"",r]))}</details>
+    </section>`;
 }

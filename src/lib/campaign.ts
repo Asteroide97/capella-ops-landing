@@ -17,10 +17,16 @@ export function campaign() {
   if (!allowed()) return "-";
   const params = new URLSearchParams(window.location.search);
   const fields = ["utm_source", "utm_medium", "utm_campaign"];
-  const tagged = fields.some(key => params.has(key));
+  const paid = ["gclid","gbraid","wbraid","dclid","gad_source"].some(key => params.has(key));
+  const tagged = fields.some(key => params.has(key)) || paid;
   const value = campaignKey(fields.map(key => params.get(key) ?? "").join("/").toLowerCase());
   try {
     if (tagged) sessionStorage.setItem("capella_campaign", value);
+    else if (typeof document !== "undefined" && document.referrer &&
+      /^https:\/\/(www\.)?google\.(com|com\.mx|es)\//i.test(document.referrer) &&
+      sessionStorage.getItem("capella_campaign") === null) {
+      sessionStorage.setItem("capella_campaign", "google/organic/busqueda");
+    }
     return campaignKey(sessionStorage.getItem("capella_campaign"));
   } catch {
     return value;

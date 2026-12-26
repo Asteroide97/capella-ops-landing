@@ -6,7 +6,7 @@ import { annualTotal } from "@/lib/pricing";
 
 export const metadata = pageMetadata(
   "/planes",
-  `Software de inventario desde $${catalog.plans[0].monthlyPrice} USD al mes`,
+  `Precios y planes de inventario desde $${catalog.plans[0].monthlyPrice} USD/mes`,
   "Compara precios mensuales y anuales de Básico, Pro y Total con IVA incluido. Consulta los límites de usuarios y almacenes y elige qué plan probar."
 );
 

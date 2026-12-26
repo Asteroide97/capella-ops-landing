@@ -1,3 +1,4 @@
+import { PartnerLink } from "@/components/marketing/partner-link";
 import { pageMetadata } from "@/lib/seo";
 
 import { moduleCatalog } from "@/lib/site";
@@ -108,6 +109,17 @@ export default function DistributorsPage() {
         </Container>
       </section>
 
+      <section className="pb-12">
+        <Container>
+          <h2 className="mb-3 text-3xl">Recursos para distribuidores y medios</h2>
+          <p className="max-w-2xl leading-7">Usa la ficha para presentar Capella Ops en tu directorio o comparte un ejercicio de inventario con los negocios que atiendes.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a className="button-secondary" href="/recursos/capella-ops.txt" download>Descargar ficha comercial (TXT)</a>
+            <ButtonLink href="/ayuda#plantillas">Ver recursos gratuitos</ButtonLink>
+          </div>
+          <PartnerLink />
+        </Container>
+      </section>
       <section className="section-space pt-0">
         <Container className="space-y-10">
           <SectionHeading

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Secret } from "otpauth";
 import QRCode from "qrcode";
 import { account, activation, authenticator, lifetime, login, logout, valid } from "@/lib/web-admin";
+import { searchReport } from "@/lib/search-console";
 import { filters, report } from "@/lib/web-report";
 import { dashboard, documentHTML, entry } from "./view";
 
@@ -38,7 +39,8 @@ export async function GET(req: NextRequest) {
     if (!process.env.WEB_ADMIN_ACTIVATION_SHA256 || !token || !valid(await account(), token)) return html(entry(params.has("activar") ? "activar" : ""));
     const f = filters(params);
     if (!f) return html('<section><h1>Revisa los filtros</h1><p>Elige una página válida y hasta 31 días sin fechas futuras.</p><a href="/metricas">Restablecer</a></section>', 400, true);
-    return html(dashboard(f, await report(f)), 200, true);
+    const [web, search] = await Promise.all([report(f), searchReport(f)]);
+    return html(dashboard(f, web, search), 200, true);
   } catch { return failure(); }
 }
 

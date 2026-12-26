@@ -20,6 +20,17 @@ export default function AboutPage() {
         <p>Los negocios que también venden en mostrador pueden revisar tickets y turnos de caja con Pro o Total. Total añade oportunidades comerciales, cotizaciones y seguimiento de proyectos.</p>
         <Link className="inline-block font-semibold text-green-800 underline" href="/modulos">Ver las funciones de cada módulo</Link>
       </section>
+      <section className="space-y-4">
+        <h2 className="text-2xl">Tu primera prueba con datos de ejemplo</h2>
+        <p>Elige un producto y un almacén. Empieza con 100 piezas, recibe 50 y vende 5. El saldo esperado es de 145. En la demostración, pide a tu asesor que te ayude a comprobar los dos movimientos y el cierre con tu equipo.</p>
+        <figure className="mx-auto max-w-xl">
+          <video controls playsInline preload="none" aria-label="Recorrido de inventario con cifras de ejemplo" className="w-full rounded-2xl border border-green-900/15"
+            width="592" height="498" poster="/recursos/recorrido.png" src="/recursos/recorrido.mp4" />
+          <figcaption className="mt-2 text-sm text-slate-600">Simulación de una compra, una venta y el cierre de turno. Video sin audio de 30 segundos.</figcaption>
+        </figure>
+        <Link className="inline-block font-semibold text-green-800 underline" href="/producto#recorrido">Ver el recorrido interactivo de seis pasos</Link>
+        <p>Para preparar la puesta en marcha, confirma con el asesor cómo cargar tu catálogo, asignar permisos y organizar la capacitación. Para soporte, indica el paso donde surgió la duda y evita enviar contraseñas o datos personales.</p>
+      </section>
       <section className="surface-panel space-y-4 p-6 sm:p-9">
         <h2 className="text-2xl">Cómo trabajamos contigo</h2>
         <p>En una demostración puedes plantear un caso concreto, por ejemplo, cómo controlar dos almacenes. Antes de contratar, un asesor confirma contigo el plan, el periodo, el importe total y el medio de pago.</p>

@@ -108,3 +108,9 @@ Capella Ops Tecnologias SA de CV opera Capella Ops desde Monterrey, Nuevo León,
 - [Contacto comercial, soporte y privacidad](https://www.capellaops.com/contacto)
 - [Herramientas prácticas](https://www.capellaops.com/ayuda): ejercicios en el navegador, sin modificar inventarios ni realizar cobros.
 - [Preguntas frecuentes](https://www.capellaops.com/preguntas-frecuentes)
+
+## Recursos gratuitos
+
+- [Plantillas para Excel](https://www.capellaops.com/ayuda#plantillas) en CSV para inventario, kardex, compras, corte de caja y conteo físico.
+- [Calculadoras](https://www.capellaops.com/ayuda#calculadoras) de margen, precio y stock de seguridad.
+- [Guías prácticas](https://www.capellaops.com/ayuda#guias) para comercios en México.

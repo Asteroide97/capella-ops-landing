@@ -257,7 +257,7 @@ export default function PrivacyPolicyPage() {
       <p>
         Medimos las páginas vistas, los clics hacia planes, demo, registro o correo de contacto y las solicitudes de demo aceptadas por el servicio
         de correo. Estos eventos incluyen fecha, ruta y, para las demos, plan y periodo si se eligieron.
-        Si llegas por una campaña, podemos conservar su fuente, medio y código durante la sesión de la pestaña. Respetamos las señales DNT y GPC. Los cálculos de las guías se realizan en tu dispositivo y sus valores no se envían como métricas.
+        Si llegas por una campaña, podemos conservar su fuente, medio y código durante la sesión de la pestaña. Si el navegador indica que llegaste desde Google, podemos identificar el origen de una solicitud de demo sin guardar la búsqueda ni la dirección de referencia. Respetamos las señales DNT y GPC. Los cálculos de las guías se realizan en tu dispositivo y sus valores no se envían como métricas.
           No usamos cookies para esta medición ni incluimos datos de contacto en los eventos.
         El alojamiento puede generar registros técnicos de las solicitudes.
       </p>

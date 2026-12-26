@@ -297,7 +297,10 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
       }
       for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
         const link = new URL(href, base + route);
-        if (link.origin === base) assert.ok(routes.has(link.pathname), route + " -> " + href);
+        if (link.origin !== base) continue;
+        if (/^\/recursos\/[a-z-]+\.(csv|txt)$/.test(link.pathname)) {
+          assert.ok(fs.statSync(path.join(root, "../public",link.pathname)).size>0);
+        } else assert.ok(routes.has(link.pathname), route + " -> " + href);
       }
     }
   });
@@ -707,6 +710,7 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
       { path, event, campaign, id, timestamp: date + "T12:00:00Z" });
   }
   for (const path of routes) add(path, "view", "google/cpc/web");
+  add("/demo", "demo_accepted", "google/organic/busqueda");
   add("/ayuda", "contact_click", "-", "2026-12-31");
   add("/ayuda", "view", "google/cpc/qa_blob");
   add("/ayuda", "view", "-", "2026-11-30");
@@ -721,6 +725,8 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
   const all = await report(parse(q));
   assert.deepEqual(all.total, { views:20, clicks:1 });
   assert.equal(all.excluded,1);
+  assert.equal(all.demos,1);
+  assert.equal(all.organicDemos,1);
   assert.match(dashboard(parse(q), all), /Todas las páginas \(20\)/);
   assert.match(dashboard(parse(q), all), /Inicio<small>\/<\/small>/);
   for (const route of routes) {
@@ -794,4 +800,54 @@ test("Panel privado con alta única, contraseña, TOTP de un uso, expiración y 
   assert.ok(valid(await account(),current));
   await submit({accion:"salir"},session.name+"="+current);
   assert.equal(valid(await account(),current),false);
+});
+
+test("Search Console restringe el dominio, compara periodos y escapa consultas", async t=>{
+  const {searchReport}=load("@/lib/search-console");
+  const {filters}=load("@/lib/web-report");
+  const {dashboard}=load("@/app/metricas/view");
+  const f=filters(new URLSearchParams("desde=2026-01-01&hasta=2026-01-07"),Date.UTC(2026,1,1));
+  assert.equal((await searchReport(f)).state,"unconfigured");
+  const orig=global.fetch;
+  t.after(()=>{global.fetch=orig; delete env.GSC_CLIENT_EMAIL; delete env.GSC_PRIVATE_KEY});
+  env.GSC_CLIENT_EMAIL="test@example.invalid";
+  env.GSC_PRIVATE_KEY=require("node:crypto").generateKeyPairSync("rsa",{modulusLength:2048}).privateKey.export({type:"pkcs8",format:"pem"}).toString();
+  const calls=[];
+  global.fetch=async(url,opts)=>{
+    if(url==="https://oauth2.googleapis.com/token")return Response.json({access_token:"test"});
+    calls.push(JSON.parse(opts.body));
+    return Response.json({rows:[{keys:["<script>"],clicks:1,impressions:4,ctr:.25,position:3}]});
+  };
+  const s=await searchReport(f);
+  assert.equal(s.state,"ready");
+  assert.equal(calls.length,4);
+  assert.equal(s.previous.startDate,"2025-12-25");
+  const re=new RegExp(calls[0].dimensionFilterGroups[0].filters[0].expression);
+  assert.ok(re.test("https://www.capellaops.com/ayuda"));
+  assert.ok(!re.test("https://www.capellaops.com/metricas"));
+  assert.ok(!re.test("https://example.invalid/"));
+  const html=dashboard(f,{total:{clicks:0,views:0},days:new Map(),pages:new Map(),campaigns:new Map(),actions:{}},s);
+  assert.match(html,/25.0%/);
+  assert.match(html,/&lt;script&gt;/);
+  global.fetch=async()=>new Response(null,{status:403});
+  assert.equal((await searchReport(f)).state,"unavailable");
+});
+
+test("Referencia de Google sin búsqueda privada, respeta publicidad y campañas existentes",t=>{
+  const {campaign}=load("@/lib/campaign");
+  const storage=new Map();
+  const location={search:""};
+  for (const [key,value] of Object.entries({window:{location},document:{referrer:"https://www.google.com.mx/search?q=privado"},navigator:{},sessionStorage:{
+    getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}})) {
+    const old=Object.getOwnPropertyDescriptor(globalThis,key);
+    t.after(()=>{if(old)Object.defineProperty(globalThis,key,old);else delete globalThis[key]});
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+  }
+  assert.equal(campaign(),"google/organic/busqueda");
+  location.search="?gclid=123";
+  assert.equal(campaign(),"-");
+  location.search="?utm_source=linkedin&utm_medium=social&utm_campaign=recursos_distribuidores";
+  assert.equal(campaign(),"linkedin/social/recursos_distribuidores");
+  location.search="";
+  assert.equal(campaign(),"linkedin/social/recursos_distribuidores");
 });
