@@ -1,3 +1,4 @@
+import type { HistoryRow } from "@/lib/search-history";
 import type { SearchReport } from "@/lib/search-console";
 import { routes, type Counts, type Filters, type report } from "@/lib/web-report";
 
@@ -46,7 +47,7 @@ function table(rows: Map<string, Counts>, campaign = false) {
   }).join("") || '<tr><td colspan="3">Sin actividad en este periodo.</td></tr>'}</tbody></table></section>`;
 }
 
-export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, search?: SearchReport) {
+export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, search?: SearchReport, history?: HistoryRow | null) {
   const max = Math.max(1, ...[...r.days.values()].flatMap(d => [d.views, d.clicks]));
   const campaignCount = r.campaigns.size - Number(r.campaigns.has("-"));
   const options = routes.map(p => `<option value="${p}" ${p === f.page ? "selected" : ""}>${label(p)}</option>`).join("");
@@ -69,6 +70,7 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, sea
 <section><h2>Solicitudes de demo aceptadas</h2>
 <p>${r.demos} en total, ${r.organicDemos} atribuidas a Google orgánico. Se cuentan en /demo desde el inicio de esta medición. La atribución por campaña o referencia del navegador es aproximada.</p></section>
 ${organicTable(f,search)}
+${historyPanel(history)}
 ${!r.total.views && !r.total.clicks && !r.demos ? "<p>Sin actividad para estos filtros.</p>" : ""}
 ${r.excluded ? `<p>${r.excluded} eventos de prueba excluidos. Activa «Incluir pruebas» para consultarlos.</p>` : ""}
 <section><div class="legend"><h2>Actividad diaria</h2><span>Visitas</span><span>Clics</span></div>
@@ -97,4 +99,27 @@ function organicTable(f:Filters,s?:SearchReport) {
     <details><summary>Consultas principales</summary>${rows("Consulta",s.queries.map(r=>[r.keys?.[0]??"",r]))}</details>
     <details><summary>Resultados por página</summary>${rows("Página",s.urls.map(r=>[r.keys?.[0]?.replace("https://www.capellaops.com","")??"",r]))}</details>
     </section>`;
+}
+
+function historyPanel(h?: HistoryRow | null) {
+  return `<section id="historico"><h2>Search Console · Captura histórica</h2>
+  <p>Búsqueda web filtrada a las 22 URL públicas de www.capellaops.com. Esta captura manual tiene fechas fijas y es independiente de los filtros y de la consulta en vivo.</p>
+  ${h ? `<p><strong>${h.start} a ${h.end}</strong> · Hora del Pacífico</p>
+    <dl class="history-grid">
+      <div><dt>Impresiones</dt><dd>${number(h.impressions)}</dd></div>
+      <div><dt>Clics</dt><dd>${number(h.clicks)}</dd></div>
+      <div><dt>CTR</dt><dd>${(100*h.clicks/h.impressions).toFixed(2)}%</dd></div>
+      <div><dt>Posición media</dt><dd>${h.position.toFixed(1)}</dd></div>
+    </dl>` : '<p>Sin captura disponible.</p>'}
+  <details><summary>${h?"Actualizar":"Guardar"} captura histórica</summary>
+    <p>Usa el informe de rendimiento de las 22 URL de la web. Al guardar se reemplaza la captura anterior.</p>
+    <form method="post" class="history-grid">
+      <label>Fecha inicial<input type="date" name="start" required></label>
+      <label>Fecha final<input type="date" name="end" required></label>
+      <label>Impresiones<input type="number" min="1" name="impressions" required></label>
+      <label>Clics<input type="number" min="0" name="clicks" required></label>
+      <label>Posición media<input type="number" min="1" step="any" name="position" required></label>
+      <button name="accion" value="historico">Guardar captura</button>
+    </form>
+  </details></section>`;
 }

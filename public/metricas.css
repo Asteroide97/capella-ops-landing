@@ -76,3 +76,5 @@ section,.filters{padding:16px}
 }
 
 .search-table{overflow:auto;max-width:100%}.search-table table{min-width:550px}.period{display:inline-block;padding:14px 18px 0 0}
+
+.history-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end;gap:14px}.history-grid dd{margin:0;font-size:24px;font-weight:700}

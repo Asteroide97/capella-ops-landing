@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Secret } from "otpauth";
 import QRCode from "qrcode";
 import { account, activation, authenticator, lifetime, login, logout, valid } from "@/lib/web-admin";
+import { readHistory, parseHistory, saveHistory } from "@/lib/search-history";
 import { searchReport } from "@/lib/search-console";
 import { filters, report } from "@/lib/web-report";
 import { dashboard, documentHTML, entry } from "./view";
@@ -39,8 +40,8 @@ export async function GET(req: NextRequest) {
     if (!process.env.WEB_ADMIN_ACTIVATION_SHA256 || !token || !valid(await account(), token)) return html(entry(params.has("activar") ? "activar" : ""));
     const f = filters(params);
     if (!f) return html('<section><h1>Revisa los filtros</h1><p>Elige una página válida y hasta 31 días sin fechas futuras.</p><a href="/metricas">Restablecer</a></section>', 400, true);
-    const [web, search] = await Promise.all([report(f), searchReport(f)]);
-    return html(dashboard(f, web, search), 200, true);
+    const [web, search, history] = await Promise.all([report(f), searchReport(f), readHistory()]);
+    return html(dashboard(f, web, search, history), 200, true);
   } catch { return failure(); }
 }
 
@@ -68,6 +69,14 @@ export async function POST(req: NextRequest) {
   try {
     const form = new URLSearchParams(await req.text());
     const action = form.get("accion");
+    if (action === "historico") {
+      const token = req.cookies.get(session)?.value;
+      if (!token || !valid(await account(), token)) return html(entry(),403);
+      const history = parseHistory(Object.fromEntries(form));
+      if (!history) return html('<section><h1>Revisa la captura</h1><p>Comprueba fechas, impresiones, clics y posición.</p><a href="/metricas">Volver al panel</a></section>',400,true);
+      await saveHistory(history);
+      return new NextResponse(null,{status:303,headers:{...headers,Location:"/metricas#historico"}});
+    }
     if (action === "salir") {
       const token = req.cookies.get(session)?.value;
       if (token) await logout(token);

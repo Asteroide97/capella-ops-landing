@@ -770,6 +770,7 @@ test("Panel privado con alta única, contraseña, TOTP de un uso, expiración y 
   }));
   const read = (cookie="") => GET(new NextRequest(origin+"/metricas",{headers:{cookie}}));
   const anonymous = await read();
+  assert.equal((await submit({accion:"historico"})).status,403);
   assert.match(anonymous.headers.get("cache-control"),/no-store/);
   assert.doesNotMatch(await anonymous.text(),/Actividad diaria/);
   assert.equal((await submit({accion:"activar",clave:key},"","https://example.invalid")).status,403);
@@ -859,4 +860,18 @@ test("Referencia de Google sin búsqueda privada, respeta publicidad y campañas
   assert.equal(campaign(),"linkedin/social/recursos_distribuidores");
   location.search="";
   assert.equal(campaign(),"linkedin/social/recursos_distribuidores");
+});
+
+test("La captura privada valida datos y distingue cero clics de datos ausentes",async t=>{
+  const {parseHistory,saveHistory,readHistory}=load("@/lib/search-history");
+  const data={start:"2026-01-02",end:"2026-01-08",clicks:"0",impressions:"50",position:"3.4"};
+  for(const bad of [{start:"2026-02-30"},{clicks:""},{impressions:"0"},{position:"NaN"},{clicks:"2.1"},{end:"2025-12-31"}])assert.equal(parseHistory({...data,...bad}),null);
+  const h=parseHistory(data);
+  assert.equal(h.clicks,0);
+  let stored;
+  t.mock.method(blob,"put",async(k,v,opts)=>{assert.equal(opts.access,"private");stored=v});
+  blob.get=async()=>({statusCode:200,stream:stored});
+  t.after(()=>{delete blob.get});
+  await saveHistory(h);
+  assert.deepEqual(await readHistory(),h);
 });
