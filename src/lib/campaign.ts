@@ -9,6 +9,10 @@ export function campaignKey(value: string | null) {
   return value && /^(google|bing|facebook|instagram|meta|linkedin|whatsapp|newsletter|chatgpt)\/(cpc|paid_social|social|email|referral|organic)\/[a-z][a-z0-9_-]{0,39}$/.test(value) ? value : "-";
 }
 
+export function isTestCampaign(source: string) {
+  return source.split("/")[2]?.startsWith("qa_") ?? false;
+}
+
 export function campaign() {
   if (!allowed()) return "-";
   const params = new URLSearchParams(window.location.search);

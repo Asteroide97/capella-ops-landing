@@ -2,7 +2,12 @@ import { routes, type Counts, type Filters, type report } from "@/lib/web-report
 
 const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-const label = (p: string) => p.slice(1, 2).toUpperCase() + p.slice(2).replaceAll("-", " ");
+const names: Record<string, string> = {
+  "/": "Inicio", "/modulos": "Módulos", "/software-para-ferreterias": "Software para ferreterías",
+  "/gestion-de-compras": "Gestión de compras", "/gestion-de-proyectos": "Gestión de proyectos",
+  "/crm-para-pymes": "CRM para pymes"
+};
+const label = (p: string) => names[p] ?? p.slice(1, 2).toUpperCase() + p.slice(2).replaceAll("-", " ");
 const number = (n: number) => n.toLocaleString("es-MX");
 
 export function documentHTML(body: string, active = false) {
@@ -55,7 +60,7 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>) {
   return `<div class="tag">Sitio público · www.capellaops.com</div><h1>Actividad web</h1>
 <form class="filters" method="get"><label>Desde · UTC<input type="date" name="desde" value="${f.start}" required></label>
 <label>Hasta · UTC<input type="date" name="hasta" value="${f.end}" required></label>
-<label>Página<select name="pagina"><option value="">Todas las páginas (14)</option>${options}</select></label>
+<label>Página<select name="pagina"><option value="">Todas las páginas (${routes.length})</option>${options}</select></label>
 <label class="check"><input type="checkbox" name="qa" value="1" ${f.qa ? "checked" : ""}> Incluir pruebas</label>
 <button>Aplicar filtros</button><a href="/metricas">Restablecer</a></form>
 <div class="stats">${[["Visitas",r.total.views],["Clics",r.total.clicks],["Campañas", campaignCount]].map(([name,n]) =>

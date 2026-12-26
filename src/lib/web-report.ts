@@ -1,8 +1,8 @@
 import { get, list } from "@vercel/blob";
-import { campaignKey } from "./campaign";
-import { guideSlugs, infoLinks, isWebClick } from "./public-pages";
+import { campaignKey, isTestCampaign } from "./campaign";
+import { pages as routes, isWebClick } from "./public-pages";
 
-export const routes: string[] = [...guideSlugs.map(s => "/" + s), ...infoLinks.map(i => i.href)];
+export { routes };
 const day = 86400000;
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const date = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) && iso(Date.parse(s)) === s;
@@ -40,7 +40,7 @@ export async function report(f: Filters) {
         !(event === "view" || event === "register_click" || isWebClick(event))) return;
     seen.add(id);
     const source = campaignKey(typeof campaign === "string" ? campaign : null);
-    if (!f.qa && source.split("/")[2]?.startsWith("qa_")) { excluded++; return; }
+    if (!f.qa && isTestCampaign(source)) { excluded++; return; }
     const row = campaigns.get(source) ?? counts();
     campaigns.set(source, row);
     for (const item of [total, pages.get(path)!, days.get(d)!, row]) {

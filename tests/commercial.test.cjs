@@ -31,7 +31,7 @@ const env = {
 // Load the actual TS/TSX, including Next's link and response components.
 // Only the transport and the handler's environment are replaced.
 const loaded = new Map();
-const blob = { put: async () => { throw new Error("Unexpected write"); } };
+const blob = { put: async () => {} };
 function load(id, parent = root) {
   if (id === "@vercel/blob") return blob;
   if (id === "resend") return { Resend: MailStub };
@@ -509,11 +509,23 @@ test("Las 14 rutas nuevas conservan la campaña y admiten vistas y clics sin env
   assert.equal(await send("/ignorada", "plans_click"), 400);
   assert.equal(stored.at(-1).campaign, "-");
   assert.ok(!JSON.stringify([events, logs, stored]).includes("dato-privado"));
-  blob.put.mock.mockImplementation(async () => { throw new Error("offline"); });
-  assert.equal(await send("/ayuda", "register_click"), 503);
+
   assert.equal(events.length, 0);
   for (const route of collectorPages) assert.equal(await send(route, "view"), 204);
   assert.deepEqual(events.map(e => e.path), collectorPages);
+  assert.deepEqual(stored.slice(-6).map(row => row.id), events.map(e => e.id));
+  for (const route of collectorPages) {
+    for (const event of ["view", "register_click", ...webClicks]) {
+      assert.equal(await send(route, event, {}, "google/cpc/qa_panel"), 204);
+      assert.equal(stored.at(-1).event, event);
+      assert.equal(stored.at(-1).path, route);
+    }
+  }
+  assert.equal(events.length, 6);
+  blob.put.mock.mockImplementation(async () => { throw new Error("offline"); });
+  assert.equal(await send("/ayuda", "register_click"), 503);
+  assert.equal(await send("/planes", "view"), 503);
+  assert.equal(events.length, 7);
 });
 
 test("Nueve calculadoras manejan saldos, importes, plazos y datos no válidos", () => {
@@ -685,8 +697,8 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
   const { dashboard } = load("@/app/metricas/view");
   const parse = s => filters(new URLSearchParams(s), Date.parse("2026-12-31"));
   const q = "desde=2026-12-01&hasta=2026-12-31";
-  assert.equal(routes.length, 14);
-  for (const bad of ["pagina=/demo","desde=2026-02-30","desde=2026-11-01","hasta=2027-01-01","desde=2026-12-31&hasta=2026-12-30"])
+  assert.equal(routes.length, 20);
+  for (const bad of ["pagina=/metricas","desde=2026-02-30","desde=2026-11-01","hasta=2027-01-01","desde=2026-12-31&hasta=2026-12-30"])
     assert.equal(parse(bad), null);
   const records = new Map();
   function add(path, event, campaign, date = "2026-12-01") {
@@ -698,7 +710,7 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
   add("/ayuda", "contact_click", "-", "2026-12-31");
   add("/ayuda", "view", "google/cpc/qa_blob");
   add("/ayuda", "view", "-", "2026-11-30");
-  add("/demo", "view", "-");
+  add("/metricas", "view", "-");
   blob.list = async ({prefix,cursor}) => {
     assert.equal(prefix, "2026-12-");
     const files = [...records.keys()].map(pathname => ({pathname}));
@@ -707,9 +719,17 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
   blob.get = async key => ({ statusCode:200,stream:JSON.stringify(records.get(key)) });
   t.after(() => { delete blob.list; delete blob.get; });
   const all = await report(parse(q));
-  assert.deepEqual(all.total, { views:14, clicks:1 });
+  assert.deepEqual(all.total, { views:20, clicks:1 });
   assert.equal(all.excluded,1);
-  assert.equal(all.campaigns.get("google/cpc/web").views,14);
+  assert.match(dashboard(parse(q), all), /Todas las páginas \(20\)/);
+  assert.match(dashboard(parse(q), all), /Inicio<small>\/<\/small>/);
+  for (const route of routes) {
+    const single = await report(parse(q + "&pagina=" + encodeURIComponent(route)));
+    assert.equal(single.pages.size, 1);
+    assert.equal(single.pages.get(route).views, 1);
+    assert.equal(single.total.clicks, route === "/ayuda" ? 1 : 0);
+  }
+  assert.equal(all.campaigns.get("google/cpc/web").views,20);
   assert.equal(all.actions.contact_click,1);
   const f = parse(q + "&pagina=/ayuda&qa=1");
   const filtered = await report(f);
