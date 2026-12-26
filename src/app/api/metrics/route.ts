@@ -14,9 +14,8 @@ export async function POST(request: Request) {
   }
   if (request.headers.get("dnt") !== "1" && request.headers.get("sec-gpc") !== "1") {
     const campaign = campaignKey(query.get("campaign"));
-    // Keep website-only interactions out of the external collector’s event contract.
-    if (isWebClick(event)) console.info(["capella_web", new Date().toISOString(), event, path, campaign].join("|"));
-    else await metric(event, path, "", "", campaign);
+    const stored = await metric(event, path, "", "", campaign);
+    if (stored === false) return new Response(null, { status: 503 });
   }
   return new Response(null, { status: 204 });
 }

@@ -31,7 +31,9 @@ const env = {
 // Load the actual TS/TSX, including Next's link and response components.
 // Only the transport and the handler's environment are replaced.
 const loaded = new Map();
+const blob = { put: async () => { throw new Error("Unexpected write"); } };
 function load(id, parent = root) {
+  if (id === "@vercel/blob") return blob;
   if (id === "resend") return { Resend: MailStub };
   if (!id.startsWith("@/") && !id.startsWith(".")) return require(id);
   const base = id.startsWith("@/") ? path.join(root, id.slice(2)) : path.resolve(parent, id);
@@ -455,10 +457,10 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
   });
 }
 
-test("Las diez guías conservan la campaña y admiten vistas y clics sin enviar datos de los ejercicios", async t => {
+test("Las 14 rutas nuevas conservan la campaña y admiten vistas y clics sin enviar datos de los ejercicios", async t => {
   const { POST: receive } = load("@/app/api/metrics/route");
   const { guides } = load("@/lib/guides");
-  const { guideSlugs, webClicks } = load("@/lib/public-pages");
+  const { guideSlugs, webClicks, infoLinks, collectorPages } = load("@/lib/public-pages");
   assert.deepEqual(guideSlugs.slice().sort(), guides.map(g => g.slug).sort());
   const events = [], logs = [];
   env.CAPELLA_METRICS_API = "https://example.invalid";
@@ -476,27 +478,42 @@ test("Las diez guías conservan la campaña y admiten vistas y clics sin enviar 
       method: "POST", headers: { origin, ...headers }
     }))).status;
   }
-  for (const slug of guideSlugs) {
-    const route = "/" + slug;
+  const stored = [];
+  t.mock.method(blob, "put", async (key, data, options) => {
+    const row = JSON.parse(data);
+    assert.equal(options.access, "private");
+    assert.equal(key, row.timestamp.slice(0,10) + row.path + "-" + row.event + "-" + row.id + ".json");
+    stored.push(row);
+  });
+  for (const route of [...guideSlugs.map(s => "/" + s), ...infoLinks.map(i => i.href)]) {
     assert.equal(await send(route, "view"), 204);
-    assert.equal(events.at(-1).path, route);
-    assert.equal(events.at(-1).campaign, "google/cpc/inventario");
+    assert.equal(stored.at(-1).path, route);
+    assert.equal(stored.at(-1).campaign, "google/cpc/inventario");
     for (const event of webClicks) {
       assert.equal(await send(route, event), 204);
       assert.ok(logs.at(-1).endsWith("|" + event + "|" + route + "|google/cpc/inventario"));
     }
   }
-  assert.equal(events.length, 10);
-  for (const event of events) assert.ok(logs.includes("capella_campaign|" + event.id + "|google/cpc/inventario"));
-  assert.equal(logs.length, 50);
+  assert.equal(stored.length, 56);
+  assert.equal(new Set(stored.map(row => row.id)).size, 56);
+  for (const row of stored.filter(row => row.event === "view"))
+    assert.ok(logs.includes("capella_campaign|" + row.id + "|google/cpc/inventario"));
+  assert.equal(logs.length, 70);
   for (const headers of [{ dnt: "1" }, { "sec-gpc": "1" }]) {
     for (const event of ["view", ...webClicks]) assert.equal(await send("/ayuda", event, headers), 204);
   }
-  assert.equal(logs.length, 50);
+  assert.equal(logs.length, 70);
+  assert.equal(stored.length, 56);
   assert.equal(await send("/contacto", "contact_click", {}, "dato-privado"), 204);
   assert.equal(await send("/ayuda", "demo_accepted"), 400);
   assert.equal(await send("/ignorada", "plans_click"), 400);
-  assert.ok(!JSON.stringify([events, logs]).includes("dato-privado"));
+  assert.equal(stored.at(-1).campaign, "-");
+  assert.ok(!JSON.stringify([events, logs, stored]).includes("dato-privado"));
+  blob.put.mock.mockImplementation(async () => { throw new Error("offline"); });
+  assert.equal(await send("/ayuda", "register_click"), 503);
+  assert.equal(events.length, 0);
+  for (const route of collectorPages) assert.equal(await send(route, "view"), 204);
+  assert.deepEqual(events.map(e => e.path), collectorPages);
 });
 
 test("Nueve calculadoras manejan saldos, importes, plazos y datos no válidos", () => {
@@ -659,6 +676,6 @@ test("Una entrega rechazada conserva el identificador y el origen sin copiar la 
     id = JSON.parse(options.body).id;
     return new Response("private", {status:400});
   });
-  await metric("view","/ayuda","","","google/cpc/qa");
-  assert.equal(warning, "capella_metrics_unavailable|" + id + "|http_400|view|/ayuda|google/cpc/qa");
+  await metric("view","/planes","","","google/cpc/qa");
+  assert.equal(warning, "capella_metrics_unavailable|" + id + "|http_400|view|/planes|google/cpc/qa");
 });

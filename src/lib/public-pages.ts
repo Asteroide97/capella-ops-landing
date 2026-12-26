@@ -20,8 +20,10 @@ export const infoLinks = [
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" }
 ];
 
+export const collectorPages = ["/", "/planes", "/producto", "/modulos", "/demo", "/distribuidores"];
+
 export const pages = [
-  "/", "/planes", "/producto", "/modulos", "/demo", "/distribuidores",
+  ...collectorPages,
   ...guideSlugs.map(slug => "/" + slug),
   ...infoLinks.map(link => link.href)
 ];
