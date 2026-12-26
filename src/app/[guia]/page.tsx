@@ -1,3 +1,6 @@
+import { GuideTool } from "@/components/sections/guide-tool";
+import catalog from "@/lib/commercial.json";
+import { planByCode, money } from "@/lib/pricing";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -25,6 +28,7 @@ export async function generateMetadata(props: Props) {
 
 export default async function GuidePage(props: Props) {
   const guide = await getGuide(props);
+  const plan = planByCode(guide.plan)!;
   const related = guides.find(item => item.slug === guide.related);
   return (
     <Container>
@@ -34,6 +38,7 @@ export default async function GuidePage(props: Props) {
           <h1 className="text-balance text-4xl sm:text-6xl">{guide.title}</h1>
           <p className="font-semibold text-green-800">{guide.label}</p>
           <p className="text-lg leading-8">{guide.description}</p>
+          <a className="button-secondary" href="#herramienta">{guide.action}</a>
         </header>
         <section className="space-y-5">
           <h2 className="text-3xl">{guide.how}</h2>
@@ -41,15 +46,20 @@ export default async function GuidePage(props: Props) {
             {guide.steps.map(step => <li key={step} className="pl-2">{step}</li>)}
           </ol>
         </section>
+        <GuideTool key={guide.slug} slug={guide.slug} />
         <section className="surface-panel space-y-4 p-6 sm:p-9">
           <h2 className="text-2xl">{guide.question}</h2>
           <p>{guide.answer}</p>
           {related && <Link className="inline-block font-semibold text-green-800 underline underline-offset-4" href={"/" + related.slug}>{related.title}</Link>}
         </section>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/planes">Comparar planes y precios</ButtonLink>
-          <ButtonLink href="/demo" variant="secondary">Solicitar demo</ButtonLink>
-        </div>
+        <section className="space-y-4">
+          <h2 className="text-2xl">{guide.offer}</h2>
+          <p>Desde el plan {plan.name} por {money(plan.monthlyPrice)} USD al mes con IVA incluido. Prueba el plan durante {catalog.trialDays} días sin tarjeta ni cargos al finalizar. La prueba comienza al verificar tu teléfono por SMS.</p>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/planes">Comparar planes y precios</ButtonLink>
+            <ButtonLink href={"/demo?plan=" + plan.code + "&periodo=mensual"} variant="secondary">Solicitar demo de {plan.name}</ButtonLink>
+          </div>
+        </section>
       </article>
     </Container>
   );

@@ -1,3 +1,4 @@
+import { company } from "./company";
 import type { Metadata } from "next";
 
 export const origin = "https://www.capellaops.com";
@@ -24,7 +25,10 @@ export const identity = {
       "@id": origin + "/#organization",
       name: "Capella Ops",
       url: origin,
-      email: "contacto@capellaops.com",
+      legalName: company.legalName,
+      email: company.sales,
+      address: { "@type": "PostalAddress", addressLocality: "Monterrey", addressRegion: "Nuevo León", addressCountry: "MX" },
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: company.support, availableLanguage: "es" },
       logo: origin + "/icon.svg"
     },
     {

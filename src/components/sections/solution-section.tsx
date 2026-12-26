@@ -8,8 +8,8 @@ export function SolutionSection() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-12">
           <SectionHeading
             eyebrow="La solución"
-            title="Capella Ops centraliza la operación para que el negocio se mueva con un solo criterio."
-            description="Recibe pedidos, consulta existencias y revisa los movimientos de cada almacén."
+            title="¿Qué pasó con el último pedido?"
+            description="Registra la recepción en el almacén correspondiente. Si el conteo no coincide, consulta el kardex para identificar las entradas, salidas y ajustes de cada material."
           />
 
           <div className="grid gap-4 sm:grid-cols-2">

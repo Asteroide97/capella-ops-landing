@@ -1,4 +1,5 @@
-export const pages = ["/", "/planes", "/producto", "/modulos", "/demo", "/distribuidores"];
+export { pages } from "./public-pages";
+
 export function allowed() {
   return navigator.doNotTrack !== "1" &&
     !("globalPrivacyControl" in navigator && navigator.globalPrivacyControl === true);

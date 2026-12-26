@@ -99,3 +99,12 @@ Consultores, agencias e implementadores pueden presentar Capella Ops a sus clien
 - https://www.capellaops.com/modulos
 - https://www.capellaops.com/terminos-de-servicio
 - https://www.capellaops.com/politica-de-privacidad
+
+## Empresa y ayuda
+
+Capella Ops Tecnologias SA de CV opera Capella Ops desde Monterrey, Nuevo León, México. La prueba no requiere tarjeta y termina sin cargos. Solicitar una demo no activa la prueba.
+
+- [Nosotros](https://www.capellaops.com/nosotros)
+- [Contacto comercial, soporte y privacidad](https://www.capellaops.com/contacto)
+- [Herramientas prácticas](https://www.capellaops.com/ayuda): ejercicios en el navegador, sin modificar inventarios ni realizar cobros.
+- [Preguntas frecuentes](https://www.capellaops.com/preguntas-frecuentes)

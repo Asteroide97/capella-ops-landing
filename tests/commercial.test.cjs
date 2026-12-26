@@ -285,7 +285,7 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
       assert.equal(new URL(url).origin, base);
       return new URL(url).pathname;
     }));
-    assert.equal(routes.size, 18);
+    assert.equal(routes.size, 22);
     assert.ok(read("robots.txt.body").includes("Sitemap: " + base + "/sitemap.xml"));
     for (const route of routes) {
       const html = route === "/demo" ? await demo({}) : read((route.slice(1) || "index") + ".html");
@@ -454,3 +454,184 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
     assert.equal(titles.size, guides.length);
   });
 }
+
+test("Las diez guías conservan la campaña y admiten vistas y clics sin enviar datos de los ejercicios", async t => {
+  const { POST: receive } = load("@/app/api/metrics/route");
+  const { guides } = load("@/lib/guides");
+  const { guideSlugs, webClicks } = load("@/lib/public-pages");
+  assert.deepEqual(guideSlugs.slice().sort(), guides.map(g => g.slug).sort());
+  const events = [], logs = [];
+  env.CAPELLA_METRICS_API = "https://example.invalid";
+  env.CAPELLA_METRICS_KEY = "x".repeat(32);
+  t.after(() => { delete env.CAPELLA_METRICS_API; delete env.CAPELLA_METRICS_KEY; });
+  t.mock.method(console, "info", value => logs.push(value));
+  t.mock.method(globalThis, "fetch", async (_, options) => {
+    events.push(JSON.parse(options.body));
+    return new Response(null, { status: 204 });
+  });
+  async function send(path, event, headers = {}, campaign = "google/cpc/inventario") {
+    const origin = "https://www.capellaops.com";
+    const query = new URLSearchParams({ path, event, campaign, amount: "dato-privado" });
+    return (await receive(new Request(origin + "/api/metrics?" + query, {
+      method: "POST", headers: { origin, ...headers }
+    }))).status;
+  }
+  for (const slug of guideSlugs) {
+    const route = "/" + slug;
+    assert.equal(await send(route, "view"), 204);
+    assert.equal(events.at(-1).path, route);
+    assert.equal(events.at(-1).campaign, "google/cpc/inventario");
+    for (const event of webClicks) {
+      assert.equal(await send(route, event), 204);
+      assert.ok(logs.at(-1).endsWith("|" + event + "|" + route + "|google/cpc/inventario"));
+    }
+  }
+  assert.equal(events.length, 10);
+  for (const event of events) assert.ok(logs.includes("capella_campaign|" + event.id + "|google/cpc/inventario"));
+  assert.equal(logs.length, 50);
+  for (const headers of [{ dnt: "1" }, { "sec-gpc": "1" }]) {
+    for (const event of ["view", ...webClicks]) assert.equal(await send("/ayuda", event, headers), 204);
+  }
+  assert.equal(logs.length, 50);
+  assert.equal(await send("/contacto", "contact_click", {}, "dato-privado"), 204);
+  assert.equal(await send("/ayuda", "demo_accepted"), 400);
+  assert.equal(await send("/ignorada", "plans_click"), 400);
+  assert.ok(!JSON.stringify([events, logs]).includes("dato-privado"));
+});
+
+test("Nueve calculadoras manejan saldos, importes, plazos y datos no válidos", () => {
+  const { tools, calculate } = load("@/lib/guide-tools");
+  const expected = {
+    "software-de-inventario": "32 unidades", "punto-de-venta": "$6.50 USD",
+    "control-de-almacenes": "0 unidades", "sistema-de-inventario-y-ventas": "0 unidades",
+    "kardex-de-inventario": "43 unidades", "software-para-ferreterias": "132",
+    "gestion-de-compras": "3 unidades", "crm-para-pymes": "$1,320.00 USD",
+    "gestion-de-proyectos": "6 días"
+  };
+  assert.equal(Object.keys(tools).length, 9);
+  for (const [slug, tool] of Object.entries(tools)) {
+    const raw = tool.fields.map(f => String(f[1]));
+    assert.equal(calculate(tool, raw).value, expected[slug]);
+    for (const bad of ["", "NaN", "Infinity", "-1", "0.001", "1000000"]) {
+      assert.equal(calculate(tool, [bad, ...raw.slice(1)]), null);
+    }
+  }
+  const run = (slug, values) => calculate(tools[slug], values.map(String));
+  assert.equal(run("punto-de-venta", [3, 0.1, 0.3]).value, "$0.00 USD");
+  assert.equal(run("punto-de-venta", [2, 3, 5]).label, "Falta por cobrar");
+  assert.equal(run("crm-para-pymes", [1, 101, 2, 50]), null);
+  assert.equal(run("software-para-ferreterias", [1, 0, 3]), null);
+  assert.equal(run("gestion-de-proyectos", [1, 2, 1, 4]).rows[2][1], "Día 4");
+  assert.match(run("control-de-almacenes", [10, 12, 12, 10]).note, /diferencias/);
+});
+
+test("La lista descargable de cierre refleja las tareas marcadas y se reinicia", t => {
+  const { GuideTool } = load("@/components/sections/guide-tool");
+  let state;
+  t.mock.method(React, "useState", init => {
+    state ??= init();
+    return [state, update => { state = typeof update === "function" ? update(state) : update; }];
+  });
+  const component = GuideTool({ slug: "software-para-tiendas" }).props.children[1].type;
+  function controls() {
+    const nodes = [];
+    function visit(node) {
+      React.Children.forEach(node, child => {
+        if (!React.isValidElement(child)) return;
+        if (["a", "button", "input"].includes(child.type)) nodes.push(child.props);
+        visit(child.props.children);
+      });
+    }
+    visit(component());
+    return nodes;
+  }
+  const file = () => decodeURIComponent(controls().find(p => p.download).href);
+  assert.equal(file().match(/\[ \]/g).length, 5);
+  controls().find(p => p.type === "checkbox").onChange();
+  assert.equal(file().match(/\[x\]/g).length, 1);
+  controls().find(p => p.onClick).onClick();
+  assert.doesNotMatch(file(), /\[x\]/);
+});
+
+if (process.env.CAPELLA_CHECK_BUILD === "1") {
+  test("La web contiene los datos de empresa, los ejercicios y la oferta del plan correcto", () => {
+    const { company } = load("@/lib/company");
+    const { guides } = load("@/lib/guides");
+    const { infoLinks } = load("@/lib/public-pages");
+    const html = name => fs.readFileSync(path.resolve(root, "../.next/server/app", name + ".html"), "utf8");
+    const about = html("nosotros");
+    for (const link of infoLinks) {
+      assert.ok(about.includes('href="' + link.href + '"'));
+      assert.ok(html(link.href.slice(1)).includes(company.legalName));
+    }
+    for (const email of [company.sales, company.support, company.privacy]) {
+      assert.ok(html("contacto").includes("mailto:" + email));
+    }
+    for (const g of guides) {
+      const source = html(g.slug);
+      const plan = catalog.plans.find(p => p.code === g.plan);
+      assert.ok(source.includes('id="herramienta"'));
+      assert.ok(html("ayuda").includes("/" + g.slug + "#herramienta"));
+      assert.ok(source.includes('href="/demo?plan=' + g.plan + '&amp;periodo=mensual"'));
+      assert.ok(source.includes("$" + plan.monthlyPrice));
+    }
+  });
+}
+
+test("El navegador simulado registra una vista por ruta y distingue clics internos, correo y descargas", t => {
+  const { guideSlugs } = load("@/lib/public-pages");
+  const captured = [];
+  const saved = ["window", "navigator", "document", "Element", "sessionStorage"].map(k => [k, Object.getOwnPropertyDescriptor(globalThis,k)]);
+  t.after(() => {
+    for (const [k,v] of saved) if (v) Object.defineProperty(globalThis,k,v); else delete globalThis[k];
+  });
+  const location = new URL("https://www.capellaops.com/?utm_source=google&utm_medium=cpc&utm_campaign=guias");
+  const storage = new Map();
+  let listener, cleanup, route;
+  class Target {
+    constructor(url, download = false) { this.url = new URL(url, location); this.download = download; }
+    closest() { return Object.assign(this.url, {hasAttribute: name => name === "download" && this.download}); }
+  }
+  const doc = {
+    addEventListener(type, fn, capture) { assert.equal(type,"click"); assert.equal(capture,true); listener = fn; },
+    removeEventListener(type, fn, capture) { assert.equal(capture,true); assert.equal(listener,fn); listener = null; }
+  };
+  for (const [k,value] of Object.entries({window:{location}, document:doc, navigator:{}, Element:Target, sessionStorage:{
+    getItem:k=>storage.get(k), setItem:(k,v)=>storage.set(k,v)
+  }})) Object.defineProperty(globalThis,k,{configurable:true,value});
+  const previous = {current:""};
+  t.mock.method(React, "useRef", () => previous);
+  t.mock.method(React, "useEffect", fn => { cleanup?.(); cleanup = fn(); });
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    captured.push([new URL(url, location).searchParams, init]);
+    return new Response(null,{status:204});
+  });
+  const file = path.join(root,"components/sections/visit.tsx");
+  const output = ts.transpileModule(fs.readFileSync(file,"utf8"), {
+    compilerOptions:{ module:ts.ModuleKind.CommonJS, target:ts.ScriptTarget.ES2022 }
+  }).outputText;
+  const mod = {};
+  compileFunction(output, ["exports","require"])(mod, id => id === "next/navigation" ? {usePathname:()=>route} : load(id));
+  for (const slug of guideSlugs) {
+    route = "/" + slug;
+    mod.Visit();
+    mod.Visit();
+    location.search = "";
+    for (const url of ["/demo?plan=pro","/planes","mailto:example@example.invalid"]) {
+      listener({isTrusted:true,target:new Target(url)});
+    }
+    listener({isTrusted:true,target:new Target("data:text/plain,private", true)});
+    assert.deepEqual(captured.slice(-4).map(([q])=>q.get("event")), ["view","demo_click","plans_click","contact_click"]);
+    for (const [q,init] of captured.slice(-4)) {
+      assert.equal(q.get("campaign"),"google/cpc/guias");
+      assert.equal(q.get("path"),route);
+      assert.equal(init.credentials,"omit");
+      assert.equal(q.size,3);
+    }
+  }
+  navigator.doNotTrack = "1";
+  route = "/contacto";
+  mod.Visit();
+  listener({isTrusted:true,target:new Target("/demo")});
+  assert.equal(captured.length,40);
+});

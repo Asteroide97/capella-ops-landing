@@ -40,7 +40,7 @@ export function PricingSection({ initialPeriod = "mensual" }: { initialPeriod?: 
         <h1 className="mt-4 text-balance text-4xl sm:text-5xl">Elige el plan para tu negocio</h1>
         <p className="mt-4 text-base leading-7">
           Prueba cualquier plan durante {catalog.trialDays} días desde la verificación por SMS.
-          Si decides contratar, un asesor te ayudará a hacerlo.
+          No necesitas tarjeta y la prueba termina sin cargos. Un asesor confirma el importe y la forma de pago si decides contratar.
         </p>
         <div role="group" aria-label="Periodo de pago" className="mt-6 inline-flex max-w-full flex-wrap justify-center rounded-full border bg-white p-1">
           {(["mensual", "anual"] as const).map(option => (

@@ -10,10 +10,13 @@ export async function metric(event: "view" | "register_click" | "demo_accepted",
   const cycle = period === "Mensual" ? "mensual" : period === "Anual" ? "anual" : "-";
   const id = crypto.randomUUID();
   console.info(["capella_r11", id, new Date().toISOString(), event, path, code, cycle].join("|"));
+  // Retain attribution in web logs even when a downstream collector lacks a new route.
+  const source = campaignKey(campaign);
+  if (source !== "-") console.info(["capella_campaign", id, source].join("|"));
   const api = process.env.CAPELLA_METRICS_API;
   const key = process.env.CAPELLA_METRICS_KEY;
   if (!api?.startsWith("https://") || !key || key.length < 32) return;
-  const body = JSON.stringify({id, event, path, plan: code, period: cycle, campaign: campaignKey(campaign)});
+  const body = JSON.stringify({id, event, path, plan: code, period: cycle, campaign: source});
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetch(api + "/commercial/events", {

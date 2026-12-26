@@ -8,6 +8,7 @@ export function GuideLinks() {
     <section className="pb-16">
       <Container>
         <h2 className="mb-6 text-3xl sm:text-4xl">Guías para gestionar tu negocio</h2>
+        <Link href="/ayuda" className="mb-4 inline-block font-semibold text-green-800 underline">Abrir las herramientas prácticas</Link>
         <ul className="grid gap-x-12 lg:grid-cols-2">
           {guides.map(guide => (
             <li className="border-b border-green-900/15" key={guide.slug}>
@@ -22,7 +23,8 @@ export function GuideLinks() {
   );
 }
 
-const questions = [
+export const questions = [
+  ["¿Necesito tarjeta para probar Capella Ops?", "No. La prueba termina sin cargos. Si no contratas un plan, se suspende el acceso a los módulos operativos."],
   ["¿Cuándo empieza la prueba gratuita?", `Los ${catalog.trialDays} días empiezan cuando verificas tu teléfono por SMS. Puedes probar cualquiera de los tres planes.`],
   ["¿Qué plan necesito para vender en mostrador?", "Pro y Total incluyen punto de venta, tickets y turnos de caja. Básico incluye inventario y compras para un almacén."],
   ["¿Cuántos almacenes puedo gestionar?", "Básico incluye un almacén y Pro hasta tres. Total admite varios almacenes. Si necesitas más de tres, confirma la capacidad con un asesor."],
@@ -41,6 +43,7 @@ export function Questions() {
               <p className="max-w-3xl pb-5">{answer}</p>
             </details>
           ))}
+          <Link className="mt-4 inline-block font-semibold text-green-800 underline" href="/preguntas-frecuentes">Ver todas las preguntas</Link>
         </div>
       </Container>
     </section>

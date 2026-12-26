@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section className="overflow-hidden pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-10 xl:pt-14 xl:pb-12">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[minmax(380px,0.95fr)_minmax(540px,1.05fr)] lg:items-start lg:gap-10 xl:gap-12">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-10 xl:gap-12">
           <div className="space-y-6 lg:max-w-[39rem] lg:space-y-7">
             <div className="space-y-4">
               <span className="eyebrow">Gestión para negocios</span>
@@ -22,10 +22,10 @@ export function Hero() {
                 Software de inventario y punto de venta para tu negocio
               </h1>
               <p className="max-w-2xl text-balance text-lg leading-8 text-slate-700 sm:text-xl">
-                Controla existencias y compras desde ${catalog.plans[0].monthlyPrice} USD al mes. Para vender en mostrador, elige Pro o Total.
+                Controla existencias y compras desde ${catalog.plans[0].monthlyPrice} USD al mes. Vende en mostrador desde ${catalog.plans[1].monthlyPrice} USD al mes con Pro. Ambos precios incluyen IVA.
               </p>
               <p className="font-semibold text-green-800">
-                Prueba cualquier plan gratis durante {catalog.trialDays} días.
+                Prueba cualquier plan gratis durante {catalog.trialDays} días sin tarjeta ni cargos al finalizar.
               </p>
             </div>
 
@@ -58,7 +58,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="lg:justify-self-end lg:max-h-[720px] lg:overflow-hidden lg:pt-1 xl:max-h-[760px]">
+          <div className="lg:min-w-0 lg:justify-self-end lg:max-h-[720px] lg:overflow-hidden lg:pt-1 xl:max-h-[760px]">
             <div className="origin-top lg:scale-[0.97] xl:scale-100">
               <ProductMockup />
             </div>

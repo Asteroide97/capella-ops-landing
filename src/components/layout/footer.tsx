@@ -1,3 +1,5 @@
+import { company } from "@/lib/company";
+import { infoLinks } from "@/lib/public-pages";
 import Link from "next/link";
 
 import { legalLinks, navigationLinks, portalUrl, secondaryNavigationLinks } from "@/lib/site";
@@ -10,10 +12,10 @@ export function Footer() {
         <div className="max-w-md space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-green-700">Capella Ops</p>
           <p className="text-2xl font-semibold tracking-[-0.04em] text-ink">
-            Sistema operativo para inventario, ventas y control operativo.
+            Inventario, compras y ventas para tu negocio.
           </p>
           <p className="text-sm text-slate-600">
-            Compara los planes o solicita una demostración para conocer las herramientas que necesita tu negocio.
+            Operado por {company.legalName}<br />{company.location}
           </p>
         </div>
 
@@ -38,9 +40,9 @@ export function Footer() {
           </div>
 
           <div className="space-y-3">
-            <p className="font-semibold text-ink">Legal</p>
+            <p className="font-semibold text-ink">Empresa y soporte</p>
             <div className="space-y-2 text-slate-600">
-              {legalLinks.map((link) => (
+              {[...infoLinks, ...legalLinks].map((link) => (
                 <Link key={link.href} href={link.href} className="block hover:text-green-800">
                   {link.label}
                 </Link>
@@ -57,7 +59,7 @@ export function Footer() {
               <Link href={portalUrl} className="block hover:text-green-800" target="_blank" rel="noreferrer">
                 Entrar al portal
               </Link>
-              <span className="block">contacto@capellaops.com</span>
+              <a className="block break-all hover:underline" href={"mailto:" + company.sales}>{company.sales}</a>
             </div>
           </div>
         </div>
