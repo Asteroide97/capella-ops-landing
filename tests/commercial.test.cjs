@@ -34,6 +34,7 @@ const loaded = new Map();
 const blob = { put: async () => {} };
 function load(id, parent = root) {
   if (id === "@vercel/blob") return blob;
+  if (id === "@vercel/oidc") return {getVercelOidcToken:async()=>"test-oidc"};
   if (id === "resend") return { Resend: MailStub };
   if (!id.startsWith("@/") && !id.startsWith(".")) return require(id);
   const base = id.startsWith("@/") ? path.join(root, id.slice(2)) : path.resolve(parent, id);
@@ -809,12 +810,20 @@ test("Search Console restringe el dominio, compara periodos y escapa consultas",
   const f=filters(new URLSearchParams("desde=2026-01-01&hasta=2026-01-07"),Date.UTC(2026,1,1));
   assert.equal((await searchReport(f)).state,"unconfigured");
   const orig=global.fetch;
-  t.after(()=>{global.fetch=orig; delete env.GSC_CLIENT_EMAIL; delete env.GSC_PRIVATE_KEY});
-  env.GSC_CLIENT_EMAIL="test@example.invalid";
-  env.GSC_PRIVATE_KEY=require("node:crypto").generateKeyPairSync("rsa",{modulusLength:2048}).privateKey.export({type:"pkcs8",format:"pem"}).toString();
+  t.after(()=>{global.fetch=orig; delete env.VERCEL_ENV});
+  env.VERCEL_ENV="production";
   const calls=[];
   global.fetch=async(url,opts)=>{
-    if(url==="https://oauth2.googleapis.com/token")return Response.json({access_token:"test"});
+    if(url==="https://sts.googleapis.com/v1/token"){
+      assert.equal(JSON.parse(opts.body).subjectToken,"test-oidc");
+      return Response.json({access_token:"test"});
+    }
+    if(url.startsWith("https://iamcredentials.googleapis.com/")){
+      assert.deepEqual(JSON.parse(opts.body).scope,["https://www.googleapis.com/auth/webmasters.readonly"]);
+      return Response.json({accessToken:"readonly"});
+    }
+    assert.equal(opts.headers.Authorization,"Bearer readonly");
+    assert.ok(url.endsWith("/sites/https%3A%2F%2Fwww.capellaops.com%2F/searchAnalytics/query"));
     calls.push(JSON.parse(opts.body));
     return Response.json({rows:[{keys:["<script>"],clicks:1,impressions:4,ctr:.25,position:3}]});
   };
@@ -827,7 +836,7 @@ test("Search Console restringe el dominio, compara periodos y escapa consultas",
   assert.ok(!re.test("https://www.capellaops.com/metricas"));
   assert.ok(!re.test("https://example.invalid/"));
   const html=dashboard(f,{total:{clicks:0,views:0},days:new Map(),pages:new Map(),campaigns:new Map(),actions:{}},s);
-  assert.match(html,/25.0%/);
+  assert.match(html,/25\.00%/);
   assert.match(html,/&lt;script&gt;/);
   global.fetch=async()=>new Response(null,{status:403});
   assert.equal((await searchReport(f)).state,"unavailable");

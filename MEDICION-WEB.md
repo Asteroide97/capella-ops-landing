@@ -37,7 +37,7 @@ La cuenta única reside en el archivo privado admin/web-v1.json. El secreto TOTP
 
 ## Rendimiento orgánico en /metricas
 
-La sección se consulta únicamente tras la validación del acceso privado con MFA. Para habilitarla, activa Search Console API en el proyecto de Google Cloud, concede a la cuenta de servicio acceso de lectura a la propiedad de dominio capellaops.com y configura GSC_CLIENT_EMAIL y GSC_PRIVATE_KEY (PEM) como variables privadas del proyecto de la web en Vercel. No guardes la clave en Git. Despliega y compara una semana cerrada con los mismos filtros de página y búsqueda web de Search Console.
+La sección se consulta únicamente tras la validación del acceso privado con MFA. La identidad OIDC de producción de capella-ops-landing se intercambia por credenciales temporales mediante Workload Identity Federation. La cuenta capella-web-gsc requiere permiso restringido en la propiedad https://www.capellaops.com/. El token de Search Console dura diez minutos y solo permite lectura. No se usan claves privadas en Vercel. Las vistas previas no consultan Google.
 
 Se solicitan exclusivamente las 22 rutas públicas de www. El filtro del panel selecciona una de las 20 rutas comerciales. Las dos legales se incluyen en el agregado de Google. Google usa hora del Pacífico y puede omitir consultas o devolver datos parciales. Los totales por página difieren del agregado por propiedad. Los botones de 7 y 28 días terminan en la fecha Hasta y comparan con el periodo anterior de igual duración.
 
