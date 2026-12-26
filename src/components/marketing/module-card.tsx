@@ -1,3 +1,14 @@
+import Link from "next/link";
+
+const resources: Record<string, [string,string]> = {
+  "Inventario": ["software-de-inventario", "Calcular el punto de reorden"],
+  "POS / Ventas": ["punto-de-venta", "Simular una venta"],
+  "CRM": ["crm-para-pymes", "Comparar cotizaciones"],
+  "Compras": ["gestion-de-compras", "Revisar una orden de compra"],
+  "Proyectos": ["gestion-de-proyectos", "Crear un cronograma"],
+  "Reportes de ventas": ["sistema-de-inventario-y-ventas", "Conciliar el inventario"]
+};
+
 type ModuleCardProps = {
   title: string;
   status: string;
@@ -6,22 +17,14 @@ type ModuleCardProps = {
 };
 
 export function ModuleCard({ title, status, description, bullets }: ModuleCardProps) {
+  const [slug, action] = resources[title];
   return (
-    <article className="control-card group relative overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-green-700/30">
-      <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-green-700/0 via-green-700/40 to-green-700/0" />
+    <article className="flex min-w-0 flex-col border-t border-green-900/20 py-6 sm:pr-5">
       <div className="space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-700">{status}</p>
             <h3 className="mt-2 text-2xl">{title}</h3>
-          </div>
-          <div className="grid h-11 w-11 place-items-center rounded-2xl border border-green-700/15 bg-green-50">
-            <div className="grid h-5 w-5 grid-cols-2 gap-1">
-              <span className="rounded-sm bg-green-700/85" />
-              <span className="rounded-sm bg-green-200" />
-              <span className="rounded-sm bg-green-200" />
-              <span className="rounded-sm bg-green-700/55" />
-            </div>
           </div>
         </div>
         <p>{description}</p>
@@ -34,6 +37,7 @@ export function ModuleCard({ title, status, description, bullets }: ModuleCardPr
           ))}
         </ul>
       </div>
+      <Link href={"/" + slug + "#herramienta"} className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-green-700 hover:underline">{action} <span aria-hidden>→</span></Link>
     </article>
   );
 }

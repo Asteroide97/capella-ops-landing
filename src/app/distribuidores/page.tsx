@@ -55,8 +55,8 @@ export default function DistributorsPage() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               {partnerBullets.map((bullet) => (
-                <div key={bullet} className="flex items-center gap-3 rounded-[20px] border border-[color:var(--line)] bg-white/80 px-4 py-4">
-                  <span className="h-2.5 w-2.5 rounded-full bg-green-600" />
+                <div key={bullet} className="flex items-center gap-3 border-t border-green-900/15 py-3">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-green-600" />
                   <p className="text-sm font-medium text-slate-700">{bullet}</p>
                 </div>
               ))}
@@ -64,7 +64,7 @@ export default function DistributorsPage() {
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={whatsappUrl} target="_blank" rel="noreferrer">
-                Quiero ser distribuidor
+                Quiero ser distribuidor · WhatsApp
               </ButtonLink>
               <ButtonLink href="/demo" variant="secondary">
                 Solicitar información
@@ -170,16 +170,16 @@ export default function DistributorsPage() {
               <div className="space-y-4">
                 <span className="eyebrow">Siguiente paso</span>
                 <h2 className="text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl">
-                  Si ya hablas con negocios que necesitan más control, puedes sumar Capella Ops a tu oferta comercial.
+                  Haz crecer tu negocio con Capella Ops
                 </h2>
                 <p className="max-w-2xl text-lg leading-8 text-slate-700">
-                  Conversemos sobre tu mercado y el tipo de convenio comercial con el que tendría sentido empezar.
+                  Cuéntanos por WhatsApp a qué negocios atiendes y revisemos juntos las condiciones del convenio.
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <ButtonLink href={whatsappUrl} target="_blank" rel="noreferrer">
-                  Quiero ser distribuidor
+                  Quiero ser distribuidor · WhatsApp
                 </ButtonLink>
                 <ButtonLink href="/demo" variant="secondary">
                   Solicitar información

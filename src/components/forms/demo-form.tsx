@@ -72,10 +72,10 @@ export function DemoForm({ initialPlan, initialPeriod }: { initialPlan: string; 
   }
 
   return (
-    <div className="surface-panel min-w-0 p-4 sm:p-8">
+    <div id="solicitud" className="scroll-mt-24 surface-panel min-w-0 p-4 sm:p-8">
       <div className="mb-6 space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green-700">Solicitud de demo</p>
-        <h2 className="text-3xl">Cuéntanos cómo opera tu negocio hoy.</h2>
+        <h2 className="text-3xl">¿Qué necesitas controlar?</h2>
         <p>
           Te contactaremos por correo para coordinar la demostración.
         </p>

@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { guides } from "@/lib/guides";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, origin } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -32,21 +32,30 @@ export default async function GuidePage(props: Props) {
   const related = guides.find(item => item.slug === guide.related);
   return (
     <Container>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [["Inicio", "/"], ["Herramientas", "/ayuda"], [guide.title, "/" + guide.slug]]
+          .map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: origin + path }))
+      }) }} />
       <article className="mx-auto max-w-3xl space-y-10 py-12 sm:py-20">
         <header className="space-y-5">
-          <Link href="/modulos" className="font-semibold text-green-800 underline underline-offset-4">Ver todos los módulos</Link>
+          <nav aria-label="Ruta de navegación" className="flex flex-wrap gap-2 text-sm font-semibold text-green-800">
+            <Link href="/">Inicio</Link><span aria-hidden>/</span><Link href="/ayuda">Herramientas</Link>
+            <span aria-hidden>/</span><span aria-current="page">{guide.label}</span>
+          </nav>
           <h1 className="text-balance text-4xl sm:text-6xl">{guide.title}</h1>
-          <p className="font-semibold text-green-800">{guide.label}</p>
+
           <p className="text-lg leading-8">{guide.description}</p>
-          <a className="button-secondary" href="#herramienta">{guide.action}</a>
+          <a className="button-primary" href="#herramienta">{guide.action}</a>
         </header>
         <section className="space-y-5">
           <h2 className="text-3xl">{guide.how}</h2>
-          <ol className="list-decimal space-y-4 pl-6 leading-7 marker:font-semibold marker:text-green-800">
+          <ol className="guide-steps">
             {guide.steps.map(step => <li key={step} className="pl-2">{step}</li>)}
           </ol>
         </section>
         <GuideTool key={guide.slug} slug={guide.slug} />
+        <Link className="block font-semibold text-green-800 underline" href="/modulos">Ver todos los módulos</Link>
         <section className="surface-panel space-y-4 p-6 sm:p-9">
           <h2 className="text-2xl">{guide.question}</h2>
           <p>{guide.answer}</p>

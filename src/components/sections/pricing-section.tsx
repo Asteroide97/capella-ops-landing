@@ -71,7 +71,7 @@ export function PricingSection({ initialPeriod = "mensual" }: { initialPeriod?: 
               </div>
               <p className="mt-2 text-sm leading-6 text-inherit lg:min-h-12">{plan.description}</p>
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 text-inherit">
-                <strong className="text-3xl tracking-tight sm:text-4xl">{money(yearly ? annual : plan.monthlyPrice)}</strong>
+                <strong key={period} className="update text-3xl tracking-tight sm:text-4xl">{money(yearly ? annual : plan.monthlyPrice)}</strong>
                 <span className="text-sm">{yearly ? "USD al año" : "USD al mes"}</span>
               </p>
               {yearly && <p className="mt-2 text-sm text-inherit">Ahorras {money(plan.monthlyPrice * 12 - annual)} USD al año.</p>}
@@ -93,9 +93,9 @@ export function PricingSection({ initialPeriod = "mensual" }: { initialPeriod?: 
           );
         })}
       </div>
-      <div className="my-7 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-semibold text-green-800">
+      <div className="my-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-green-800">
         <a href="#comparar" className="underline underline-offset-4">Comparar funciones</a>
-        <a href={portalUrl + "/registro"} className="underline underline-offset-4">Iniciar prueba gratis</a>
+        <a href={portalUrl + "/registro"} className="button-primary">Iniciar prueba gratis</a>
         <Link href="/demo" className="underline underline-offset-4">Hablar con un asesor</Link>
       </div>
       <PlanComparison />

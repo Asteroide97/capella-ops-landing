@@ -33,10 +33,10 @@ export default function RootLayout({
     <html lang="es">
       <body className={`${bodyFont.variable} ${displayFont.variable}`}>
         <div className="relative min-h-screen">
-          <div className="absolute inset-x-0 top-0 -z-10 h-[540px] bg-[radial-gradient(circle_at_center,_rgba(27,138,90,0.18),_transparent_56%)]" />
+          <a className="skip-main" href="#contenido">Saltar al contenido</a>
           <Visit />
           <Navbar />
-          <main>{children}</main>
+          <main id="contenido">{children}</main>
           <Footer />
         </div>
       </body>

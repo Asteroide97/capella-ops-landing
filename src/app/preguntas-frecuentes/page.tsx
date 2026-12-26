@@ -19,14 +19,25 @@ export default function FAQPage() {
   return (
     <InfoPage label="Preguntas frecuentes" title="Antes de elegir un plan"
       intro="Revisa cómo funciona la prueba y qué necesitas para seguir usando Capella Ops cuando termine.">
-      <dl className="divide-y divide-green-900/15">
-        {answers.map(([q, a]) => (
-          <div className="space-y-2 py-5" key={q}>
-            <dt className="text-xl font-semibold">{q}</dt>
-            <dd className="max-w-3xl leading-7 text-slate-700">{a}</dd>
-          </div>
-        ))}
-      </dl>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: answers.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } }))
+      }) }} />
+      {[
+        { title: "Prueba y demostración", items: [0, 1, 5] },
+        { title: "Funciones y límites", items: [2, 3, 4] },
+        { title: "Pagos y renovación", items: [6, 7, 8] }
+      ].map(group => (
+        <section key={group.title}>
+          <h2 className="mb-3 text-2xl">{group.title}</h2>
+          {group.items.map(i => (
+            <details key={answers[i][0]} className="border-t border-green-900/15">
+              <summary className="cursor-pointer py-4 font-semibold">{answers[i][0]}</summary>
+              <p className="max-w-3xl pb-5">{answers[i][1]}</p>
+            </details>
+          ))}
+        </section>
+      ))}
       <p>Consulta los <Link href="/terminos-de-servicio" className="underline">términos de servicio</Link> o <Link href="/contacto" className="underline">contacta a un asesor</Link>.</p>
     </InfoPage>
   );

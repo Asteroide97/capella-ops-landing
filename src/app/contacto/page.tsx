@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { InfoPage } from "@/components/sections/info-page";
 import { company } from "@/lib/company";
 import { pageMetadata } from "@/lib/seo";
@@ -14,6 +15,7 @@ const channels = [
 export default function ContactPage() {
   return (
     <InfoPage label="Contacto" title="¿Con quién necesitas hablar?" intro={company.legalName + " · " + company.location}>
+      <Link className="inline-block font-semibold text-green-800 underline" href="/distribuidores">¿Quieres distribuir Capella Ops? Consulta el programa de socios</Link>
       <div className="surface-panel divide-y divide-green-900/15 px-6 sm:px-9">
         {channels.map(([name, detail, email]) => (
           <section key={email} className="grid gap-3 py-7 sm:grid-cols-2">

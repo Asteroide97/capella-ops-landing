@@ -23,12 +23,13 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
         <div className="min-w-0 space-y-6">
           <span className="eyebrow">Demo comercial</span>
           <h1 className="text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
-            Ve cómo se vería tu operación dentro de Capella Ops.
+            Solicita una demo de Capella Ops
           </h1>
           <p className="max-w-xl text-lg leading-8 text-slate-700">
             Cuéntanos qué necesitas controlar. Un asesor te ayudará a elegir el plan y a revisar las funciones que usaría tu equipo.
           </p>
 
+          <a className="button-primary lg:hidden" href="#solicitud">Ir al formulario</a>
           <div className="surface-panel p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-700">Qué puedes esperar</p>
             <div className="mt-5 space-y-4">

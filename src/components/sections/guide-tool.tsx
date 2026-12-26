@@ -42,6 +42,7 @@ function Checklist() {
           </label>
         ))}
       </div>
+      <progress className="w-full accent-green-700" aria-label="Avance del cierre" max={tasks.length} value={count} />
       <p role="status">{count} de {tasks.length} tareas completadas</p>
       <div className="flex flex-wrap gap-3">
         <a onClick={event => downloadList(event, text)} download="cierre-de-tienda.txt" href={"data:text/plain;charset=utf-8," + encodeURIComponent(text)} className="button-primary">Descargar lista</a>
@@ -55,6 +56,18 @@ function Checklist() {
   );
 }
 
+const examples: Record<keyof typeof tools, string> = {
+  "software-de-inventario": "Si consumes 6 filtros diarios y el proveedor tarda 4 días, necesitas 24 filtros para cubrir la espera. Una reserva de 8 eleva el punto de reorden a 32.",
+  "punto-de-venta": "Tres piezas de 4.50 USD cuestan 13.50 USD. Si recibes 20 USD, devuelve 6.50 USD.",
+  "control-de-almacenes": "Si en tienda faltan dos piezas y en bodega sobran dos, revisa los traslados antes de hacer un ajuste. El total de ambas ubicaciones puede coincidir.",
+  "sistema-de-inventario-y-ventas": "Abres con 15 piezas, recibes 6 y vendes 4. Al cierre deben quedar 17 si no hubo otras salidas.",
+  "kardex-de-inventario": "De 40 piezas iniciales pasas a 52 al recibir 12. Después de vender 7 y retirar 2 dañadas, el kardex debe mostrar 43.",
+  "software-para-ferreterias": "Recibes tres cajas de 50 tornillos y vendes 18 sueltos. Conservas dos cajas completas y 32 tornillos en la caja abierta.",
+  "gestion-de-compras": "Si pediste 25 piezas y llegaron 22, quedan 3 pendientes. A 7.50 USD cada una, equivalen a 22.50 USD.",
+  "crm-para-pymes": "Una propuesta de 900 USD con 80 % de probabilidad tiene un valor ponderado de 720 USD. La de 1,200 USD al 50 % representa 600 USD.",
+  "gestion-de-proyectos": "Dos días de preparación, tres de instalación y uno de revisión suman seis días. Un plazo de siete deja un día de margen."
+};
+
 function Calculator({ slug }: { slug: keyof typeof tools }) {
   const tool = tools[slug];
   const defaults = () => tool.fields.map(([, n]) => String(n));
@@ -65,6 +78,10 @@ function Calculator({ slug }: { slug: keyof typeof tools }) {
     <>
       <h2 className="text-balance text-3xl">{tool.title}</h2>
       <p>{tool.instruction}</p>
+      <details className="rounded-xl bg-green-50 px-4">
+        <summary className="cursor-pointer py-3 font-semibold text-green-800">Cómo interpretar el ejemplo inicial</summary>
+        <p className="pb-4">{examples[slug]}</p>
+      </details>
       <div className="grid gap-5 sm:grid-cols-2">
         {tool.fields.map(([label, , min=0, max=999999, step=1], i) => (
           <label key={label} className="flex min-w-0 flex-col justify-end gap-2 text-sm font-semibold">
@@ -84,7 +101,7 @@ function Calculator({ slug }: { slug: keyof typeof tools }) {
         {result ? (
           <div className="rounded-2xl bg-pine p-5 text-white sm:p-7">
             <div className="text-sm text-green-100">{result.label}</div>
-            <strong className="mt-1 block break-words text-2xl tabular-nums sm:text-3xl">{result.value}</strong>
+            <strong key={result.value} className="update mt-1 block break-words text-2xl tabular-nums sm:text-3xl">{result.value}</strong>
             {result.bars && (
               <div aria-hidden className="mt-5 flex h-3 gap-1 overflow-hidden rounded-full">
                 {result.bars.map((days, i) => (
@@ -110,7 +127,7 @@ function Calculator({ slug }: { slug: keyof typeof tools }) {
 
 export function GuideTool({ slug }: { slug: GuideSlug }) {
   return (
-    <section id="herramienta" className="control-card scroll-mt-24 space-y-5 p-5 sm:p-8">
+    <section id="herramienta" className="guide-exercise control-card scroll-mt-24 space-y-5 p-5 sm:p-8">
       <span className="eyebrow">Ejercicio práctico</span>
       {slug === "software-para-tiendas" ? <Checklist /> : <Calculator key={slug} slug={slug} />}
       <p className="text-sm text-slate-600">Esta herramienta de la guía funciona en tu navegador. Los valores que introduces se quedan en esta página.</p>

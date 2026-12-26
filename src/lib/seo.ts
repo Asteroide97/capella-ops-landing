@@ -5,7 +5,7 @@ export const origin = "https://www.capellaops.com";
 
 export function pageMetadata(path: string, heading: string, description: string): Metadata {
   const title = heading + " | Capella Ops";
-  const images = [{ url: origin + "/opengraph-image", width: 1200, height: 630, alt: "Capella Ops · Inventario, compras y punto de venta" }];
+  const images = [{ url: origin + "/opengraph-image" + (path === "/" ? "" : path + ".png"), width: 1200, height: 630, alt: title }];
   return {
     title: { absolute: title },
     description,

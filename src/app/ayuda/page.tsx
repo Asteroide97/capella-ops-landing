@@ -10,11 +10,12 @@ export default function HelpPage() {
   return (
     <InfoPage label="Ayuda" title="¿Qué necesitas resolver hoy?"
       intro="Elige una tarea para abrir su ejercicio. Ajusta las cifras de ejemplo y revisa el resultado sin crear una cuenta ni modificar tus registros.">
+      <h2 className="text-2xl">Herramientas por tarea</h2>
       <ul className="grid gap-x-8 sm:grid-cols-2">
         {guides.map(guide => (
           <li key={guide.slug} className="border-t border-green-900/15">
             <Link className="block space-y-1 py-5 text-green-900 hover:underline" href={"/" + guide.slug + "#herramienta"}>
-              <strong className="block text-lg">{guide.action}</strong>
+              <strong className="block text-lg">{guide.action} <span aria-hidden>→</span></strong>
               <span className="block text-sm text-slate-600">{guide.title}</span>
             </Link>
           </li>

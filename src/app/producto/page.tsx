@@ -10,26 +10,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-const productSignals = [
-  {
-    label: "Una sola operación",
-    title: "Inventario, ventas y seguimiento con el mismo criterio",
-    description:
-      "Capella Ops ordena la operación para que compras, stock, clientes y reportes dejen de vivir en sistemas separados."
-  },
-  {
-    label: "Visibilidad compartida",
-    title: "Menos fricción entre equipos",
-    description:
-      "Cada área trabaja con contexto operativo más claro, sin reconstruir información en cada paso."
-  }
-] as const;
-
-const productLayers = [
-  "Inventario y stock auditables",
-  "Ventas y tickets en Pro y Total",
-  "CRM y proyectos en Total"
-] as const;
+import { ProductMockup } from "@/components/marketing/product-mockup";
 
 export const metadata = pageMetadata(
   "/producto",
@@ -72,42 +53,7 @@ export default function ProductPage() {
             </div>
           </div>
 
-          <div className="surface-panel overflow-hidden p-6 sm:p-8">
-            <div className="grid gap-4">
-              {productSignals.map((signal, index) => (
-                <div
-                  key={signal.title}
-                  className={`rounded-[24px] p-5 ${
-                    index === 0
-                      ? "bg-pine text-white"
-                      : "border border-[color:var(--line)] bg-white/85 text-slate-700"
-                  }`}
-                >
-                  <p
-                    className={`text-xs font-semibold uppercase tracking-[0.16em] ${
-                      index === 0 ? "text-green-100/80" : "text-green-700"
-                    }`}
-                  >
-                    {signal.label}
-                  </p>
-                  <h2 className={`mt-3 text-3xl font-semibold tracking-[-0.04em] ${index === 0 ? "text-white" : "text-ink"}`}>
-                    {signal.title}
-                  </h2>
-                  <p className={`mt-3 text-sm leading-7 ${index === 0 ? "text-green-100/80" : "text-slate-600"}`}>
-                    {signal.description}
-                  </p>
-                </div>
-              ))}
-
-              <div className="grid gap-4 md:grid-cols-3">
-                {productLayers.map((layer) => (
-                  <div key={layer} className="rounded-[22px] border border-[color:var(--line)] bg-white/85 px-4 py-4">
-                    <p className="text-sm font-semibold text-ink">{layer}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <ProductMockup />
         </Container>
       </section>
 
@@ -136,17 +82,18 @@ export default function ProductPage() {
         <Container className="space-y-10">
           <SectionHeading
             eyebrow="Cómo funciona"
-            title="Compra → Inventario → Venta → Cliente → Seguimiento → Reporte"
+            title="De la orden de compra al reporte de ventas"
             description="Este ejemplo reúne funciones del plan Total. Consulta la comparación de planes para ver qué incluye cada uno."
             align="center"
           />
 
           <div className="surface-panel overflow-hidden p-6 sm:p-8">
-            <div className="grid gap-4 lg:grid-cols-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {flowSteps.map((step, index) => (
-                <div key={step} className="rounded-[22px] border border-[color:var(--line)] bg-white/85 p-5">
+                <div key={step} className="border-t border-green-900/20 py-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-700">Etapa {index + 1}</p>
-                  <h2 className="mt-4 text-2xl">{step}</h2>
+                  <h3 className="mt-2 text-2xl">{step}</h3>
+                  <p className="mt-2">{["Crea una orden para el proveedor.", "Coteja la recepción con el pedido.", "Emite el ticket en el turno de caja.", "Consulta la ficha del cliente.", "Prepara la siguiente cotización.", "Revisa las ventas del periodo."][index]}</p>
                 </div>
               ))}
             </div>

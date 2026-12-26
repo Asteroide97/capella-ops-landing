@@ -42,10 +42,10 @@ export function DistributorCalculator() {
           <div className="flex flex-wrap gap-3">
             {planOptions.map((plan) => (
               <button
-                key={plan.name}
+                key={plan.name} aria-pressed={selectedPlan === plan.name}
                 type="button"
                 onClick={() => setSelectedPlan(plan.name)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition ${
                   selectedPlan === plan.name
                     ? "bg-pine text-white"
                     : "border border-[color:var(--line)] bg-white text-slate-700 hover:border-green-700 hover:text-green-800"
@@ -64,7 +64,7 @@ export function DistributorCalculator() {
             </div>
             <div className="rounded-[22px] bg-pine p-4 text-white">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-100/80">Ingreso estimado</p>
-              <p className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-white">{formatCurrency(estimatedIncome)}</p>
+              <p role="status" className="mt-3 text-3xl font-semibold tabular-nums tracking-[-0.05em] text-white">{formatCurrency(estimatedIncome)}</p>
               <p className="mt-2 text-sm text-green-100/80">{customers} clientes activos con plan {activePlan.name}.</p>
             </div>
           </div>
@@ -75,12 +75,12 @@ export function DistributorCalculator() {
               <p className="text-sm font-semibold text-green-800">{customers}</p>
             </div>
             <input
-              type="range"
+              type="range" aria-label="Número de clientes"
               min={1}
               max={50}
               value={customers}
               onChange={(event) => setCustomers(Number(event.target.value))}
-              className="mt-4 w-full accent-[color:var(--primary)]"
+              className="mt-2 min-h-11 w-full accent-[color:var(--primary)]"
             />
           </div>
         </div>

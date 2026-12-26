@@ -44,14 +44,14 @@ export function LegalPage({
 
         <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start">
           {hasTableOfContents ? (
-            <aside className="surface-panel p-5 lg:sticky lg:top-24">
+            <aside className="surface-panel p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-700">Contenido</p>
-              <nav className="mt-4 space-y-2">
+              <nav aria-label="Índice del documento" className="mt-4 grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
                 {tableOfContents?.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
-                    className="block rounded-2xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-green-50 hover:text-green-800"
+                    className="block rounded-xl px-2 py-3 text-sm font-medium text-slate-700 transition hover:bg-green-50 hover:text-green-800"
                   >
                     {item.label}
                   </a>

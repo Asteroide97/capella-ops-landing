@@ -10,6 +10,10 @@ export default function AboutPage() {
   return (
     <InfoPage label="Nosotros" title="La empresa detrás de Capella Ops"
       intro={company.legalName + " opera Capella Ops desde " + company.location + ". Nuestro software permite a los equipos de compras, almacén y mostrador consultar los movimientos de su negocio en un mismo lugar."}>
+      <address className="flex flex-wrap gap-x-8 gap-y-3 border-y border-green-900/15 py-5 not-italic">
+        <a className="font-semibold text-green-800 underline" href={"mailto:" + company.sales}>{company.sales}</a>
+        <a className="font-semibold text-green-800 underline" href={"mailto:" + company.support}>{company.support}</a>
+      </address>
       <section className="space-y-4">
         <h2 className="text-3xl">De la compra al mostrador</h2>
         <p>Cuando llega un pedido, quien recibe la mercancía puede cotejar las cantidades con la orden de compra. Después, el responsable del almacén puede revisar la entrada en el kardex. Si hay una diferencia, ambos tienen un punto de partida para investigarla.</p>

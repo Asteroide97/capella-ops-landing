@@ -22,12 +22,12 @@ export function PlanComparison() {
         Precios en USD con IVA incluido. El total anual ya incluye el {catalog.annualDiscount} % de descuento
         sobre 12 mensualidades y se redondea al centavo más cercano.
       </p>
-      <div className="overflow-hidden rounded-2xl border border-[color:var(--line)] bg-white">
-        <table className="w-full table-fixed [overflow-wrap:anywhere] text-left text-xs sm:text-base">
+      <div className="overflow-x-auto rounded-2xl border border-[color:var(--line)] bg-white">
+        <table className="w-full table-fixed text-left text-[13px] sm:text-base">
           <caption className="sr-only">Precios, usuarios, almacenes y funciones de cada plan</caption>
           <thead className="bg-pine text-white">
             <tr>
-              <th scope="col" className="w-[40%] px-2 py-4 sm:px-5">Incluido</th>
+              <th scope="col" className="w-[34%] px-2 sm:w-[40%] py-4 sm:px-5">Incluido</th>
               {catalog.plans.map(plan => <th scope="col" className="text-center" key={plan.code}>{plan.name}</th>)}
             </tr>
           </thead>
