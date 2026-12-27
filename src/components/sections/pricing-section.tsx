@@ -42,11 +42,11 @@ export function PricingSection({ initialPeriod = "mensual" }: { initialPeriod?: 
           Prueba cualquier plan durante {catalog.trialDays} días desde la verificación por correo electrónico.
           No necesitas tarjeta y la prueba termina sin cargos. Un asesor confirma el importe y la forma de pago si decides contratar.
         </p>
-        <div role="group" aria-label="Periodo de pago" className="mt-6 inline-flex max-w-full flex-wrap justify-center rounded-full border bg-white p-1">
+        <div role="group" aria-label="Periodo de pago" data-yearly={yearly} className="billing-switch mt-6 inline-grid max-w-full grid-cols-2 rounded-full border bg-white p-1">
           {(["mensual", "anual"] as const).map(option => (
             <button
               type="button" key={option} aria-pressed={period === option} onClick={() => selectPeriod(option)}
-              className={`min-h-11 rounded-full px-3 text-sm sm:px-5 font-semibold ${period === option ? "bg-pine text-white" : "text-green-800"}`}
+              className={`relative min-h-11 rounded-full px-2 text-sm sm:px-5 font-semibold ${period === option ? "text-white" : "text-green-800"}`}
             >
               {periodName(option)}{option === "anual" && " −" + catalog.annualDiscount + "%"}
             </button>

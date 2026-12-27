@@ -1,3 +1,4 @@
+import { DemoLink } from "./demo-link";
 import catalog from "@/lib/commercial.json";
 import { ProductMockup } from "@/components/marketing/product-mockup";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -15,7 +16,7 @@ export function Hero() {
             Vende en mostrador con Pro desde ${catalog.plans[1].monthlyPrice} USD al mes. IVA incluido.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <ButtonLink href="/demo">Solicitar demo</ButtonLink>
+            <DemoLink />
             <ButtonLink href="/planes" variant="secondary">Ver planes</ButtonLink>
             <a className="self-center py-2 font-semibold text-green-900 underline" href="#diagnostico">¿Qué necesito?</a>
           </div>

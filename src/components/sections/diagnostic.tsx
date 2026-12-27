@@ -38,7 +38,7 @@ export function Diagnostic() {
         <p className="mt-4">Seis preguntas, sin registro. Tus respuestas se quedan en este dispositivo.</p>
       </div>
       <div ref={panel} tabIndex={-1} aria-live="polite" className="min-w-0 space-y-4">
-        {step < questions.length ? <fieldset key={step} className="min-w-0">
+        {step < questions.length ? <fieldset key={step} data-back={step < previous.current} className="step-slide min-w-0">
           <legend className="mb-4 text-xl font-semibold"><span className="mb-2 block text-sm text-green-800">Paso {step+1} de 6</span>{questions[step][0]}</legend>
           <div className="grid gap-2 sm:grid-cols-2">{questions[step].slice(1).map((option,i)=>
             <button className="button-secondary" key={option} onClick={()=>{

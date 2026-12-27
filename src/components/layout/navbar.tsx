@@ -60,7 +60,7 @@ export function Navbar() {
           aria-expanded={isOpen}
           ref={toggle} aria-label={isOpen ? "Cerrar navegación" : "Abrir navegación"}
         >
-          <div className="space-y-1.5">
+          <div aria-hidden="true" className="menu-icon space-y-1.5">
             <span className="block h-0.5 w-5 rounded-full bg-ink" />
             <span className="block h-0.5 w-5 rounded-full bg-ink" />
             <span className="block h-0.5 w-5 rounded-full bg-ink" />

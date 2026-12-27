@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const steps = [
   ["Compra recibida", "Llegan 50 unidades. El almacén parte de 100 en existencia.", 100],
@@ -11,14 +11,40 @@ const steps = [
   ["Cierre del turno", "El almacén cierra con 45 unidades más que al inicio.", 145]
 ] as const;
 
+function Balance({ value }: { value: number }) {
+  const label = useRef<HTMLSpanElement>(null);
+  const current = useRef(value);
+  useEffect(() => {
+    const el = label.current;
+    if (!el) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const start = performance.now();
+    const from = current.current;
+    let frame = 0;
+    function tick(now: number) {
+      const t = motion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 420));
+      current.current = Math.round(value + (from - value) * (1 - t) ** 3);
+      if (el) el.textContent = String(current.current);
+      if (t < 1 && current.current !== value) frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <strong className="text-5xl tabular-nums tracking-tight sm:text-6xl">
+    <span aria-hidden="true" ref={label}>{value}</span><span className="sr-only">{value}</span>
+  </strong>;
+}
+
 export function ProductMockup() {
   const [index, setIndex] = useState(0);
+  const [backward, setBackward] = useState(false);
   const [playing, setPlaying] = useState(false);
   const last = index === steps.length - 1;
   const [title, detail, balance] = steps[index];
   useEffect(() => {
     if (!playing || last) return;
     const timer = window.setTimeout(() => {
+      setBackward(false);
       setIndex(index + 1);
       if (index + 2 === steps.length) setPlaying(false);
     }, 4200);
@@ -27,19 +53,25 @@ export function ProductMockup() {
 
   function select(i: number) {
     setPlaying(false);
+    setBackward(i < index);
     setIndex(i);
   }
 
   return (
     <section aria-label="Demostración de inventario" className="stock-demo">
-      <div className="stock-head">
+      <div className="stock-head" onPointerMove={event => {
+        if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const el = event.currentTarget;
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty("--light", (event.clientX - rect.left) + "px " + (event.clientY - rect.top) + "px");
+      }}>
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <strong>Almacén central</strong>
           <span className="text-green-100">Datos de ejemplo</span>
         </div>
         <div className="mt-6 text-sm text-green-100">Existencias · Filtro de aceite</div>
         <div className="flex items-baseline gap-2">
-          <strong key={balance} className="update text-5xl tabular-nums tracking-tight sm:text-6xl">{balance}</strong>
+          <Balance value={balance} />
           <span>unidades</span>
         </div>
         <div className="stock-scale" aria-hidden="true">
@@ -58,7 +90,7 @@ export function ProductMockup() {
             <h2 className="text-xl">{title}</h2>
             <span className="shrink-0 text-sm text-green-800">{index+1} / {steps.length}</span>
           </div>
-          <p key={index} className="update mt-1 min-h-[4.5rem] text-base leading-6 sm:min-h-12">{detail}</p>
+          <p key={index} data-back={backward} className="step-slide mt-1 min-h-[4.5rem] text-base leading-6 sm:min-h-12">{detail}</p>
         </div>
         <div className="flex gap-1" role="group" aria-label="Elegir paso">
           {steps.map(([name], i) => <button type="button" key={name} className="stock-step"
@@ -69,7 +101,7 @@ export function ProductMockup() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button type="button" className="button-secondary" onClick={() => select(0)}>Reiniciar</button>
           <button type="button" className="button-primary" onClick={() => {
-            if (last) setIndex(0);
+            if (last) select(0);
             setPlaying(!playing);
           }}>{playing ? "Pausar" : last ? "Repetir" : "Reproducir"}</button>
           <button type="button" className="button-ghost" disabled={last} onClick={() => select(index+1)}>Siguiente →</button>

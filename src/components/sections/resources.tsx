@@ -50,7 +50,7 @@ export function Resources(){
       <h2 className="text-2xl">Calculadoras para tu negocio</h2>
       <div className="grid gap-2 sm:flex sm:flex-wrap">{options.map(({name},i)=>
         <button key={name} aria-pressed={index===i} className={index===i?"button-primary":"button-secondary"} onClick={()=>setIndex(i)}>{name}</button>)}</div>
-      <Calculator key={index} index={index}/>
+      <div key={index} className="step-slide"><Calculator index={index}/></div>
     </section>
     <section id="plantillas" className="scroll-mt-28 space-y-4">
       <h2 className="text-3xl">Plantillas gratuitas para Excel</h2>
