@@ -148,14 +148,14 @@ export const guides = [
   {
     slug: "gestion-de-proyectos",
     plan: "total", action: "Crear un cronograma", offer: "Tareas y seguimiento de proyectos",
-    title: "Software de gestión de proyectos, tareas y cronogramas",
+    title: "Software de gestión de proyectos para pymes en México",
     label: "Planificación del trabajo",
-    description: "Organiza tareas, consulta fechas y revisa avances de proyectos en Capella Ops Total. Aprende a preparar un cronograma para una entrega con varias etapas.",
-    how: "Cómo preparar un cronograma de entrega",
+    description: "Organiza tareas y fechas de entrega con Capella Ops Total. Crea un cronograma, calcula el avance de tu proyecto y descarga dos plantillas de Excel gratis.",
+    how: "Cómo hacer un cronograma de actividades",
     steps: [
-      "Identifica la fecha acordada y separa el trabajo en tareas que puedas comprobar.",
-      "Ordena las tareas según lo que deba terminar primero y asigna fechas realistas.",
-      "En cada revisión, contrasta el avance con la próxima entrega y revisa las tareas pendientes."
+      "Define qué recibirá el cliente y cuándo. Para una instalación, separa la preparación del material, el montaje y la revisión final.",
+      "Asigna cada tarea a una persona. Anota las fechas de inicio y entrega y qué debe terminar antes de empezar la siguiente etapa.",
+      "Revisa las tareas pendientes cada semana. Si cambian los plazos, calcula las horas que faltan y acuerda una nueva fecha con el cliente."
     ],
     question: "¿Cómo detectar un retraso antes de la entrega?",
     answer: "En una instalación prevista para el viernes, la revisión de materiales del miércoles puede condicionar todo el trabajo. Si falta una pieza, revisa la orden de compra y confirma su llegada antes de mantener la fecha de instalación.",

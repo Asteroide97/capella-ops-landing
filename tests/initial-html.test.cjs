@@ -69,7 +69,16 @@ test("HTML inicial sin JavaScript: 31 páginas y Demo Pro anual", { timeout: 900
       assert.equal(url, base + pathname);
       assert.match(pathname, /^\/[a-z-]*$/);
       assert.notEqual(pathname, "/metricas");
-      const text = check(await read(target + pathname), url);
+      const html = await read(target + pathname);
+      const text = check(html, url);
+      if (pathname === "/gestion-de-proyectos") {
+        assert.match(text, /gestión de proyectos para pymes en México/i);
+        assert.match(text, /Calculadora de avance de proyectos/);
+        assert.match(text, /Alcanza el tiempo para la entrega/);
+        for (const name of ["cronograma", "seguimiento"]) {
+          assert.ok(html.includes('href="/recursos/' + name + '-proyecto.xlsx"'));
+        }
+      }
       console.log(pathname, text.split(" ").length, "palabras en main");
       if (target === base) await new Promise(resolve => setTimeout(resolve, 300));
     }

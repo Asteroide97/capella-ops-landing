@@ -36,7 +36,7 @@ export function Visit() {
     const finished = new WeakSet<Element>();
     function edited(e: Event) {
       if (!e.isTrusted || !(e.target instanceof HTMLElement)) return;
-      const area = e.target.closest("#herramienta, #simulador, #calculadoras [data-calculator], form");
+      const area = e.target.closest("#herramienta, #simulador, #calculadoras [data-calculator], [data-project-tool], form");
       if (!area) return;
       const demo = area.tagName === "FORM";
       if (demo && path !== "/demo") return;
