@@ -265,7 +265,10 @@ export default function PrivacyPolicyPage() {
       <h3>Google Analytics en la web pública</h3>
       <p>
         Solo si aceptas la analítica opcional, Google Analytics utiliza cookies propias de www.capellaops.com
-        para medir visitas, uso de herramientas, clics de descarga y solicitudes de demostración confirmadas.
+        para medir visitas, uso de herramientas, clics de descarga, solicitudes de demostración confirmadas y
+        altas de empresas verificadas por correo que comiencen en esta web. Para vincular el inicio y el fin del
+        registro usamos una referencia aleatoria de un solo uso, válida durante una hora. Se guarda en el navegador,
+        se elimina al usarla o al retirar el consentimiento y no se envía a Google.
         Google recibe identificadores de navegador, datos técnicos, páginas visitadas y, cuando corresponde,
         códigos de campaña. No enviamos los campos del formulario, los inventarios ni las respuestas del diagnóstico
         como datos de estos eventos. La personalización publicitaria está desactivada.

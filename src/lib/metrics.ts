@@ -2,7 +2,7 @@ import { put } from "@vercel/blob";
 import { collectorPages, isWebClick, type WebClick } from "./public-pages";
 import catalog from "./commercial.json";
 
-import { campaignKey, isTestCampaign, pages } from "./campaign";
+import { campaignKey, websiteOnlyTest, pages } from "./campaign";
 export { pages };
 
 export async function metric(event: "view" | "register_click" | "demo_accepted" | WebClick, path: string,
@@ -22,8 +22,8 @@ export async function metric(event: "view" | "register_click" | "demo_accepted" 
 
   const record = { id, timestamp, event, path, campaign: source };
   const storage = storeEvent(record);
-  // Test visits and website-only clicks never leave the website.
-  if (collectorPages.includes(path) && !isWebClick(event) && !isTestCampaign(source)) {
+  // Private test visits and website-only clicks never leave the website.
+  if (collectorPages.includes(path) && !isWebClick(event) && !websiteOnlyTest(source)) {
     await forward(id, event, path, code, cycle, source);
   }
   return storage;

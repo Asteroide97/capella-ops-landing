@@ -10,6 +10,11 @@ export function campaignKey(value: string | null) {
 }
 
 export function isTestCampaign(source: string) {
+  return /^qa[-_]/.test(source.split("/")[2] ?? "");
+}
+
+// qa_ stays local to the website. qa- tests the entire acquisition funnel.
+export function websiteOnlyTest(source: string) {
   return source.split("/")[2]?.startsWith("qa_") ?? false;
 }
 

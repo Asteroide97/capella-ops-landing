@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { pages, campaign, allowed } from "@/lib/campaign";
 import type { Engagement, WebClick } from "@/lib/public-pages";
-import { trackAnalytics } from "@/lib/web-analytics";
+import { registrationFragment, trackAnalytics } from "@/lib/web-analytics";
 import { portalUrl } from "@/lib/site";
 
 function record(event: "view" | "register_click" | WebClick, path: string) {
@@ -21,7 +21,7 @@ export function interaction(event: Engagement) {
 }
 
 export function Visit() {
-  const path = usePathname();
+  const path = usePathname() ?? "";
   const previous = useRef("");
   useEffect(() => {
     if (!path || !pages.includes(path)) {
@@ -71,7 +71,7 @@ export function Visit() {
       }
       if (anchor.href.split("#")[0] !== portalUrl + "/registro") return;
       const value = campaign();
-      anchor.href = portalUrl + "/registro" + (allowed() && value !== "-" ? "#campaign=" + value : "");
+      anchor.href = portalUrl + "/registro" + registrationFragment(path, value);
       record("register_click", path);
     }
     // Capture before Next.js handles navigation and prevents the native click.

@@ -2,7 +2,7 @@
   "use strict";
   const byId = id => document.getElementById(id);
   if (!byId("google-report")) return;
-  const events = ["page_view", "template_download", "generate_lead",
+  const events = ["page_view", "template_download", "generate_lead", "sign_up",
     "diagnostic_started", "diagnostic_completed", "tool_started", "tool_completed",
     "comparison_view", "product_click", "demo_started", "whatsapp_click",
     "register_click", "plans_click", "contact_click", "demo_click"];
@@ -62,17 +62,21 @@
     byId("weekly-state").textContent = "Listo para consultar las dos semanas.";
     const expressions = [filter("hostName","www.capellaops.com"),filter("streamId","16633527141"),
       filter("pagePath",paths), filter("eventName",events)];
-    if (qa !== "1") expressions.push({notExpression:filter("sessionCampaignName","qa_","BEGINS_WITH")});
+    if (qa !== "1") {
+      for (const prefix of ["qa_", "qa-"]) {
+        expressions.push({notExpression:filter("sessionCampaignName",prefix,"BEGINS_WITH")});
+      }
+    }
     source("ga-state","GA4",query("https://analyticsdata.googleapis.com/v1beta/properties/571711826:runReport", {
       dateRanges:[dates], dimensions:[{name:"pagePath"},{name:"eventName"}],
       metrics:[{name:"eventCount"}], dimensionFilter:{andGroup:{expressions}}, limit:"1000"
     },signal), data => {
-      const totals = [0,0,0,0], metrics = new Map();
+      const totals = [0,0,0,0,0], metrics = new Map();
       for (const row of data) {
         const [path,event] = row.dimensionValues.map(d=>d.value);
         if (!rows.has(path) || !events.includes(event)) continue;
-        const values = metrics.get(path) || [0,0,0,0];
-        const i = event === "generate_lead" ? 3 : Math.min(events.indexOf(event),2);
+        const values = metrics.get(path) || [0,0,0,0,0];
+        const i = event === "generate_lead" ? 3 : event === "sign_up" ? 4 : Math.min(events.indexOf(event),2);
         const value = Number(row.metricValues[0].value);
         values[i] += value;
         totals[i] += value;
@@ -81,7 +85,7 @@
       for (const [path,values] of metrics) {
         values.forEach((n,i)=>rows.get(path)[i+1].textContent=count(n));
       }
-      if (metrics.size) ["Vistas GA4","Descargas","Interacciones","Conversiones"].forEach((name,i)=>{
+      if (metrics.size) ["Vistas GA4","Descargas","Interacciones","Demos","Altas"].forEach((name,i)=>{
         const card = document.createElement("div");
         const value = document.createElement("strong");
         value.textContent = count(totals[i]);
@@ -101,7 +105,7 @@
         const cells = keys[0].startsWith(origin+"/") && rows.get(keys[0].slice(origin.length));
         if (!cells) continue;
         [count(impressions),count(clicks),(ctr*100).toFixed(2)+"%",position.toFixed(1)]
-          .forEach((v,i)=>cells[i+5].textContent=v);
+          .forEach((v,i)=>cells[i+6].textContent=v);
         n++;
       }
       if (!byId("server-search").querySelector("table")) byId("server-search").hidden = true;

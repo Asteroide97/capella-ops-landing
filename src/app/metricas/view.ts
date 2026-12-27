@@ -69,23 +69,23 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, sea
 <button>Aplicar filtros</button><a href="/metricas">Restablecer</a></form>
 <section id="google-report" data-from="${f.start}" data-to="${f.end}" data-qa="${Number(f.qa)}">
 <div class="tag">Google Analytics 4 · Search Console</div>
-<h2>De la búsqueda a la solicitud de demo</h2>
+<h2>De la búsqueda al alta de empresa</h2>
 <p id="google-status" role="status">Conecta tu cuenta de Google para consultar ambas fuentes en modo lectura. El acceso dura solo durante esta sesión y no se guarda.</p>
 <button disabled id="google-connect" type="button">Conectar con Google</button>
 <button id="google-end" type="button" hidden>Desconectar</button>
 <p id="ga-state" role="status"></p><p id="sc-state" role="status"></p>
 <div class="history-grid" id="ga-summary"></div>
 <div class="search-table" tabindex="0" role="region" aria-label="Resultados por página">
-<table class="unified"><thead><tr><th>Página</th><th>Vistas GA4</th><th>Descargas</th><th>Interacciones</th><th>Conversiones</th><th>Impresiones</th><th>Clics Google</th><th>CTR</th><th>Posición</th></tr></thead>
+<table class="unified"><thead><tr><th>Página</th><th>Vistas GA4</th><th>Descargas</th><th>Interacciones</th><th>Demos</th><th>Altas</th><th>Impresiones</th><th>Clics Google</th><th>CTR</th><th>Posición</th></tr></thead>
 <tbody>${publicRoutes.filter(p=>!f.page || p===f.page).map(p=>{
   const row=search?.state==="ready" ? search.urls.find(v=>v.keys?.[0]==="https://www.capellaops.com"+p) : undefined;
-  return `<tr data-page="${p}"><td>${label(p)}<small>${p}</small></td><td>—</td><td>—</td><td>—</td><td>—</td>${row?
+  return `<tr data-page="${p}"><td>${label(p)}<small>${p}</small></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>${row?
     `<td>${number(row.impressions)}</td><td>${number(row.clicks)}</td><td>${(row.ctr*100).toFixed(2)}%</td><td>${row.position.toFixed(1)}</td>`:
     "<td>—</td>".repeat(4)}</tr>`;
 }).join("")}</tbody></table></div>
 <details><summary>Cómo interpretar las cifras</summary>
-<p>GA4 cuenta vistas con consentimiento, clics de descarga, acciones en herramientas y enlaces, y demos aceptadas en /demo. Las descargas y conversiones no se suman a las interacciones. Una raya indica que no hay datos disponibles. La medición de las dos páginas legales comienza con esta versión.</p>
-<p>GA4 usa la hora de Monterrey. Search Console usa la del Pacífico y puede omitir filas. La opción de pruebas filtra campañas qa_ en GA4 y en la web. Los informes recientes pueden estar incompletos.</p></details>
+<p>GA4 cuenta vistas con consentimiento, clics de descarga, acciones en herramientas y enlaces, y demos aceptadas en /demo. Las altas verificadas se asignan a la página donde comenzó el registro con consentimiento. Las descargas y conversiones no se suman a las interacciones. Una raya indica que no hay datos disponibles. La medición de las dos páginas legales comienza con esta versión.</p>
+<p>GA4 usa la hora de Monterrey. Search Console usa la del Pacífico y puede omitir filas. La opción de pruebas filtra campañas qa_ y qa- en GA4 y en la web. Los informes recientes pueden estar incompletos.</p></details>
 </section>
 <section id="weekly" data-targets="${escape(JSON.stringify(targets))}">
 <div class="tag">México · Búsqueda web · www.capellaops.com</div>
