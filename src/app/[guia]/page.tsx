@@ -72,7 +72,7 @@ export default async function GuidePage(props: Props) {
         </section>
         <section className="space-y-4">
           <h2 className="text-2xl">{guide.offer}</h2>
-          <p>Desde el plan {plan.name} por {money(plan.monthlyPrice)} USD al mes con IVA incluido. Prueba el plan durante {catalog.trialDays} días sin tarjeta ni cargos al finalizar. La prueba comienza al verificar tu teléfono por SMS.</p>
+          <p>Desde el plan {plan.name} por {money(plan.monthlyPrice)} USD al mes con IVA incluido. Prueba el plan durante {catalog.trialDays} días sin tarjeta ni cargos al finalizar. La prueba comienza al verificar tu correo electrónico.</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/planes">Comparar planes y precios</ButtonLink>
             <ButtonLink href={"/demo?plan=" + plan.code + "&periodo=mensual"} variant="secondary">Solicitar demo de {plan.name}</ButtonLink>

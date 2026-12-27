@@ -196,7 +196,7 @@ export default function TermsOfServicePage() {
 
       <h3>5.3 Período de prueba</h3>
       <p>
-        La prueba gratuita de {catalog.trialDays} días del plan elegido comienza al verificar el teléfono por SMS.
+        La prueba gratuita de {catalog.trialDays} días del plan elegido comienza al verificar el correo electrónico.
         Solicitar una demostración no inicia la prueba. Para iniciar la prueba no se requiere tarjeta.
         Al vencer, se suspende el acceso a los módulos operativos si no se ha activado una suscripción.
       </p>
@@ -240,7 +240,7 @@ export default function TermsOfServicePage() {
 
       <h2 id="integraciones-con-terceros">7. Integraciones con terceros</h2>
       <p>
-        Capella Ops puede integrarse con servicios de terceros, como proveedores de verificación por SMS. El uso de estas integraciones está sujeto a los términos y políticas propias de cada
+        Capella Ops puede integrarse con servicios de terceros, como proveedores de verificación por correo electrónico. El uso de estas integraciones está sujeto a los términos y políticas propias de cada
         proveedor, sobre los cuales la Empresa no tiene control ni responsabilidad.
       </p>
       <p>

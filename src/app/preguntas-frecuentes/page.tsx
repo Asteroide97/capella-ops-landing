@@ -9,7 +9,7 @@ export const metadata = pageMetadata("/preguntas-frecuentes", "Preguntas sobre l
 
 const answers = [
   ...questions,
-  ["¿Solicitar una demo inicia la prueba?", "No. La demo es una conversación con un asesor. La verificación por SMS marca el inicio de la prueba."],
+  ["¿Solicitar una demo inicia la prueba?", "No. La demo es una conversación con un asesor. La verificación por correo electrónico marca el inicio de la prueba."],
   ["¿Cómo se calcula el precio anual?", "Los importes están en USD e incluyen IVA. El pago anual aplica un descuento del " + catalog.annualDiscount + " % sobre doce mensualidades y se redondea al centavo."],
   ["¿Cómo contrato o renuevo?", "Contacta a un asesor para confirmar el plan, el periodo, el total y la forma de pago antes de contratar o renovar."],
   ["¿Cuándo se hace efectiva la cancelación?", "Al finalizar el periodo pagado en curso. Consulta las condiciones de cancelación y reembolsos en los términos de servicio."]

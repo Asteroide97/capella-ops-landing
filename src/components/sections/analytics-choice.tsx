@@ -45,7 +45,7 @@ export function AnalyticsChoice(){
   }
   if (!enabled) return null;
   return <>
-    <button type="button" className="text-left underline" onClick={()=>setOpen(true)}>Preferencias de analítica</button>
+    <button type="button" className="min-h-11 text-left underline" onClick={()=>setOpen(true)}>Preferencias de analítica</button>
     {open && createPortal(<aside aria-label="Preferencias de analítica"
       className="fixed inset-x-3 bottom-3 z-[65] mx-auto max-h-[70dvh] max-w-3xl overflow-auto rounded-2xl border border-green-900/20 bg-white p-4 text-sm text-slate-800 shadow-xl sm:flex sm:items-center sm:gap-5">
       <div><strong>Analítica opcional</strong>

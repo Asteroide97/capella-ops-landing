@@ -74,7 +74,7 @@ if (process.env.CAPELLA_PORTAL) {
 
 test("Comparación, condiciones y registro visibles desde Planes", () => {
   const html = render(React.createElement(PricingSection));
-  assert.match(html, /15 días desde la verificación por SMS/);
+  assert.match(html, /15 días desde la verificación por correo electrónico/);
   assert.match(html, /USD con IVA incluido/);
   assert.match(html, /href="https:\/\/app\.capellaops\.com\/registro"/);
   assert.match(html, /href="#comparar"/);
@@ -193,7 +193,7 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
       assert.doesNotMatch(body, /factur|timbrado|CFDI/i);
     }
     const terms = readPage("terminos-de-servicio");
-    assert.match(terms, /15 días del plan elegido comienza al verificar el teléfono por SMS/);
+    assert.match(terms, /15 días del plan elegido comienza al verificar el correo electrónico/);
     assert.match(terms, /Un asesor confirma el plan/);
     assert.match(readPage("index"), /Datos de ejemplo/);
     for (const route of ["index", "producto", "planes", "modulos", "distribuidores", "terminos-de-servicio", "politica-de-privacidad"]) {
@@ -935,4 +935,19 @@ test("La captura privada valida datos y distingue cero clics de datos ausentes",
   t.after(()=>{delete blob.get});
   await saveHistory(h);
   assert.deepEqual(await readHistory(),h);
+});
+
+test("El inicio de la prueba coincide con el registro por correo en el portal", async () => {
+  const content = [await demo({}), render(React.createElement(PricingSection))];
+  for (const route of ["terminos-de-servicio", "politica-de-privacidad", "preguntas-frecuentes"]) {
+    const Page = load("@/app/" + route + "/page").default;
+    content.push(render(React.createElement(Page)));
+  }
+  for (const name of ["llms.txt", "llms-full.txt"]) {
+    content.push(fs.readFileSync(path.join(root, "../public", name), "utf8"));
+  }
+  for (const text of content) {
+    assert.match(text, /correo electr\u00f3nico/i);
+    assert.doesNotMatch(text, /\bSMS\b|Twilio/i);
+  }
 });

@@ -90,8 +90,8 @@ export default function PrivacyPolicyPage() {
       <h3>2.1 Datos de registro y perfil</h3>
       <ul>
         <li>Nombre completo del usuario</li>
-        <li>Dirección de correo electrónico (usada como identificador de cuenta)</li>
-        <li>Número de teléfono obligatorio para verificar el registro por SMS y opcional para solicitar una demostración</li>
+        <li>Dirección de correo electrónico para identificar y verificar la cuenta y recuperar el acceso</li>
+        <li>Número de teléfono opcional para los datos de empresa o una solicitud de demostración</li>
         <li>Nombre y datos de la empresa u organización</li>
         <li>Rol o cargo dentro de la empresa</li>
       </ul>
@@ -186,7 +186,7 @@ export default function PrivacyPolicyPage() {
         información con los siguientes proveedores de servicios bajo estrictos acuerdos de confidencialidad:
       </p>
       <ul>
-        <li>Proveedores de mensajería y correo electrónico para la verificación por SMS y el seguimiento de solicitudes de demostración.</li>
+        <li>Proveedores de correo electrónico para verificar la cuenta y dar seguimiento a solicitudes de demostración.</li>
         <li>Proveedores de infraestructura en la nube: almacenamiento seguro de datos y hosting de la aplicación.</li>
         <li>
           Herramientas de analítica: para medir el rendimiento del sitio y la plataforma (datos anonimizados o

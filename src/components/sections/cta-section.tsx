@@ -15,7 +15,7 @@ export function CTASection() {
                 Prueba Capella Ops con tu equipo
               </h2>
               <p className="max-w-2xl text-lg leading-8 text-slate-700">
-                Elige el plan que quieras probar. Los {catalog.trialDays} días gratuitos comienzan al verificar tu teléfono por SMS.
+                Elige el plan que quieras probar. Los {catalog.trialDays} días gratuitos comienzan al verificar tu correo electrónico.
               </p>
             </div>
 

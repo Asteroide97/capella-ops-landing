@@ -26,7 +26,7 @@ export function GuideLinks() {
 
 export const questions = [
   ["¿Necesito tarjeta para probar Capella Ops?", "No. La prueba termina sin cargos. Si no contratas un plan, se suspende el acceso a los módulos operativos."],
-  ["¿Cuándo empieza la prueba gratuita?", `Los ${catalog.trialDays} días empiezan cuando verificas tu teléfono por SMS. Puedes probar cualquiera de los tres planes.`],
+  ["¿Cuándo empieza la prueba gratuita?", `Los ${catalog.trialDays} días empiezan cuando verificas tu correo electrónico. Puedes probar cualquiera de los tres planes.`],
   ["¿Qué plan necesito para vender en mostrador?", "Pro y Total incluyen punto de venta, tickets y turnos de caja. Básico incluye inventario y compras para un almacén."],
   ["¿Cuántos almacenes puedo gestionar?", "Básico incluye un almacén y Pro hasta tres. Total admite varios almacenes. Si necesitas más de tres, confirma la capacidad con un asesor."],
   ["¿El propietario cuenta como usuario?", "Sí. El límite de cada plan incluye al propietario. Cada persona accede a las funciones según su rol y los almacenes asignados."]

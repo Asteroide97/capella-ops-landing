@@ -39,7 +39,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
               {[
                 "Consulta entradas, salidas y existencias en un almacén de ejemplo.",
                 "Revisa si tu negocio necesita punto de venta, CRM o proyectos.",
-                "La prueba de " + catalog.trialDays + " días empieza al verificar tu teléfono por SMS. Solicitar una demo no la inicia."
+                "La prueba de " + catalog.trialDays + " días empieza al verificar tu correo electrónico. Solicitar una demo no la inicia."
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3 rounded-[20px] border border-[color:var(--line)] bg-white/85 px-4 py-4">
                   <span className="mt-1 h-2.5 w-2.5 rounded-full bg-green-600" />
