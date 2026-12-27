@@ -28,12 +28,12 @@ export function Footer() {
                 Inicio
               </Link>
               {navigationLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="block hover:text-green-800">
+                <Link prefetch={false} key={link.href} href={link.href} className="block hover:text-green-800">
                   {link.label}
                 </Link>
               ))}
               {secondaryNavigationLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="block hover:text-green-800">
+                <Link prefetch={false} key={link.href} href={link.href} className="block hover:text-green-800">
                   {link.label}
                 </Link>
               ))}
@@ -44,7 +44,7 @@ export function Footer() {
             <p className="font-semibold text-ink">Empresa y soporte</p>
             <div className="space-y-2 text-slate-600">
               {[...infoLinks, ...legalLinks].map((link) => (
-                <Link key={link.href} href={link.href} className="block hover:text-green-800">
+                <Link prefetch={false} key={link.href} href={link.href} className="block hover:text-green-800">
                   {link.label}
                 </Link>
               ))}

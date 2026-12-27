@@ -130,19 +130,20 @@ p {text-wrap:pretty}
 [aria-expanded=true] > .menu-icon span:nth-child(2) {opacity:0}
 [aria-expanded=true] > .menu-icon span:last-child {transform:translateY(-8px) rotate(-45deg)}
 .demo-link span {display:inline-flex;align-items:center;transition:transform .22s ease-out}
-.demo-link svg {width:0;height:18px;opacity:0;transition:width .22s,margin .22s,opacity .18s}
+.demo-link svg {display:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .demo-link {position:relative;isolation:isolate}
   .home-intro .demo-link {padding-inline:35px}
   .demo-link span {position:relative}
   .demo-link:is(:hover,:focus-visible) span {transform:translate(-12px,0)}
   .demo-link:hover span {transform:translate(calc(-12px + var(--pull-x,0px)),var(--pull-y,0px))}
-  .demo-link svg {position:absolute;left:100%}
-  .demo-link:is(:hover,:focus-visible) svg {width:18px;margin-left:6px;opacity:1}
-  .stock-head {position:relative;isolation:isolate}
+  .demo-link svg {display:block;position:absolute;left:100%;margin-left:6px;width:18px;height:18px;opacity:0;transform:translateX(-6px);transition:transform .22s,opacity .18s}
+  .demo-link:is(:hover,:focus-visible) svg {transform:none;opacity:1}
+  .stock-head {position:relative;isolation:isolate;overflow:clip}
   .stock-head::before {
-    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
-    background:radial-gradient(230px circle at var(--light,50% 50%),#88ffba20,transparent);
+    content:"";position:absolute;top:-230px;left:-230px;width:460px;height:460px;z-index:-1;pointer-events:none;
+    background:radial-gradient(230px circle,#88ffba20,transparent);
+    transform:translate(var(--light-x,0px),var(--light-y,0px));
     opacity:0;transition:opacity .24s;
   }
   .stock-head:hover::before {opacity:1}
@@ -176,7 +177,7 @@ main .section-space:not(.pb-10) {padding-bottom:clamp(3rem,7vw,6rem)}
 .stock-head,.stock-body {padding:clamp(18px,2.5vw,32px)}
 .stock-head {background:linear-gradient(115deg,#103e2b,#135c3d);border-radius:21px 21px 0 0;color:white}
 .stock-scale {margin:18px 0 8px;height:10px;background:#ffffff30;border-radius:10px}
-.stock-scale div {background:#a9e9ba;height:100%;border-radius:inherit;transition:width .52s cubic-bezier(.22,.8,.3,1)}
+.stock-scale div {background:#a9e9ba;height:100%;border-radius:inherit;transform-origin:left;transition:transform .52s cubic-bezier(.22,.8,.3,1)}
 .stock-body {padding-top:20px;padding-bottom:20px}
 .stock-step {flex:1;min-height:44px;display:flex;align-items:center}
 .stock-step span {height:5px;border-radius:5px;width:100%;transition:background-color .2s}

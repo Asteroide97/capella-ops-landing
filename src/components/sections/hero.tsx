@@ -17,7 +17,7 @@ export function Hero() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <DemoLink />
-            <ButtonLink href="/planes" variant="secondary">Ver planes</ButtonLink>
+            <ButtonLink href="/planes" prefetch={false} variant="secondary">Ver planes</ButtonLink>
             <a className="self-center py-2 font-semibold text-green-900 underline" href="#diagnostico">¿Qué necesito?</a>
           </div>
           <p className="mt-4 text-sm font-semibold text-green-800">

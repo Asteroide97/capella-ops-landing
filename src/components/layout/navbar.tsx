@@ -30,7 +30,7 @@ export function Navbar() {
           {navigationLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href} aria-current={path === link.href ? "page" : undefined}
+              prefetch={false} href={link.href} aria-current={path === link.href ? "page" : undefined}
               className="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-green-50 hover:text-green-800"
             >
               {link.label}
@@ -42,7 +42,7 @@ export function Navbar() {
           {secondaryNavigationLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href} aria-current={path === link.href ? "page" : undefined}
+              prefetch={false} href={link.href} aria-current={path === link.href ? "page" : undefined}
               className="text-sm font-medium text-slate-600 transition hover:text-green-800"
             >
               {link.label}
@@ -74,7 +74,7 @@ export function Navbar() {
             {mobileLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href} aria-current={path === link.href ? "page" : undefined}
+                prefetch={false} href={link.href} aria-current={path === link.href ? "page" : undefined}
                 className="rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-green-50 hover:text-green-800"
                 onClick={() => setIsOpen(false)}
               >

@@ -18,6 +18,7 @@ function check(html, url) {
   assert.equal((main.match(/<h1\b/g) || []).length, 1, url);
   assert.ok(plain(main.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1] || ""), url);
   assert.ok(plain(main).split(" ").length >= 40, "Insufficient initial text: " + url);
+  assert.match(document, /<meta name="robots" content="[^"]*max-image-preview:large/);
   assert.match(document, /<title>[^<]+<\/title>/);
   assert.match(document, /<meta name="description" content="[^"]+"/);
   assert.doesNotMatch(document, /<meta[^>]+name="(?:robots|googlebot)"[^>]*content="[^"]*\b(?:noindex|none)\b/i);

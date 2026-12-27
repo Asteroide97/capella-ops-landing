@@ -6,6 +6,7 @@ type ButtonLinkProps = {
   variant?: "primary" | "secondary" | "ghost";
   children: ReactNode;
   className?: string;
+  prefetch?: boolean;
   target?: string;
   rel?: string;
 };
@@ -21,6 +22,7 @@ export function ButtonLink({
   variant = "primary",
   children,
   className = "",
+  prefetch,
   target,
   rel
 }: ButtonLinkProps) {
@@ -28,6 +30,7 @@ export function ButtonLink({
     <Link
       href={href}
       className={`${variants[variant]} ${className}`.trim()}
+      prefetch={prefetch}
       target={target}
       rel={rel}
     >

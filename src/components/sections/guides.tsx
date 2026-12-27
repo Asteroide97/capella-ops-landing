@@ -8,12 +8,12 @@ export function GuideLinks() {
     <section className="pb-16">
       <Container>
         <h2 className="mb-6 text-3xl sm:text-4xl">Guías para gestionar tu negocio</h2>
-        <Link href="/ayuda" className="mb-4 inline-block font-semibold text-green-800 underline">Ver plantillas, calculadoras y guías gratuitas</Link>
-        <Link href="/inventario-en-excel" className="mb-4 block font-semibold text-green-800 underline">Descargar inventario en Excel con fórmulas</Link>
+        <Link prefetch={false} href="/ayuda" className="mb-4 inline-block font-semibold text-green-800 underline">Ver plantillas, calculadoras y guías gratuitas</Link>
+        <Link prefetch={false} href="/inventario-en-excel" className="mb-4 block font-semibold text-green-800 underline">Descargar inventario en Excel con fórmulas</Link>
         <ul className="grid gap-x-12 lg:grid-cols-2">
           {guides.map(guide => (
             <li className="border-b border-green-900/15" key={guide.slug}>
-              <Link href={"/" + guide.slug} className="block py-4 font-semibold text-green-900 hover:underline">
+              <Link prefetch={false} href={"/" + guide.slug} className="block py-4 font-semibold text-green-900 hover:underline">
                 {guide.title}
               </Link>
             </li>

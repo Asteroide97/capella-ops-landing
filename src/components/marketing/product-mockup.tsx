@@ -16,7 +16,7 @@ function Balance({ value }: { value: number }) {
   const current = useRef(value);
   useEffect(() => {
     const el = label.current;
-    if (!el) return;
+    if (!el || current.current === value) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const start = performance.now();
     const from = current.current;
@@ -24,7 +24,7 @@ function Balance({ value }: { value: number }) {
     function tick(now: number) {
       const t = motion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 420));
       current.current = Math.round(value + (from - value) * (1 - t) ** 3);
-      if (el) el.textContent = String(current.current);
+      if (el && el.textContent !== String(current.current)) el.textContent = String(current.current);
       if (t < 1 && current.current !== value) frame = requestAnimationFrame(tick);
     }
     tick(start);
@@ -37,6 +37,8 @@ function Balance({ value }: { value: number }) {
 
 export function ProductMockup() {
   const [index, setIndex] = useState(0);
+  const lightFrame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(lightFrame.current), []);
   const [backward, setBackward] = useState(false);
   const [playing, setPlaying] = useState(false);
   const last = index === steps.length - 1;
@@ -62,8 +64,13 @@ export function ProductMockup() {
       <div className="stock-head" onPointerMove={event => {
         if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const el = event.currentTarget;
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty("--light", (event.clientX - rect.left) + "px " + (event.clientY - rect.top) + "px");
+        const { clientX, clientY } = event;
+        cancelAnimationFrame(lightFrame.current);
+        lightFrame.current = requestAnimationFrame(() => {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--light-x", clientX - rect.left + "px");
+          el.style.setProperty("--light-y", clientY - rect.top + "px");
+        });
       }}>
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <strong>Almacén central</strong>
@@ -75,7 +82,7 @@ export function ProductMockup() {
           <span>unidades</span>
         </div>
         <div className="stock-scale" aria-hidden="true">
-          <div style={{width: balance / 160 * 100 + "%"}} />
+          <div style={{transform: "scaleX(" + balance / 160 + ")"}} />
         </div>
         <div className="flex justify-between text-xs text-green-100"><span>0</span><span>Capacidad de ejemplo · 160</span></div>
       </div>

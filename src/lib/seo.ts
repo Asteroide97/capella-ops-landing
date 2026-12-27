@@ -11,6 +11,7 @@ export function pageMetadata(path: string, heading: string, description: string)
     title: { absolute: title },
     description,
     alternates: { canonical: path },
+    robots: { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
       title, description, images, url: path, siteName: "Capella Ops", locale: "es_MX", type: "website"
     },

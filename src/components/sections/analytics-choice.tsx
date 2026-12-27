@@ -49,7 +49,8 @@ export function AnalyticsChoice(){
     {open && createPortal(<aside aria-label="Preferencias de analítica"
       className="fixed inset-x-3 bottom-3 z-[65] mx-auto max-h-[70dvh] max-w-3xl overflow-auto rounded-2xl border border-green-900/20 bg-white p-4 text-sm text-slate-800 shadow-xl sm:flex sm:items-center sm:gap-5">
       <div><strong>Analítica opcional</strong>
-      <p className="mt-1">¿Permites que Google Analytics use cookies para medir visitas, descargas, solicitudes de demo y altas de empresas verificadas por correo? Puedes cambiar tu decisión al pie de la página. <Link onClick={()=>setOpen(false)} className="underline" href="/politica-de-privacidad#uso-de-cookies">Privacidad</Link></p></div>
+      <p className="mt-1 text-sm leading-5">¿Aceptas cookies de Google Analytics para medir visitas, descargas, solicitudes de demo y altas de empresas verificadas por correo?</p>
+      <p className="mt-1 text-sm leading-5">Puedes cambiar tu elección al pie de página. <Link prefetch={false} onClick={()=>setOpen(false)} className="underline" href="/politica-de-privacidad#uso-de-cookies">Privacidad</Link></p></div>
       {error ? <button className="button-secondary" onClick={()=>setOpen(false)}>Cerrar sin activar</button> :
       <div className="mt-3 flex gap-2 sm:mt-0">
         <button type="button" className="button-secondary" onClick={()=>save(false)}>Rechazar</button>
