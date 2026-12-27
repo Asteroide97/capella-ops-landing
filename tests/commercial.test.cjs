@@ -647,6 +647,39 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
   });
 }
 
+test("GA4 requiere permiso, excluye rutas privadas y no duplica vistas ni envía datos del formulario", t => {
+  const ga=load("@/lib/web-analytics");
+  const saved = new Map();
+  const scripts = [];
+  const storage = {getItem:k=>saved.get(k)??null, setItem:(k,v)=>saved.set(k,v)};
+  const w = {location:new URL("https://www.capellaops.com/demo?nombre=privado")};
+  const doc = {referrer:"https://www.google.com/?q=privado",title:"Demo",cookie:"",
+    createElement:()=>({}),head:{appendChild:s=>scripts.push(s)}};
+  for (const [key,value] of Object.entries({window:w,document:doc,navigator:{},localStorage:storage,sessionStorage:storage})) {
+    const before=Object.getOwnPropertyDescriptor(globalThis,key);
+    t.after(()=>{ if(before) Object.defineProperty(globalThis,key,before); else delete globalThis[key]; });
+    Object.defineProperty(globalThis,key,{value,configurable:true});
+  }
+  ga.pageView("/demo");
+  saved.set(ga.preference,"no");
+  ga.pageView("/demo");
+  saved.set(ga.preference,"yes");
+  ga.pageView("/metricas");
+  navigator.globalPrivacyControl=true;
+  ga.pageView("/demo");
+  navigator.globalPrivacyControl=false;
+  assert.equal(scripts.length,0);
+  ga.pageView("/demo"); ga.pageView("/demo"); ga.trackAnalytics("generate_lead","/demo");
+  assert.equal(scripts.length,1);
+  assert.equal(w.dataLayer.filter(x=>x[1]==="page_view").length,1);
+  assert.equal(w.dataLayer.filter(x=>x[1]==="generate_lead").length,1);
+  assert.ok(!JSON.stringify(w.dataLayer).includes("privado"));
+  saved.set(ga.preference,"no"); ga.disableAnalytics();
+  const count=w.dataLayer.length;
+  ga.trackAnalytics("demo_click","/demo");
+  assert.equal(w.dataLayer.length,count);
+});
+
 test("El navegador simulado registra una vista por ruta y distingue clics internos, correo y descargas", t => {
   const { guideSlugs } = load("@/lib/public-pages");
   const captured = [];

@@ -3,10 +3,12 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { pages, campaign, allowed } from "@/lib/campaign";
 import type { Engagement, WebClick } from "@/lib/public-pages";
+import { trackAnalytics } from "@/lib/web-analytics";
 import { portalUrl } from "@/lib/site";
 
 function record(event: "view" | "register_click" | WebClick, path: string) {
   if (window.location.origin !== "https://www.capellaops.com" || !allowed()) return;
+  if (event !== "view") trackAnalytics(event,path);
   const query = new URLSearchParams({ event, path, campaign: campaign() });
   void fetch("/api/metrics?" + query, {
     method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true

@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Legal"
       title="Política de Privacidad"
       description="Esta página contiene el texto completo aplicable al tratamiento de datos personales relacionado con Capella Ops."
-      lastUpdated="25 de diciembre de 2026"
+      lastUpdated="26 de diciembre de 2026"
       tableOfContents={privacySections}
     >
       <p>
@@ -260,6 +260,17 @@ export default function PrivacyPolicyPage() {
         Si llegas por una campaña, podemos conservar su fuente, medio y código durante la sesión de la pestaña. Si el navegador indica que llegaste desde Google, podemos identificar el origen de una solicitud de demo sin guardar la búsqueda ni la dirección de referencia. Respetamos las señales DNT y GPC. Los cálculos de las guías se realizan en tu dispositivo y sus valores no se envían como métricas.
           No usamos cookies para esta medición ni incluimos datos de contacto en los eventos.
         El alojamiento puede generar registros técnicos de las solicitudes.
+      </p>
+
+      <h3>Google Analytics en la web pública</h3>
+      <p>
+        Solo si aceptas la analítica opcional, Google Analytics utiliza cookies propias de www.capellaops.com
+        para medir visitas, uso de herramientas, clics de descarga y solicitudes de demostración confirmadas.
+        Google recibe identificadores de navegador, datos técnicos, páginas visitadas y, cuando corresponde,
+        códigos de campaña. No enviamos los campos del formulario, los inventarios ni las respuestas del diagnóstico
+        como datos de estos eventos. La personalización publicitaria está desactivada.
+        Guardamos tu elección en el almacenamiento local del navegador. Puedes retirarla en cualquier momento
+        en «Preferencias de analítica» al pie de la web. La medición interna sin cookies funciona por separado.
       </p>
 
       <h3>Cookies de preferencias</h3>

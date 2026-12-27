@@ -1,3 +1,4 @@
+import { AnalyticsChoice } from "@/components/sections/analytics-choice";
 import { company } from "@/lib/company";
 import { infoLinks } from "@/lib/public-pages";
 import Link from "next/link";
@@ -59,6 +60,7 @@ export function Footer() {
               <Link href={portalUrl} className="block hover:text-green-800" target="_blank" rel="noreferrer">
                 Entrar al portal
               </Link>
+              <AnalyticsChoice />
               <a className="block break-all hover:underline" href={"mailto:" + company.sales}>{company.sales}</a>
             </div>
           </div>
