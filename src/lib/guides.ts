@@ -4,7 +4,7 @@ export const guides = [
   {
     slug: "software-de-inventario",
     plan: "basico", action: "Calcular el punto de reorden", offer: "Inventario y alertas de existencias",
-    title: "Software de inventario para pequeñas empresas",
+    title: "Software de inventario y control de existencias",
     label: "¿Qué hace falta reponer?",
     description: "Consulta existencias por almacén, registra entradas y salidas y revisa alertas de stock con Capella Ops. El inventario está incluido desde el plan Básico.",
     how: "Cómo preparar una lista de reposición",
@@ -20,7 +20,7 @@ export const guides = [
   {
     slug: "punto-de-venta",
     plan: "pro", action: "Simular una venta", offer: "Punto de venta y turnos de caja",
-    title: "Punto de venta con tickets y turnos de caja",
+    title: "Sistema de punto de venta con caja y tickets",
     label: "Ventas en mostrador",
     description: "Registra ventas en un turno abierto y consulta tickets e historial de ventas. El punto de venta de Capella Ops está incluido en los planes Pro y Total.",
     how: "Cómo revisar una venta al cambiar de turno",

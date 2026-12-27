@@ -2,6 +2,7 @@ export const portalUrl = "https://app.capellaops.com";
 
 export const navigationLinks = [
   { href: "/producto", label: "Producto" },
+  { href: "/ayuda", label: "Herramientas" },
   { href: "/modulos", label: "Módulos" },
   { href: "/planes", label: "Planes" },
   { href: "/demo", label: "Demo" }

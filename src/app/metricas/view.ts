@@ -1,3 +1,4 @@
+import { engagement, type Engagement } from "@/lib/public-pages";
 import type { HistoryRow } from "@/lib/search-history";
 import type { SearchReport } from "@/lib/search-console";
 import { routes, type Counts, type Filters, type report } from "@/lib/web-report";
@@ -71,7 +72,7 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, sea
 <p>${r.demos} en total, ${r.organicDemos} atribuidas a Google orgánico. Se cuentan en /demo desde el inicio de esta medición. La atribución por campaña o referencia del navegador es aproximada.</p></section>
 ${organicTable(f,search)}
 ${historyPanel(history)}
-${!r.total.views && !r.total.clicks && !r.demos ? "<p>Sin actividad para estos filtros.</p>" : ""}
+${!r.total.views && !r.total.clicks && !r.demos && !Object.values(r.interactions).some(Boolean) ? "<p>Sin actividad para estos filtros.</p>" : ""}
 ${r.excluded ? `<p>${r.excluded} eventos de prueba excluidos. Activa «Incluir pruebas» para consultarlos.</p>` : ""}
 <section><div class="legend"><h2>Actividad diaria</h2><span>Visitas</span><span>Clics</span></div>
 <div class="chart">${bars}</div>
@@ -81,6 +82,10 @@ ${r.excluded ? `<p>${r.excluded} eventos de prueba excluidos. Activa «Incluir p
 ${Object.entries({Demo:r.actions.demo_click,Planes:r.actions.plans_click,Contacto:r.actions.contact_click,Registro:r.actions.register_click}).map(([name,n]) =>
     `<div class="action"><span>${name}</span><b>${n}</b><meter aria-label="${name}" value="${n}" max="${r.total.clicks || 1}"></meter></div>`).join("")}
 </section>${table(r.campaigns,true)}</div></div>
+<section><h2>Uso de herramientas y conversiones</h2>
+${Object.entries(engagement).map(([key,label])=>`<div class="action"><span>${label}</span><b>${number(r.interactions[key as Engagement])}</b></div>`).join("")}
+<div class="action"><span>Demos confirmadas</span><b>${number(r.demos)}</b></div>
+<p>Los resultados cuentan el primer cambio válido por ejercicio. Las descargas cuentan pulsaciones, no archivos guardados. Estas interacciones se separan de los clics comerciales.</p></section>
 <p>Las visitas cuentan vistas de página. Los clics indican intención. Las fechas incluyen ambos extremos y admiten hasta 31 días por consulta.</p>`;
 }
 
@@ -93,7 +98,7 @@ function organicTable(f:Filters,s?:SearchReport) {
     <tbody>${data.map(([name,row])=>`<tr><td>${escape(name)}</td>${row?
       `<td>${number(row.impressions)}</td><td>${number(row.clicks)}</td><td>${(row.ctr*100).toFixed(2)}%</td><td>${row.position.toFixed(1)}</td>`:
       '<td colspan="4">Sin datos disponibles</td>'}</tr>`).join("")||'<tr><td colspan="5">Sin datos disponibles</td></tr>'}</tbody></table></div>`;
-  return `<section>${title}<p>Búsqueda web · https://www.capellaops.com/ · ${f.page || "22 URL públicas"} · hora del Pacífico. Los días recientes pueden estar incompletos. Los datos agrupados por página pueden diferir del total del dominio.</p>
+  return `<section>${title}<p>Búsqueda web · https://www.capellaops.com/ · ${f.page || "31 URL públicas"} · hora del Pacífico. Los días recientes pueden estar incompletos. Los datos agrupados por página pueden diferir del total del dominio.</p>
     ${[7,28].map(n=>`<a class="period" href="?desde=${new Date(Date.parse(f.end)-(n-1)*86400000).toISOString().slice(0,10)}&amp;hasta=${f.end}&amp;pagina=${encodeURIComponent(f.page)}&amp;qa=${Number(f.qa)}">Comparar ${n} días</a>`).join("")}
     ${rows("Periodo",[[f.start+" a "+f.end,s.current[0]],[s.previous.startDate+" a "+s.previous.endDate,s.prior[0]]])}
     <details><summary>Consultas principales</summary>${rows("Consulta",s.queries.map(r=>[r.keys?.[0]??"",r]))}</details>
@@ -103,7 +108,7 @@ function organicTable(f:Filters,s?:SearchReport) {
 
 function historyPanel(h?: HistoryRow | null) {
   return `<section id="historico"><h2>Search Console · Captura histórica</h2>
-  <p>Búsqueda web filtrada a las 22 URL públicas de www.capellaops.com. Esta captura manual tiene fechas fijas y es independiente de los filtros y de la consulta en vivo.</p>
+  <p>Búsqueda web de las URL públicas de www.capellaops.com. Esta captura manual tiene fechas fijas y es independiente de los filtros y de la consulta en vivo.</p>
   ${h ? `<p><strong>${h.start} a ${h.end}</strong> · Hora del Pacífico</p>
     <dl class="history-grid">
       <div><dt>Impresiones</dt><dd>${number(h.impressions)}</dd></div>
@@ -112,7 +117,7 @@ function historyPanel(h?: HistoryRow | null) {
       <div><dt>Posición media</dt><dd>${h.position.toFixed(1)}</dd></div>
     </dl>` : '<p>Sin captura disponible.</p>'}
   <details><summary>${h?"Actualizar":"Guardar"} captura histórica</summary>
-    <p>Usa el informe de rendimiento de las 22 URL de la web. Al guardar se reemplaza la captura anterior.</p>
+    <p>Usa el informe de rendimiento de las 31 URL de la web. Al guardar se reemplaza la captura anterior.</p>
     <form method="post" class="history-grid">
       <label>Fecha inicial<input type="date" name="start" required></label>
       <label>Fecha final<input type="date" name="end" required></label>

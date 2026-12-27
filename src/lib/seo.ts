@@ -1,3 +1,4 @@
+import { learningPaths } from "./learning";
 import { company } from "./company";
 import type { Metadata } from "next";
 
@@ -5,7 +6,7 @@ export const origin = "https://www.capellaops.com";
 
 export function pageMetadata(path: string, heading: string, description: string): Metadata {
   const title = heading + " | Capella Ops";
-  const images = [{ url: origin + "/opengraph-image" + (path === "/" ? "" : path + ".png"), width: 1200, height: 630, alt: title }];
+  const images = [{ url: origin + "/opengraph-image" + (path === "/" || learningPaths.includes(path) ? "" : path + ".png"), width: 1200, height: 630, alt: title }];
   return {
     title: { absolute: title },
     description,

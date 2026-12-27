@@ -49,6 +49,18 @@ Capella Ops Tecnologias SA de CV opera Capella Ops desde Monterrey, Nuevo León,
 
 ## Recursos gratuitos
 
-- [Plantillas para Excel](https://www.capellaops.com/ayuda#plantillas) en CSV para inventario, kardex, compras, corte de caja y conteo físico.
+- [Plantillas para Excel](https://www.capellaops.com/ayuda#plantillas) en Excel con fórmulas y CSV para inventario, kardex, compras, corte de caja y conteo físico.
 - [Calculadoras](https://www.capellaops.com/ayuda#calculadoras) de margen, precio y stock de seguridad.
 - [Guías prácticas](https://www.capellaops.com/ayuda#guias) para comercios en México.
+
+## Guías y plantillas de Capella Ops
+
+- [Inventario en Excel con entradas y salidas](https://www.capellaops.com/inventario-en-excel) Descarga una plantilla gratis con fórmulas para controlar existencias en Excel. Prueba entradas y salidas y detecta saldos negativos sin registrarte.
+- [Kardex en Excel con saldo por movimiento](https://www.capellaops.com/kardex-en-excel) Descarga un kardex gratis para Excel. Sigue el historial de un artículo y revisa cómo una compra, venta o devolución afecta su saldo.
+- [Cómo hacer un corte de caja en Excel](https://www.capellaops.com/corte-de-caja) Descarga un formato de corte de caja por turno. Calcula el efectivo esperado y compara el conteo con las ventas, devoluciones y retiros.
+- [Tipos de inventarios para pequeños negocios](https://www.capellaops.com/tipos-de-inventarios) Compara inventario periódico, perpetuo y conteo cíclico. Elige cómo actualizar existencias y cuándo contar los productos de tu negocio.
+- [Formato de cotización en Excel para clientes](https://www.capellaops.com/formato-de-cotizacion) Descarga una cotización editable con fórmulas para los importes en pesos mexicanos. Define vigencia y cantidades y organiza el siguiente contacto.
+- [Embudo de ventas para pymes paso a paso](https://www.capellaops.com/embudo-de-ventas) Calcula la conversión de contactos a cotizaciones y ventas. Identifica en qué etapa se detienen tus clientes y decide a quién llamar primero.
+- [Qué es un ERP y cuándo elegirlo](https://www.capellaops.com/que-es-un-erp) Compara un ERP con un sistema de inventario. Revisa qué necesitas conectar entre compras, almacén, ventas y administración antes de elegir.
+- [Punto de venta para tiendas de abarrotes](https://www.capellaops.com/punto-de-venta-para-abarrotes) Organiza ventas por pieza, reposición por caja y cierre de turno en una tienda de abarrotes. Practica con un ejemplo de mostrador.
+- [Qué es un CRM y cómo se usa en una pyme](https://www.capellaops.com/que-es-un-crm) Aprende a pasar de una lista de contactos a un seguimiento comercial con responsables, cotizaciones, fechas y próximos pasos.

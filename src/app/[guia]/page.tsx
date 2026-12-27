@@ -1,3 +1,6 @@
+import { lessons } from "@/lib/learning";
+import { LearningPage } from "@/components/sections/learning";
+import { Comparison } from "@/components/sections/stock-practice";
 import { GuideTool } from "@/components/sections/guide-tool";
 import catalog from "@/lib/commercial.json";
 import { planByCode, money } from "@/lib/pricing";
@@ -11,23 +14,25 @@ import { pageMetadata, origin } from "@/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return guides.map(({ slug }) => ({ guia: slug }));
+  return [...guides,...lessons].map(({ slug }) => ({ guia: slug }));
 }
 
 type Props = { params: Promise<{ guia: string }> };
 
 async function getGuide({ params }: Props) {
   const { guia } = await params;
-  return guides.find(item => item.slug === guia) ?? notFound();
+  return [...guides,...lessons].find(item => item.slug === guia) ?? notFound();
 }
 
 export async function generateMetadata(props: Props) {
   const guide = await getGuide(props);
-  return pageMetadata("/" + guide.slug, guide.title, guide.description);
+  return pageMetadata("/" + guide.slug, guide.title, "summary" in guide ? guide.summary : guide.description);
 }
 
 export default async function GuidePage(props: Props) {
   const guide = await getGuide(props);
+  if ("summary" in guide) return <LearningPage item={guide}/>;
+  const readings = lessons.filter(l=>l.next.includes(guide.slug));
   const plan = planByCode(guide.plan)!;
   const related = guides.find(item => item.slug === guide.related);
   return (
@@ -55,6 +60,10 @@ export default async function GuidePage(props: Props) {
           </ol>
         </section>
         <GuideTool key={guide.slug} slug={guide.slug} />
+        {guide.slug==="software-de-inventario" && <Comparison/>}
+        {readings.length>0 && <section className="space-y-3"><h2 className="text-2xl">Recursos relacionados</h2>
+          {readings.map(item=><Link key={item.slug} href={"/"+item.slug} className="block font-semibold text-green-800 underline">{item.title} →</Link>)}
+        </section>}
         <Link className="block font-semibold text-green-800 underline" href="/modulos">Ver todos los módulos</Link>
         <section className="surface-panel space-y-4 p-6 sm:p-9">
           <h2 className="text-2xl">{guide.question}</h2>

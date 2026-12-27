@@ -26,7 +26,7 @@ export function Navbar() {
           <span className="brand-text">Capella Ops</span>
         </Link>
 
-        <nav className="hidden items-center gap-2 rounded-full border border-[color:var(--line)] bg-white/70 px-2 py-2 lg:flex">
+        <nav className="hidden items-center gap-2 rounded-full border border-[color:var(--line)] bg-white/70 px-2 py-2 xl:flex">
           {navigationLinks.map((link) => (
             <Link
               key={link.href}
@@ -38,7 +38,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           {secondaryNavigationLinks.map((link) => (
             <Link
               key={link.href}
@@ -55,7 +55,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[color:var(--line)] bg-white/80 lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[color:var(--line)] bg-white/80 xl:hidden"
           onClick={() => setIsOpen((open) => !open)}
           aria-expanded={isOpen}
           ref={toggle} aria-label={isOpen ? "Cerrar navegación" : "Abrir navegación"}
@@ -69,7 +69,7 @@ export function Navbar() {
       </Container>
 
       {isOpen ? (
-        <div className="menu-reveal max-h-[75dvh] overflow-y-auto border-t border-[color:var(--line)] bg-white lg:hidden">
+        <div className="menu-reveal max-h-[75dvh] overflow-y-auto border-t border-[color:var(--line)] bg-white xl:hidden">
           <Container className="flex flex-col gap-2 py-4">
             {mobileLinks.map((link) => (
               <Link

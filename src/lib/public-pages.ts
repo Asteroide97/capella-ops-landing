@@ -1,3 +1,5 @@
+import { learningPaths } from "./learning";
+
 export const guideSlugs = [
   "software-de-inventario",
   "punto-de-venta",
@@ -24,11 +26,19 @@ export const collectorPages = ["/", "/planes", "/producto", "/modulos", "/demo",
 
 export const pages = [
   ...collectorPages,
+  ...learningPaths,
   ...guideSlugs.map(slug => "/" + slug),
   ...infoLinks.map(link => link.href)
 ];
 
-export const webClicks = ["demo_click", "contact_click", "plans_click"] as const;
+export const engagement = {
+  tool_started: "Herramientas iniciadas", tool_completed: "Resultados calculados",
+  diagnostic_started: "Diagnósticos iniciados", diagnostic_completed: "Diagnósticos terminados",
+  template_download: "Clics de descarga", comparison_view: "Comparativas abiertas",
+  product_click: "Clics a producto", demo_started: "Formularios iniciados", whatsapp_click: "Clics a WhatsApp"
+};
+export type Engagement = keyof typeof engagement;
+export const webClicks = [...Object.keys(engagement) as Engagement[], "demo_click", "contact_click", "plans_click"] as const;
 export type WebClick = typeof webClicks[number];
 export function isWebClick(event: string | null): event is WebClick {
   return webClicks.some(value => event === value);

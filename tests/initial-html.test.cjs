@@ -51,11 +51,13 @@ async function candidate(t) {
   return "http://127.0.0.1:" + server.address().port;
 }
 
-test("HTML inicial sin JavaScript: 22 páginas y Demo Pro anual", { timeout: 90000 }, async t => {
+test("HTML inicial sin JavaScript: 31 páginas y Demo Pro anual", { timeout: 90000 }, async t => {
   const expected = urls(build("sitemap.xml.body"));
-  assert.equal(expected.length, 22);
-  assert.equal(new Set(expected).size, 22);
-  assert.ok(expected.includes(base + "/demo"));
+  assert.equal(expected.length, 31);
+  assert.equal(new Set(expected).size, 31);
+  for (const page of ["/", "/demo","/planes","/producto","/modulos","/distribuidores","/nosotros","/contacto","/ayuda","/preguntas-frecuentes","/politica-de-privacidad","/terminos-de-servicio","/software-de-inventario","/control-de-almacenes","/punto-de-venta","/sistema-de-inventario-y-ventas","/kardex-de-inventario","/gestion-de-compras","/software-para-ferreterias","/software-para-tiendas","/crm-para-pymes","/gestion-de-proyectos"]) {
+    assert.ok(expected.includes(base+page),page);
+  }
   const origin = await candidate(t);
   const targets = [origin];
   if (process.env.CAPELLA_CHECK_LIVE === "1") targets.push(base);
@@ -73,6 +75,6 @@ test("HTML inicial sin JavaScript: 22 páginas y Demo Pro anual", { timeout: 900
     }
     const pro = check(await read(target + "/demo?plan=pro&periodo=anual"), base + "/demo");
     assert.match(pro, /Plan Pro.*254\.90 USD al año/);
-    console.log(target === base ? "Producción" : "Compilación", "HTML OK 22/22 + Demo Pro anual");
+    console.log(target === base ? "Producción" : "Compilación", "HTML OK 31/31 + Demo Pro anual");
   }
 });

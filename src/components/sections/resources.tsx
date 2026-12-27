@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 const templates = [
@@ -27,7 +28,7 @@ function Calculator({index}:{index:number}) {
   const [a,b]=values.map(Number);
   const valid=values.every(v=>v!=="" && Number(v)>=0 && Number(v)<=999999) &&
     (index!==0 || b>0) && (index!==1 || b<100);
-  return <div className="space-y-5">
+  return <div data-calculator data-valid={valid} className="space-y-5">
     <p className="max-w-2xl text-base leading-7">{formula}</p>
     <div className="grid gap-4 sm:grid-cols-2">{fields.map((field,i)=>
       <label key={field} className="text-sm font-semibold">{field}
@@ -53,9 +54,12 @@ export function Resources(){
     </section>
     <section id="plantillas" className="scroll-mt-28 space-y-4">
       <h2 className="text-3xl">Plantillas gratuitas para Excel</h2>
-      <p>Abre el CSV en Excel o en Google Sheets con separador de coma. Sustituye los ejemplos con tus datos y actualiza los saldos a mano. Los importes están en pesos mexicanos.</p>
+      <Link className="block font-semibold text-green-900 underline" href="/inventario-en-excel">Practicar entradas y salidas en Excel →</Link>
+      <a download className="inline-block font-semibold text-green-900 underline" href="/recursos/cotizacion.xlsx">Descargar cotización en Excel ↓</a>
+      <p>Elige Excel para usar fórmulas o CSV para editar los datos a mano. Sustituye los ejemplos antes de empezar. Los importes están en pesos mexicanos.</p>
       {templates.map(([slug,title,body])=><div key={slug} className="flex flex-wrap items-center gap-4 border-t border-green-900/15 pt-5">
         <div className="min-w-0 flex-auto sm:flex-1"><h3 className="text-xl">{title}</h3><p className="mt-1 text-base leading-7">{body}</p></div>
+        <a className="button-primary" href={"/recursos/"+slug+".xlsx"} download aria-label={"Descargar "+title+" en Excel"}>Excel ↓</a>
         <a className="button-secondary" href={"/recursos/"+slug+".csv"} download aria-label={"Descargar "+title+" en CSV"}>Descargar CSV ↓</a>
       </div>)}
     </section>

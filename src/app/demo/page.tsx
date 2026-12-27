@@ -1,3 +1,5 @@
+import { guides } from "@/lib/guides";
+import { lessons } from "@/lib/learning";
 import { pageMetadata } from "@/lib/seo";
 
 import catalog from "@/lib/commercial.json";
@@ -14,7 +16,8 @@ export const metadata = pageMetadata(
 type Query = Record<string, string | string[] | undefined>;
 
 export default async function DemoPage({ searchParams }: { searchParams: Promise<Query> }) {
-  const { plan, periodo } = await searchParams;
+  const { plan, periodo, tema } = await searchParams;
+  const topic = lessons.find(item=>item.slug===tema) ?? guides.map(g=>({slug:g.slug,name:g.title})).find(g=>g.slug===tema);
   const selected = planByCode(plan)?.name ?? "";
   const cycle = periodName(periodo);
   return (
@@ -26,7 +29,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
             Solicita una demo de Capella Ops
           </h1>
           <p className="max-w-xl text-lg leading-8 text-slate-700">
-            Cuéntanos qué necesitas controlar. Un asesor te ayudará a elegir el plan y a revisar las funciones que usaría tu equipo.
+            {topic ? "¿Te interesa el tema «"+topic.name+"»? Pide un recorrido con datos de ejemplo y revisa qué funciones cubren tu caso sin compartir archivos." : "Cuéntanos qué necesitas controlar. Un asesor te ayudará a elegir el plan y a revisar las funciones que usaría tu equipo."}
           </p>
 
           <a className="button-primary lg:hidden" href="#solicitud">Ir al formulario</a>
@@ -47,7 +50,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
           </div>
         </div>
 
-        <DemoForm key={selected + "-" + cycle} initialPlan={selected} initialPeriod={cycle} />
+        <DemoForm topic={topic?.name} key={selected + "-" + cycle + (topic?.slug ?? "")} initialPlan={selected} initialPeriod={cycle} />
       </Container>
     </section>
   );

@@ -1,3 +1,4 @@
+import { Diagnostic } from "@/components/sections/diagnostic";
 import { GuideLinks, Questions } from "@/components/sections/guides";
 import { pageMetadata, identity } from "@/lib/seo";
 
@@ -20,6 +21,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(identity) }} />
       <Hero />
+      <Diagnostic />
       <ProblemSection />
       <SolutionSection />
       <GuideLinks />

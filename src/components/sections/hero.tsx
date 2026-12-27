@@ -17,6 +17,7 @@ export function Hero() {
           <div className="mt-7 flex flex-wrap gap-3">
             <ButtonLink href="/demo">Solicitar demo</ButtonLink>
             <ButtonLink href="/planes" variant="secondary">Ver planes</ButtonLink>
+            <a className="self-center py-2 font-semibold text-green-900 underline" href="#diagnostico">¿Qué necesito?</a>
           </div>
           <p className="mt-4 text-sm font-semibold text-green-800">
             Prueba cualquier plan gratis durante {catalog.trialDays} días sin tarjeta ni cargos al finalizar.

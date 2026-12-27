@@ -26,8 +26,8 @@ const initialState: FormState = {
   mensaje: ""
 };
 
-export function DemoForm({ initialPlan, initialPeriod }: { initialPlan: string; initialPeriod: string }) {
-  const [form, setForm] = useState<FormState>({ ...initialState, plan: initialPlan, periodo: initialPeriod });
+export function DemoForm({ initialPlan, initialPeriod, topic }: { initialPlan: string; initialPeriod: string; topic?: string }) {
+  const [form, setForm] = useState<FormState>({ ...initialState, plan: initialPlan, periodo: initialPeriod, mensaje: topic ? "Me gustaría ver un ejemplo sobre " + topic + "." : "" });
   const price = quotedPrice(form.plan, form.periodo);
   const sending = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

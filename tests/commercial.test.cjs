@@ -288,7 +288,7 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
       assert.equal(new URL(url).origin, base);
       return new URL(url).pathname;
     }));
-    assert.equal(routes.size, 22);
+    assert.equal(routes.size, 31);
     assert.ok(read("robots.txt.body").includes("Sitemap: " + base + "/sitemap.xml"));
     for (const route of routes) {
       const html = route === "/demo" ? await demo({}) : read((route.slice(1) || "index") + ".html");
@@ -299,7 +299,7 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
       for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
         const link = new URL(href, base + route);
         if (link.origin !== base) continue;
-        if (/^\/recursos\/[a-z-]+\.(csv|txt)$/.test(link.pathname)) {
+        if (/^\/recursos\/[a-z-]+\.(csv|txt|xlsx)$/.test(link.pathname)) {
           assert.ok(fs.statSync(path.join(root, "../public",link.pathname)).size>0);
         } else assert.ok(routes.has(link.pathname), route + " -> " + href);
       }
@@ -461,7 +461,7 @@ if (process.env.CAPELLA_CHECK_BUILD === "1") {
   });
 }
 
-test("Las 14 rutas nuevas conservan la campaña y admiten vistas y clics sin enviar datos de los ejercicios", async t => {
+test("Las 23 rutas independientes conservan la campaña y admiten vistas y clics sin enviar datos de los ejercicios", async t => {
   const { POST: receive } = load("@/app/api/metrics/route");
   const { guides } = load("@/lib/guides");
   const { guideSlugs, webClicks, infoLinks, collectorPages } = load("@/lib/public-pages");
@@ -489,7 +489,9 @@ test("Las 14 rutas nuevas conservan la campaña y admiten vistas y clics sin env
     assert.equal(key, row.timestamp.slice(0,10) + row.path + "-" + row.event + "-" + row.id + ".json");
     stored.push(row);
   });
-  for (const route of [...guideSlugs.map(s => "/" + s), ...infoLinks.map(i => i.href)]) {
+  const webRoutes = [...guideSlugs.map(s=>"/"+s), ...infoLinks.map(i=>i.href), ...load("@/lib/learning").learningPaths];
+  assert.equal(webRoutes.length,23);
+  for (const route of webRoutes) {
     assert.equal(await send(route, "view"), 204);
     assert.equal(stored.at(-1).path, route);
     assert.equal(stored.at(-1).campaign, "google/cpc/inventario");
@@ -498,16 +500,16 @@ test("Las 14 rutas nuevas conservan la campaña y admiten vistas y clics sin env
       assert.ok(logs.at(-1).endsWith("|" + event + "|" + route + "|google/cpc/inventario"));
     }
   }
-  assert.equal(stored.length, 56);
-  assert.equal(new Set(stored.map(row => row.id)).size, 56);
+  assert.equal(stored.length, webRoutes.length*(webClicks.length+1));
+  assert.equal(new Set(stored.map(row => row.id)).size, stored.length);
   for (const row of stored.filter(row => row.event === "view"))
     assert.ok(logs.includes("capella_campaign|" + row.id + "|google/cpc/inventario"));
-  assert.equal(logs.length, 70);
+  assert.equal(logs.length, webRoutes.length*(webClicks.length+2));
   for (const headers of [{ dnt: "1" }, { "sec-gpc": "1" }]) {
     for (const event of ["view", ...webClicks]) assert.equal(await send("/ayuda", event, headers), 204);
   }
-  assert.equal(logs.length, 70);
-  assert.equal(stored.length, 56);
+  assert.equal(logs.length, webRoutes.length*(webClicks.length+2));
+  assert.equal(stored.length, webRoutes.length*(webClicks.length+1));
   assert.equal(await send("/contacto", "contact_click", {}, "dato-privado"), 204);
   assert.equal(await send("/ayuda", "demo_accepted"), 400);
   assert.equal(await send("/ignorada", "plans_click"), 400);
@@ -550,11 +552,13 @@ test("Nueve calculadoras manejan saldos, importes, plazos y datos no válidos", 
     }
   }
   const run = (slug, values) => calculate(tools[slug], values.map(String));
-  assert.equal(run("punto-de-venta", [3, 0.1, 0.3]).value, "$0.00 USD");
-  assert.equal(run("punto-de-venta", [2, 3, 5]).label, "Falta por cobrar");
+  assert.equal(run("punto-de-venta", [3, 0.1, 0.3, 0]).value, "$0.00 USD");
+  assert.equal(run("punto-de-venta", [2, 3, 5, 0]).label, "Falta por cobrar");
   assert.equal(run("crm-para-pymes", [1, 101, 2, 50]), null);
   assert.equal(run("software-para-ferreterias", [1, 0, 3]), null);
   assert.equal(run("gestion-de-proyectos", [1, 2, 1, 4]).rows[2][1], "Día 4");
+  assert.equal(run("punto-de-venta",[3,4,20,1]).rows.at(-1)[1],"$4.00 USD");
+  assert.equal(run("sistema-de-inventario-y-ventas",[15,6,4,0,18,1]).value,"0 unidades");
   assert.match(run("control-de-almacenes", [10, 12, 12, 10]).note, /diferencias/);
 });
 
@@ -598,6 +602,27 @@ test("La lista descargable de cierre refleja las tareas marcadas y se reinicia",
 });
 
 if (process.env.CAPELLA_CHECK_BUILD === "1") {
+  test("Las nueve guías tienen respuestas, enlaces y datos estructurados en HTML", () => {
+    const { lessons } = load("@/lib/learning");
+    const read = file => fs.readFileSync(path.resolve(root, "../.next/server/app", file + ".html"), "utf8");
+    const hub = read("ayuda");
+    assert.equal(lessons.length,9);
+    assert.equal(new Set(lessons.map(item=>item.title)).size,9);
+    for (const item of lessons) {
+      assert.ok(hub.includes('href="/'+item.slug+'"'));
+      const html = read(item.slug);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+      assert.equal(schema["@graph"][1].mainEntityOfPage,"https://www.capellaops.com/"+item.slug);
+      const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
+      assert.ok(body.includes(item.answer));
+      for(const next of item.next) assert.ok(body.includes('href="/'+next+'"'));
+      if(item.file) assert.ok(body.includes('href="/recursos/'+item.file+'.xlsx"'));
+      for (const name of ["llms.txt","llms-full.txt"]) {
+        assert.ok(fs.readFileSync(path.resolve(root,"../public",name),"utf8").includes("/"+item.slug+")"));
+      }
+    }
+  });
+
   test("La web contiene los datos de empresa, los ejercicios y la oferta del plan correcto", () => {
     const { company } = load("@/lib/company");
     const { guides } = load("@/lib/guides");
@@ -637,8 +662,8 @@ test("El navegador simulado registra una vista por ruta y distingue clics intern
     closest() { return Object.assign(this.url, {hasAttribute: name => name === "download" && this.download}); }
   }
   const doc = {
-    addEventListener(type, fn, capture) { assert.equal(type,"click"); assert.equal(capture,true); listener = fn; },
-    removeEventListener(type, fn, capture) { assert.equal(capture,true); assert.equal(listener,fn); listener = null; }
+    addEventListener(type, fn, capture) { assert.ok(["click","input","toggle"].includes(type)); assert.equal(capture,true); if(type==="click") listener = fn; },
+    removeEventListener(type, fn, capture) { assert.equal(capture,true); if(type==="click"){ assert.equal(listener,fn); listener = null; } }
   };
   for (const [k,value] of Object.entries({window:{location}, document:doc, navigator:{}, Element:Target, sessionStorage:{
     getItem:k=>storage.get(k), setItem:(k,v)=>storage.set(k,v)
@@ -658,6 +683,7 @@ test("El navegador simulado registra una vista por ruta y distingue clics intern
   compileFunction(output, ["exports","require"])(mod, id => id === "next/navigation" ? {usePathname:()=>route} : load(id));
   for (const slug of guideSlugs) {
     route = "/" + slug;
+    location.pathname = route;
     mod.Visit();
     mod.Visit();
     location.search = "";
@@ -665,8 +691,8 @@ test("El navegador simulado registra una vista por ruta y distingue clics intern
       listener({isTrusted:true,target:new Target(url)});
     }
     listener({isTrusted:true,target:new Target("data:text/plain,private", true)});
-    assert.deepEqual(captured.slice(-4).map(([q])=>q.get("event")), ["view","demo_click","plans_click","contact_click"]);
-    for (const [q,init] of captured.slice(-4)) {
+    assert.deepEqual(captured.slice(-5).map(([q])=>q.get("event")), ["view","demo_click","plans_click","contact_click","template_download"]);
+    for (const [q,init] of captured.slice(-5)) {
       assert.equal(q.get("campaign"),"google/cpc/guias");
       assert.equal(q.get("path"),route);
       assert.equal(init.credentials,"omit");
@@ -677,7 +703,7 @@ test("El navegador simulado registra una vista por ruta y distingue clics intern
   route = "/contacto";
   mod.Visit();
   listener({isTrusted:true,target:new Target("/demo")});
-  assert.equal(captured.length,40);
+  assert.equal(captured.length,50);
 });
 
 test("Una entrega rechazada conserva el identificador y el origen sin copiar la respuesta", async t => {
@@ -701,7 +727,7 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
   const { dashboard } = load("@/app/metricas/view");
   const parse = s => filters(new URLSearchParams(s), Date.parse("2026-12-31"));
   const q = "desde=2026-12-01&hasta=2026-12-31";
-  assert.equal(routes.length, 20);
+  assert.equal(routes.length, 29);
   for (const bad of ["pagina=/metricas","desde=2026-02-30","desde=2026-11-01","hasta=2027-01-01","desde=2026-12-31&hasta=2026-12-30"])
     assert.equal(parse(bad), null);
   const records = new Map();
@@ -711,6 +737,7 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
       { path, event, campaign, id, timestamp: date + "T12:00:00Z" });
   }
   for (const path of routes) add(path, "view", "google/cpc/web");
+  add("/inventario-en-excel","tool_completed","-");
   add("/demo", "demo_accepted", "google/organic/busqueda");
   add("/ayuda", "contact_click", "-", "2026-12-31");
   add("/ayuda", "view", "google/cpc/qa_blob");
@@ -724,11 +751,12 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
   blob.get = async key => ({ statusCode:200,stream:JSON.stringify(records.get(key)) });
   t.after(() => { delete blob.list; delete blob.get; });
   const all = await report(parse(q));
-  assert.deepEqual(all.total, { views:20, clicks:1 });
+  assert.deepEqual(all.total, { views:29, clicks:1 });
   assert.equal(all.excluded,1);
   assert.equal(all.demos,1);
   assert.equal(all.organicDemos,1);
-  assert.match(dashboard(parse(q), all), /Todas las páginas \(20\)/);
+  assert.equal(all.interactions.tool_completed,1);
+  assert.match(dashboard(parse(q), all), /Todas las páginas \(29\)/);
   assert.match(dashboard(parse(q), all), /Inicio<small>\/<\/small>/);
   for (const route of routes) {
     const single = await report(parse(q + "&pagina=" + encodeURIComponent(route)));
@@ -736,7 +764,7 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
     assert.equal(single.pages.get(route).views, 1);
     assert.equal(single.total.clicks, route === "/ayuda" ? 1 : 0);
   }
-  assert.equal(all.campaigns.get("google/cpc/web").views,20);
+  assert.equal(all.campaigns.get("google/cpc/web").views,29);
   assert.equal(all.actions.contact_click,1);
   const f = parse(q + "&pagina=/ayuda&qa=1");
   const filtered = await report(f);
@@ -836,7 +864,7 @@ test("Search Console restringe el dominio, compara periodos y escapa consultas",
   assert.ok(re.test("https://www.capellaops.com/ayuda"));
   assert.ok(!re.test("https://www.capellaops.com/metricas"));
   assert.ok(!re.test("https://example.invalid/"));
-  const html=dashboard(f,{total:{clicks:0,views:0},days:new Map(),pages:new Map(),campaigns:new Map(),actions:{}},s);
+  const html=dashboard(f,{total:{clicks:0,views:0},days:new Map(),pages:new Map(),campaigns:new Map(),demos:0,organicDemos:0,actions:{},interactions:Object.fromEntries(Object.keys(load("@/lib/public-pages").engagement).map(k=>[k,0]))},s);
   assert.match(html,/25\.00%/);
   assert.match(html,/&lt;script&gt;/);
   global.fetch=async()=>new Response(null,{status:403});

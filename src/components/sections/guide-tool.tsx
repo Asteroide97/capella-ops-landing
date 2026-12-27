@@ -97,7 +97,7 @@ function Calculator({ slug }: { slug: keyof typeof tools }) {
           </label>
         ))}
       </div>
-      <div role="status" aria-atomic="true">
+      <div data-valid={Boolean(result)} role="status" aria-atomic="true">
         {result ? (
           <div className="rounded-2xl bg-pine p-5 text-white sm:p-7">
             <div className="text-sm text-green-100">{result.label}</div>
@@ -118,7 +118,7 @@ function Calculator({ slug }: { slug: keyof typeof tools }) {
             </dl>
             <p className="mt-3 text-sm text-green-50">{result.note}</p>
           </div>
-        ) : <p className="text-red-800">Completa los campos marcados y respeta el intervalo indicado para ver el resultado.</p>}
+        ) : <p className="text-red-800">{slug === "punto-de-venta" && Number(values[3]) > Number(values[0]) ? "No puedes devolver más piezas de las que vendiste." : "Completa los campos marcados y respeta el intervalo indicado para ver el resultado."}</p>}
       </div>
       <button type="button" className="button-secondary" onClick={() => setValues(defaults())}>Restablecer ejemplo</button>
     </>

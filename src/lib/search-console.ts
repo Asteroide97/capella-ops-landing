@@ -46,7 +46,7 @@ export async function searchReport(f:Filters) {
       const res = await fetch("https://www.googleapis.com/webmasters/v3/sites/" + encodeURIComponent(property) + "/searchAnalytics/query",{
         method:"POST",cache:"no-store",redirect:"error",signal,
         headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
-        body:JSON.stringify({...period,type:"web",dataState:"all",dimensions,rowLimit:dimensions[0]==="page"?22:50,
+        body:JSON.stringify({...period,type:"web",dataState:"all",dimensions,rowLimit:dimensions[0]==="page"?paths.length:50,
           dimensionFilterGroups:[{filters:[{dimension:"page",operator:"includingRegex",expression}]}]})
       });
       if(res.status===403) throw Error("Permission");

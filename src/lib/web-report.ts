@@ -1,6 +1,6 @@
 import { get, list } from "@vercel/blob";
 import { campaignKey, isTestCampaign } from "./campaign";
-import { pages as routes, isWebClick } from "./public-pages";
+import { pages as routes, isWebClick, engagement, type Engagement } from "./public-pages";
 
 export { routes };
 const day = 86400000;
@@ -28,6 +28,7 @@ export async function report(f: Filters) {
   const pages = new Map(routes.filter(p => !f.page || p === f.page).map(p => [p, counts()]));
   const days = new Map(f.days.map(d => [d, counts()]));
   const campaigns = new Map<string, Counts>();
+  const interactions = Object.fromEntries(Object.keys(engagement).map(k => [k,0])) as Record<Engagement,number>;
   const actions = { demo_click: 0, plans_click: 0, contact_click: 0, register_click: 0 };
   const seen = new Set<string>();
   let excluded = 0;
@@ -45,6 +46,10 @@ export async function report(f: Filters) {
     if (event === "demo_accepted") {
       demos++;
       if (source.startsWith("google/organic/")) organicDemos++;
+      return;
+    }
+    if (Object.hasOwn(engagement,event)) {
+      interactions[event as Engagement]++;
       return;
     }
     const row = campaigns.get(source) ?? counts();
@@ -67,5 +72,5 @@ export async function report(f: Filters) {
       cursor = batch.hasMore ? batch.cursor : undefined;
     } while (cursor);
   }
-  return { demos, organicDemos, total, pages, days, campaigns, actions, excluded };
+  return { demos, organicDemos, total, pages, days, campaigns, actions, interactions, excluded };
 }

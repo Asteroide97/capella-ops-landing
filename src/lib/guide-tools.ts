@@ -30,14 +30,14 @@ export const tools: Record<Exclude<GuideSlug, "software-para-tiendas">, Tool> = 
   },
   "punto-de-venta": {
     title: "Simula una venta en efectivo",
-    instruction: "Prepara un ticket de ejemplo para un artículo. El precio unitario es final. Aquí no se realizan cobros.",
-    fields: [["Cantidad", 3, 1], amount("Precio unitario (USD)", 4.50), amount("Efectivo recibido (USD)", 20)],
-    solve: ([count, unit, paid]) => {
+    instruction: "Prepara un ticket de ejemplo para un artículo. El precio unitario es final. Una devolución posterior no cambia el pago inicial. Devuelve como máximo las piezas vendidas. Aquí no se realizan cobros.",
+    fields: [["Cantidad", 3, 1], amount("Precio unitario (USD)", 4.50), amount("Efectivo recibido (USD)", 20), ["Piezas devueltas tras la venta", 0]],
+    solve: ([count, unit, paid, returned]) => {
       const total = count * Math.round(unit * 100);
       const balance = Math.round(paid * 100) - total;
       return { label: balance < 0 ? "Falta por cobrar" : "Cambio a devolver", value: price(Math.abs(balance)),
         note: balance < 0 ? "Confirma el pago restante antes de entregar la mercancía." : "Antes de entregar el cambio, verifica la cantidad y el total del ticket.",
-        rows: [[quantity(count) + " × " + price(Math.round(unit * 100)), price(total)], ["Recibido", price(Math.round(paid * 100))]] };
+        rows: [[quantity(count) + " × " + price(Math.round(unit * 100)), price(total)], ["Recibido", price(Math.round(paid * 100))], ...(returned ? [["Reembolso posterior",price(returned * Math.round(unit * 100))] as [string,string]] : [])] };
     }
   },
   "control-de-almacenes": {
@@ -53,10 +53,10 @@ export const tools: Record<Exclude<GuideSlug, "software-para-tiendas">, Tool> = 
   },
   "sistema-de-inventario-y-ventas": {
     title: "Concilia las ventas del día",
-    instruction: "Usa el mismo artículo, almacén y periodo. Excluye las ventas de las otras salidas para evitar duplicarlas.",
-    fields: [["Saldo inicial", 15], ["Recepciones", 6], ["Unidades vendidas", 4], ["Otras salidas", 0], ["Conteo final", 17]],
-    solve: ([start, inbound, sold, other, counted]) => {
-      const expected = start + inbound - sold - other;
+    instruction: "Usa el mismo artículo, almacén y periodo. Excluye las ventas de otras salidas y las devoluciones de las recepciones para evitar duplicarlas.",
+    fields: [["Saldo inicial", 15], ["Recepciones", 6], ["Unidades vendidas", 4], ["Otras salidas", 0], ["Conteo final", 17], ["Devoluciones que vuelven al stock", 0]],
+    solve: ([start, inbound, sold, other, counted, returns]) => {
+      const expected = start + inbound + returns - sold - other;
       const delta = counted - expected;
       return { label: "Diferencia del conteo", value: units(delta), rows: [["Saldo esperado", units(expected)], ["Saldo físico", units(counted)]],
         note: expected < 0 ? "Las salidas superan las unidades disponibles. Comprueba el periodo y las entradas." : delta === 0 ? "El conteo coincide con los movimientos." : delta < 0 ? "Hay menos unidades de las esperadas. Revisa las salidas sin registrar." : "Hay más unidades de las esperadas. Busca entradas pendientes o salidas duplicadas." };
@@ -125,5 +125,6 @@ export function calculate(tool: Tool, raw: string[]) {
     const n = values[i];
     return !raw[i].trim() || !Number.isFinite(n) || n < min || n > max || n !== Math.round(n / step) / (1 / step);
   })) return null;
+  if (tool === tools["punto-de-venta"] && values[3] > values[0]) return null;
   return tool.solve(values);
 }
