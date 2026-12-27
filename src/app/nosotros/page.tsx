@@ -3,7 +3,7 @@ import { InfoPage } from "@/components/sections/info-page";
 import { company } from "@/lib/company";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("/nosotros", "Quiénes somos en Capella Ops",
+export const metadata = pageMetadata("/nosotros", "Empresa de software de inventarios en Monterrey",
   "Conoce a la empresa que opera Capella Ops en Monterrey, México, y cómo se conectan compras, inventario y ventas para pequeños negocios.");
 
 export default function AboutPage() {
@@ -35,6 +35,12 @@ export default function AboutPage() {
         <h2 className="text-2xl">Cómo trabajamos contigo</h2>
         <p>En una demostración puedes plantear un caso concreto, por ejemplo, cómo controlar dos almacenes. Antes de contratar, un asesor confirma contigo el plan, el periodo, el importe total y el medio de pago.</p>
         <Link href="/contacto" className="inline-block font-semibold text-green-800 underline">Contactar con la empresa</Link>
+      </section>
+      <section id="experiencia" className="scroll-mt-28 space-y-4">
+        <h2 className="text-2xl">Comparte tu experiencia con Capella Ops</h2>
+        <p>Si ya usaste el sistema, cuéntanos qué tarea intentaste, qué funcionó y qué faltó. Puedes señalar problemas o sugerir mejoras. Evita incluir datos de clientes, contraseñas y documentos internos.</p>
+        <p>Tu comentario se envía al equipo de soporte. Para publicarlo como caso de uso te pediremos autorización por separado.</p>
+        <a className="inline-block font-semibold text-green-800 underline" href={"mailto:"+company.support+"?subject=Experiencia%20con%20Capella%20Ops"}>Enviar comentarios por correo</a>
       </section>
     </InfoPage>
   );

@@ -1,3 +1,4 @@
+import { StockVideo, Replenishment } from "@/components/sections/stock-evidence";
 import { lessons } from "@/lib/learning";
 import { LearningPage } from "@/components/sections/learning";
 import { Comparison } from "@/components/sections/stock-practice";
@@ -52,6 +53,7 @@ export default async function GuidePage(props: Props) {
 
           <p className="text-lg leading-8">{guide.description}</p>
           <a className="button-primary" href="#herramienta">{guide.action}</a>
+          {guide.slug==="software-de-inventario" && <p><a className="font-semibold text-green-800 underline" href="#comparar">Comparar cuatro formas de reponer mercancía</a></p>}
         </header>
         <section className="space-y-5">
           <h2 className="text-3xl">{guide.how}</h2>
@@ -60,7 +62,7 @@ export default async function GuidePage(props: Props) {
           </ol>
         </section>
         <GuideTool key={guide.slug} slug={guide.slug} />
-        {guide.slug==="software-de-inventario" && <Comparison/>}
+        {guide.slug==="software-de-inventario" && <><StockVideo clip="reorden"/><Replenishment/><Comparison/></>}
         {readings.length>0 && <section className="space-y-3"><h2 className="text-2xl">Recursos relacionados</h2>
           {readings.map(item=><Link key={item.slug} href={"/"+item.slug} className="block font-semibold text-green-800 underline">{item.title} →</Link>)}
         </section>}

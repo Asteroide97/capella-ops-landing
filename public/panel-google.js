@@ -58,6 +58,8 @@
     byId("google-status").textContent = "Acceso de lectura temporal · " + startDate + " a " + endDate;
     byId("google-end").hidden = false;
     byId("google-connect").textContent = "Volver a conectar";
+    byId("weekly-load").disabled = false;
+    byId("weekly-state").textContent = "Listo para consultar las dos semanas.";
     const expressions = [filter("hostName","www.capellaops.com"),filter("streamId","16633527141"),
       filter("pagePath",paths), filter("eventName",events)];
     if (qa !== "1") expressions.push({notExpression:filter("sessionCampaignName","qa_","BEGINS_WITH")});
@@ -107,6 +109,84 @@
     });
   }
 
+  async function weekly() {
+    const button = byId("weekly-load"), state = byId("weekly-state");
+    button.disabled = true;
+    byId("weekly-data").hidden = true;
+    state.textContent = "Consultando posiciones…";
+    const targets = JSON.parse(byId("weekly").dataset.targets);
+    const focus = "software de inventarios para pymes en mexico";
+    const terms = Object.values(targets).flat().concat(focus);
+    const normalized = term => term.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const today = new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Los_Angeles"}).format(new Date());
+    const ago = days => new Date(Date.parse(today)-days*86400000).toISOString().slice(0,10);
+    const paths = Array.from(document.querySelectorAll('select[name="pagina"] option'),o=>o.value).filter(Boolean);
+    const pattern = list => "(?i)^("+list.map(normalized).join("|")
+      .replaceAll("a","[aá]").replaceAll("e","[eé]").replaceAll("i","[ií]").replaceAll("o","[oó]").replaceAll("u","[uú]")+")$";
+    const filters = [
+      {dimension:"country",operator:"equals",expression:"mex"},
+      {dimension:"page",operator:"includingRegex",expression:"^https://www[.]capellaops[.]com("+paths.join("|")+")$"},
+      {dimension:"query",operator:"includingRegex",expression:""}
+    ];
+    const signal = pending.signal;
+    const load = async end => {
+      const result = new Map();
+      // Split the query list to keep each RE2 expression below Google's limit.
+      const groups = [terms.slice(0,50),terms.slice(50)];
+      for (const group of groups) {
+        const rows = await query("https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Acapellaops.com/searchAnalytics/query",{
+          startDate:ago(end+6),endDate:ago(end),type:"web",dimensions:["query"],rowLimit:1000,
+          dimensionFilterGroups:[{filters:[...filters.slice(0,2),{...filters[2],expression:pattern(group)}]}]
+        },signal);
+        for (const row of rows) {
+          const key = normalized(row.keys[0]);
+          const data = result.get(key) || {sum:0,impressions:0,clicks:0};
+          data.sum += row.position * row.impressions;
+          data.impressions += row.impressions;
+          data.clicks += row.clicks;
+          result.set(key,data);
+        }
+      }
+      return result;
+    };
+    const position = r=>r?.impressions ? (r.sum/r.impressions).toFixed(1) : "—";
+    try {
+      const [current,previous] = await Promise.all([load(4),load(11)]);
+      if (signal.aborted) return;
+      const table = byId("weekly-data").querySelector("tbody");
+      table.replaceChildren();
+      const totals = [0,0,0,0,0];
+      for (const [path,list] of Object.entries(targets)) for (const term of list) {
+        const row = current.get(normalized(term)), prior = previous.get(normalized(term));
+        const rank = row?.impressions ? row.sum/row.impressions : null;
+        const group = !rank ? 5 : rank<=3 ? 1 : rank<=10 ? 2 : rank<=20 ? 3 : 4;
+        totals[group-1]++;
+        const tr = table.insertRow();
+        tr.dataset.group = String(group);
+        const cell = tr.insertCell();
+        const small = document.createElement("small");
+        small.textContent = path;
+        cell.append(term,small);
+        for (const value of [position(row),position(prior),row?.impressions ?? "—",row?.clicks ?? "—"])
+          tr.insertCell().textContent = value;
+      }
+      const select = byId("weekly-filter");
+      select.value = "0";
+      select.onchange = ()=> {
+        for (const row of table.rows) row.hidden = select.value!=="0" && row.dataset.group!==select.value;
+      };
+      byId("weekly-totals").textContent = totals.map((n,i)=>select.options[i+1].text+" · "+n).join("   /   ");
+      byId("weekly-focus").textContent = "Consulta adicional «Software de inventarios para pymes en México» · Posición "+
+        position(current.get(focus))+" · Anterior "+position(previous.get(focus));
+      state.textContent = ago(10)+" a "+ago(4)+" frente a "+ago(17)+" a "+ago(11);
+      byId("weekly-data").hidden = false;
+    } catch {
+      state.textContent = "No se pudieron cargar las semanas. Revisa el acceso a Search Console y vuelve a intentar.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   // Refresh the MFA-protected report on filter changes, keeping Google access in memory.
   async function refresh(url) {
     pending?.abort();
@@ -138,6 +218,7 @@
       e.preventDefault();
       refresh(link.href);
     }
+    if (e.target.id === "weekly-load" && token) weekly();
     if (e.target.id === "google-end") disconnect();
     if (e.target.id === "google-connect") client.requestAccessToken();
   });

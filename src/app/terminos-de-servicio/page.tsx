@@ -70,7 +70,7 @@ const termsSections = [
 export const metadata = pageMetadata(
   "/terminos-de-servicio",
   "Términos de servicio",
-  "Consulta los Términos de Servicio completos de Capella Ops sobre uso de la plataforma, planes, pagos, limitaciones, propiedad intelectual y jurisdicción."
+  "Revisa las condiciones de uso de Capella Ops, los planes, pagos, límites del servicio, propiedad intelectual y jurisdicción aplicable."
 );
 
 export default function TermsOfServicePage() {

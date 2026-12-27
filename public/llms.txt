@@ -4,6 +4,8 @@
 
 ## Guía de la web pública
 
+Los videos de las guías de inventarios y Excel muestran ejercicios de la web pública con datos de ejemplo. Para evaluar la operación completa se puede solicitar una demostración.
+
 - [Inicio](https://www.capellaops.com/): existencias por almacén, reposición y permisos del equipo.
 - [Producto](https://www.capellaops.com/producto): cómo se conectan compras, inventario, ventas y seguimiento comercial.
 - [Módulos](https://www.capellaops.com/modulos): tareas disponibles por plan, desde el kardex hasta los turnos de caja y los cronogramas.

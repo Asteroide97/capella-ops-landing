@@ -961,3 +961,31 @@ test("El inicio de la prueba coincide con el registro por correo en el portal", 
     assert.doesNotMatch(text, /\bSMS\b|Twilio/i);
   }
 });
+
+test("Seguimiento privado de 100 consultas y páginas objetivo públicas", () => {
+  const {campaignKey}=load("@/lib/campaign");
+  for (const origin of ["capterra","g2"]) {
+    const key=origin+"/referral/perfil_inventarios";
+    assert.equal(campaignKey(key),key);
+  }
+  const targets = require("../src/lib/seo-targets.json");
+  const {publicRoutes} = load("@/lib/public-pages");
+  const terms = Object.values(targets).flat();
+  assert.equal(terms.length,100);
+  assert.equal(new Set(terms.map(t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,""))).size,100);
+  for(const term of terms) assert.match(term,/^[a-záéíóúñ ]+$/);
+  for(const url of Object.keys(targets)) assert.ok(publicRoutes.includes(url));
+  const {entry} = load("@/app/metricas/view");
+  assert.doesNotMatch(entry(),/data-targets|panel-google/);
+});
+
+if(process.env.CAPELLA_CHECK_BUILD==="1") test("Guías con comparación y demostraciones locales accesibles sin JS",()=>{
+  for(const [slug,clip] of [["software-de-inventario","reorden"],["inventario-en-excel","saldos"]]){
+    const page=fs.readFileSync(path.resolve(__dirname,"../.next/server/app/"+slug+".html"),"utf8").split("</main>")[0];
+    assert.match(page,/<video[^>]+controls/);
+    assert.ok(page.includes("/recursos/"+clip+".mp4") && page.includes('id="video"'));
+    for(const ext of ["mp4","jpg"])assert.ok(fs.statSync(path.resolve(__dirname,"../public/recursos/"+clip+"."+ext)).size>10000);
+    assert.ok(!page.includes("data-targets"));
+    if(clip==="reorden")assert.ok(page.includes('id="comparar"') && page.includes("www.odoo.com") && page.includes("www.zoho.com"));
+  }
+});

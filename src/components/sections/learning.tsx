@@ -1,3 +1,4 @@
+import { StockVideo } from "./stock-evidence";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { lessons } from "@/lib/learning";
@@ -33,7 +34,8 @@ export function LearningPage({item}:{item:typeof lessons[number]}) {
     <aside className="space-y-3 rounded-3xl bg-pine p-6 text-white sm:p-9">
       <h2 className="text-xl text-white">Ejemplo práctico</h2><p className="text-white">{item.example}</p>
     </aside>
-    {excel && <><StockPractice/><Comparison/></>}
+    {excel && <><StockPractice/><StockVideo clip="saldos"/><Comparison/>
+      <Link href="/software-de-inventario#comparar" className="block font-semibold text-green-800 underline">Comparar Excel, Capella Ops, Odoo y Zoho para reponer mercancía →</Link></>}
     <section className="space-y-4"><h2 className="text-2xl">Siguiente paso</h2>
       {item.next.map(slug=><Link key={slug} className="block font-semibold text-green-800 underline" href={"/"+slug}>
         {[...lessons,...guides].find(g=>g.slug===slug)?.title} →</Link>)}

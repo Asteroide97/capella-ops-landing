@@ -12,7 +12,7 @@ export const metadata = {
   ...pageMetadata(
     "/",
     "Software de inventario y punto de venta en México",
-    "Controla existencias, compras y ventas con Capella Ops. Compara planes por almacenes y usuarios y prueba el sistema gratis durante 15 días."
+    "Gestiona compras, inventario y ventas en mostrador para tu negocio en México. Compara planes por almacenes y usuarios y prueba Capella Ops gratis durante 15 días."
   )
 };
 

@@ -4,7 +4,7 @@ import { questions } from "@/components/sections/guides";
 import { pageMetadata } from "@/lib/seo";
 import catalog from "@/lib/commercial.json";
 
-export const metadata = pageMetadata("/preguntas-frecuentes", "Preguntas sobre la prueba, los planes y el pago",
+export const metadata = pageMetadata("/preguntas-frecuentes", "Preguntas frecuentes sobre prueba, planes y pagos",
   "Consulta cuándo empieza la prueba gratuita de Capella Ops, cómo contratar, qué incluyen los precios y cómo funcionan las renovaciones.");
 
 const answers = [

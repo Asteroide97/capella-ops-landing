@@ -6,7 +6,7 @@ import { InfoPage } from "@/components/sections/info-page";
 import { guides } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("/ayuda", "Plantillas de Excel y calculadoras gratis",
+export const metadata = pageMetadata("/ayuda", "Plantillas de inventario en Excel y calculadoras gratis",
   "Descarga plantillas de Excel con fórmulas para inventario, kardex, cotizaciones y corte de caja. Calcula márgenes y stock de seguridad sin registro.");
 
 export default function HelpPage() {
@@ -21,6 +21,11 @@ export default function HelpPage() {
       <section className="space-y-4"><h2 className="text-3xl">Aprende con ejemplos</h2>
         <div className="grid gap-3 sm:grid-cols-2">{lessons.map(item=>
           <Link className="rounded-2xl border border-green-900/15 bg-white p-5 font-semibold text-green-900 hover:bg-green-50" href={"/"+item.slug} key={item.slug}>{item.title} →</Link>)}</div>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-2xl">Ejercicios en video con datos de ejemplo</h2>
+        <Link className="block font-semibold text-green-800 underline" href="/inventario-en-excel#video">Cómo encontrar un faltante en la hoja de inventario</Link>
+        <Link className="block font-semibold text-green-800 underline" href="/software-de-inventario#video">Cómo ajustar el punto de reorden cuando cambia el plazo de entrega</Link>
       </section>
       <Lessons />
       <h2 id="ejercicios" className="scroll-mt-28 text-2xl">Herramientas por tarea</h2>

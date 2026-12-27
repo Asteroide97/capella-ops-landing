@@ -35,7 +35,7 @@ const partnerSteps = [
 
 export const metadata = pageMetadata(
   "/distribuidores",
-  "Programa de distribuidores de software de gestión",
+  "Distribuidores de software de inventario y ventas",
   "Conoce el programa de Capella Ops para consultores, agencias e implementadores. Simula comisiones por plan y consulta las condiciones del convenio."
 );
 

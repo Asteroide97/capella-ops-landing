@@ -56,7 +56,7 @@ const privacySections = [
 export const metadata = pageMetadata(
   "/politica-de-privacidad",
   "Política de privacidad",
-  "Consulta la Política de Privacidad completa de Capella Ops sobre tratamiento de datos, seguridad, cookies, transferencias y derechos del usuario."
+  "Consulta cómo trata Capella Ops tus datos, qué cookies usa la web y cómo ejercer tus derechos de privacidad o contactar al responsable."
 );
 
 export default function PrivacyPolicyPage() {

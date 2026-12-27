@@ -92,3 +92,9 @@ section,.filters{padding:16px}
 #google-report button:disabled{opacity:.6}
 #google-report [hidden]{display:none}
 @media(max-width:600px){.unified :is(td,th):first-child{width:120px}.unified small{display:none}#ga-summary{grid-template-columns:1fr 1fr;gap:6px}#ga-summary div{padding:8px;font-size:13px}}
+#weekly .search-table{max-height:480px;margin-top:16px}
+#weekly small{display:block;color:#486657}
+#weekly th{position:sticky;top:0;background:#edf7f1}
+#weekly tr[hidden],#weekly-data[hidden]{display:none}
+#weekly-filter{max-width:240px}
+#weekly button:disabled{opacity:.65}

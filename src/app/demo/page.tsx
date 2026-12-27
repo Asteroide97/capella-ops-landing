@@ -9,7 +9,7 @@ import { Container } from "@/components/ui/container";
 
 export const metadata = pageMetadata(
   "/demo",
-  "Solicita una demo de inventario y ventas",
+  "Demostración de inventario y ventas para tu negocio",
   "Cuéntanos cómo gestionas compras, almacenes y ventas. Un asesor te mostrará qué funciones de Capella Ops puede usar tu equipo según el plan."
 );
 

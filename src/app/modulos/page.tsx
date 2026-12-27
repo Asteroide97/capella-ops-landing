@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 
 export const metadata = pageMetadata(
   "/modulos",
-  "Inventario, punto de venta y CRM en un solo sistema",
+  "Módulos de inventario, punto de venta y CRM",
   "Consulta las funciones de cada plan de Capella Ops, desde el kardex y las órdenes de compra hasta los tickets, las cotizaciones y los proyectos."
 );
 

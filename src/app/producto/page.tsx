@@ -14,7 +14,7 @@ import { ProductMockup } from "@/components/marketing/product-mockup";
 
 export const metadata = pageMetadata(
   "/producto",
-  "Sistema de inventario, compras y ventas para pymes",
+  "Software de gestión empresarial para compras y ventas",
   "Controla inventario, compras, almacenes y ventas desde un solo sistema. Conoce Capella Ops y pruébalo gratis durante 15 días."
 );
 

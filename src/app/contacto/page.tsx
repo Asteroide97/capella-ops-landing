@@ -3,7 +3,7 @@ import { InfoPage } from "@/components/sections/info-page";
 import { company } from "@/lib/company";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("/contacto", "Contacto comercial, soporte y privacidad",
+export const metadata = pageMetadata("/contacto", "Contacto de ventas y soporte en México",
   "Escribe al equipo de Capella Ops para comparar planes, solicitar ayuda técnica o consultar el tratamiento de tus datos personales.");
 
 const channels = [

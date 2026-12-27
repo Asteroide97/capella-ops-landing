@@ -4,9 +4,9 @@ export const guides = [
   {
     slug: "software-de-inventario",
     plan: "basico", action: "Calcular el punto de reorden", offer: "Inventario y alertas de existencias",
-    title: "Software de inventario y control de existencias",
+    title: "Software de inventarios para pymes en México",
     label: "¿Qué hace falta reponer?",
-    description: "Consulta existencias por almacén, registra entradas y salidas y revisa alertas de stock con Capella Ops. El inventario está incluido desde el plan Básico.",
+    description: "Controla entradas y salidas por almacén con Capella Ops desde el plan Básico. Calcula cuándo reponer mercancía y compara opciones para pasar de Excel a un sistema.",
     how: "Cómo preparar una lista de reposición",
     steps: [
       "Selecciona un almacén y revisa los materiales bajo el mínimo.",
@@ -20,7 +20,7 @@ export const guides = [
   {
     slug: "punto-de-venta",
     plan: "pro", action: "Simular una venta", offer: "Punto de venta y turnos de caja",
-    title: "Sistema de punto de venta con caja y tickets",
+    title: "Sistema de punto de venta para negocios con caja y tickets",
     label: "Ventas en mostrador",
     description: "Registra ventas en un turno abierto y consulta tickets e historial de ventas. El punto de venta de Capella Ops está incluido en los planes Pro y Total.",
     how: "Cómo revisar una venta al cambiar de turno",
@@ -36,7 +36,7 @@ export const guides = [
   {
     slug: "control-de-almacenes",
     plan: "pro", action: "Comparar dos almacenes", offer: "Control de hasta tres almacenes con Pro",
-    title: "Control de almacenes y permisos por usuario",
+    title: "Control de almacenes con entradas, salidas y permisos",
     label: "Existencias por ubicación",
     description: "Consulta el inventario de cada almacén y asigna accesos según las tareas de tu equipo. Compara los límites de Básico, Pro y Total en Capella Ops.",
     how: "Cómo investigar diferencias entre ubicaciones",
@@ -52,7 +52,7 @@ export const guides = [
   {
     slug: "sistema-de-inventario-y-ventas",
     plan: "pro", action: "Conciliar el inventario", offer: "Ventas e inventario en el mismo plan",
-    title: "Sistema de inventario y ventas para comercios",
+    title: "Sistema de inventario y ventas para pequeños negocios",
     label: "De la recepción al ticket",
     description: "Relaciona compras, movimientos de almacén y tickets de venta con Capella Ops. Aprende a revisar el saldo al final del día con Pro o Total.",
     how: "Cómo conciliar las ventas con el inventario",
@@ -68,7 +68,7 @@ export const guides = [
   {
     slug: "kardex-de-inventario",
     plan: "basico", action: "Probar el kardex", offer: "Historial de entradas, salidas y ajustes",
-    title: "Kardex de inventario con entradas y salidas",
+    title: "Kardex de almacén para revisar entradas y salidas",
     label: "¿Qué es un kardex?",
     description: "El kardex es el historial de movimientos de un artículo. Permite reconstruir su saldo a partir de entradas, salidas y ajustes. Está incluido en todos los planes de Capella Ops.",
     how: "Cómo leer el kardex de un artículo",
@@ -84,7 +84,7 @@ export const guides = [
   {
     slug: "software-para-ferreterias",
     plan: "pro", action: "Convertir cajas en piezas", offer: "Compras y ventas en mostrador",
-    title: "Software de inventario para ferreterías",
+    title: "Software para ferreterías con inventario y punto de venta",
     label: "Piezas, cajas y presentaciones",
     description: "Organiza compras y existencias de tornillos, herramientas y materiales por almacén. Añade ventas en mostrador con los planes Pro y Total de Capella Ops.",
     how: "Cómo evitar diferencias entre cajas y piezas",
@@ -100,7 +100,7 @@ export const guides = [
   {
     slug: "software-para-tiendas",
     plan: "pro", action: "Abrir la lista de cierre", offer: "Tickets e historial de ventas",
-    title: "Software para tiendas con inventario y caja",
+    title: "Punto de venta para tiendas con inventario y caja",
     label: "Cierre de tienda",
     description: "Revisa existencias, tickets y turnos de caja antes de cerrar tu tienda. Conoce cómo organizar la reposición del día siguiente con Capella Ops Pro o Total.",
     how: "Qué revisar antes de cerrar la tienda",
@@ -116,7 +116,7 @@ export const guides = [
   {
     slug: "gestion-de-compras",
     plan: "basico", action: "Revisar una orden de compra", offer: "Proveedores y órdenes de compra",
-    title: "Gestión de compras y órdenes a proveedores",
+    title: "Gestión de compras e inventarios con órdenes a proveedores",
     label: "Recepción de materiales",
     description: "Organiza proveedores, órdenes de compra y recepción de inventario en Capella Ops. Compras está disponible en Básico, Pro y Total.",
     how: "Cómo comprobar un pedido al recibirlo",
@@ -132,7 +132,7 @@ export const guides = [
   {
     slug: "crm-para-pymes",
     plan: "total", action: "Comparar cotizaciones", offer: "Clientes, oportunidades y cotizaciones",
-    title: "CRM para pymes y seguimiento de cotizaciones",
+    title: "CRM de ventas para pymes y seguimiento de cotizaciones",
     label: "Gestión comercial",
     description: "Organiza clientes, oportunidades, actividades y cotizaciones con el CRM de Capella Ops. El plan Total incluye seguimiento comercial y gestión de proyectos.",
     how: "Cómo dar seguimiento a una cotización",
@@ -148,7 +148,7 @@ export const guides = [
   {
     slug: "gestion-de-proyectos",
     plan: "total", action: "Crear un cronograma", offer: "Tareas y seguimiento de proyectos",
-    title: "Gestión de proyectos, tareas y cronogramas",
+    title: "Software de gestión de proyectos, tareas y cronogramas",
     label: "Planificación del trabajo",
     description: "Organiza tareas, consulta fechas y revisa avances de proyectos en Capella Ops Total. Aprende a preparar un cronograma para una entrega con varias etapas.",
     how: "Cómo preparar un cronograma de entrega",

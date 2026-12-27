@@ -82,7 +82,7 @@ Consultores, agencias e implementadores pueden presentar Capella Ops a sus clien
 
 ## Guías prácticas
 
-- [Software de inventario para pequeñas empresas](https://www.capellaops.com/software-de-inventario)
+- [Software de inventarios para pymes en México](https://www.capellaops.com/software-de-inventario) — Calculadora de reposición, ejemplo en video y comparación de Excel, Capella Ops, Odoo y Zoho.
 - [Punto de venta con tickets y turnos de caja](https://www.capellaops.com/punto-de-venta)
 - [Control de almacenes y permisos por usuario](https://www.capellaops.com/control-de-almacenes)
 - [Sistema de inventario y ventas para comercios](https://www.capellaops.com/sistema-de-inventario-y-ventas)

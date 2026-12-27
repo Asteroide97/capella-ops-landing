@@ -1,3 +1,4 @@
+import targets from "@/lib/seo-targets.json";
 import { publicRoutes, engagement, type Engagement } from "@/lib/public-pages";
 import type { HistoryRow } from "@/lib/search-history";
 import type { SearchReport } from "@/lib/search-console";
@@ -86,6 +87,18 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, sea
 <p>GA4 cuenta vistas con consentimiento, clics de descarga, acciones en herramientas y enlaces, y demos aceptadas en /demo. Las descargas y conversiones no se suman a las interacciones. Una raya indica que no hay datos disponibles. La medición de las dos páginas legales comienza con esta versión.</p>
 <p>GA4 usa la hora de Monterrey. Search Console usa la del Pacífico y puede omitir filas. La opción de pruebas filtra campañas qa_ en GA4 y en la web. Los informes recientes pueden estar incompletos.</p></details>
 </section>
+<section id="weekly" data-targets="${escape(JSON.stringify(targets))}">
+<div class="tag">México · Búsqueda web · www.capellaops.com</div>
+<h2>Posición semanal de 100 búsquedas</h2>
+<p>Compara dos periodos de siete días hasta cuatro días atrás, en hora del Pacífico. Este informe usa todas las páginas públicas y es independiente de los filtros superiores.</p>
+<button type="button" disabled id="weekly-load">Consultar semanas en Search Console</button>
+<p role="status" id="weekly-state">Conecta Google para consultar las posiciones.</p>
+<div id="weekly-data" hidden>
+<p id="weekly-focus"></p><p id="weekly-totals"></p>
+<label>Filtrar por posición<select id="weekly-filter">${["Todas","1 a 3","Más de 3 a 10","Más de 10 a 20","Más de 20","Sin datos"].map((t,i)=>`<option value="${i}">${t}</option>`).join("")}</select></label>
+<div class="search-table" tabindex="0" role="region" aria-label="Posición por consulta"><table><thead><tr><th>Consulta y página objetivo</th><th>Posición</th><th>Anterior</th><th>Impresiones</th><th>Clics</th></tr></thead><tbody></tbody></table></div>
+<p>La posición corresponde al mejor resultado del sitio en promedio. La página objetivo es la que queremos posicionar. Google puede ocultar consultas de poco volumen. Una raya indica que faltan datos.</p>
+</div></section>
 <script defer src="/panel-google.js"></script>
 <h2>Medición propia · UTC</h2>
 ${f.page && !routes.includes(f.page) ? "<section>Esta página legal solo se mide en Google con las condiciones indicadas arriba.</section>" : `<div class="stats">${[["Visitas",r.total.views],["Clics",r.total.clicks],["Campañas", campaignCount]].map(([name,n]) =>
