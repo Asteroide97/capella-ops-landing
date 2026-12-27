@@ -72,6 +72,17 @@ test("HTML inicial sin JavaScript: 31 páginas y Demo Pro anual", { timeout: 900
       assert.notEqual(pathname, "/metricas");
       const html = await read(target + pathname);
       const text = check(html, url);
+      if (pathname === "/software-para-ferreterias") {
+        assert.match(text, /Inventario de ferretería en Excel/);
+        assert.match(text, /Faltante de 4 unidades/);
+        assert.ok(html.includes('href="/recursos/ferreteria.xlsx"'));
+        assert.ok(html.includes('src="/recursos/ferreteria.mp4"'));
+        assert.ok(html.includes('href="/inventario-en-excel#saldo-negativo"'));
+      }
+      if (pathname === "/inventario-en-excel") {
+        assert.match(text, /Cómo corregir un saldo negativo en Excel/);
+        assert.ok(html.includes('href="/software-para-ferreterias#cajas"'));
+      }
       if (pathname === "/gestion-de-proyectos") {
         assert.match(text, /gestión de proyectos para pymes en México/i);
         assert.match(text, /Calculadora de avance de proyectos/);

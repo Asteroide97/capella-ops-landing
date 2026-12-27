@@ -34,7 +34,19 @@ export function LearningPage({item}:{item:typeof lessons[number]}) {
     <aside className="space-y-3 rounded-3xl bg-pine p-6 text-white sm:p-9">
       <h2 className="text-xl text-white">Ejemplo práctico</h2><p className="text-white">{item.example}</p>
     </aside>
-    {excel && <><StockPractice/><StockVideo clip="saldos"/><Comparison/>
+    {excel && <><StockPractice/>
+      <section id="saldo-negativo" className="scroll-mt-28 space-y-4 leading-7">
+        <h2 className="text-3xl">Cómo corregir un saldo negativo en Excel</h2>
+        <p>En el simulador, Pintura empieza con 15 unidades y registra 17 salidas. El saldo de −2 indica que hay que revisar los movimientos. Sustituir la fórmula por cero ocultaría el problema.</p>
+        <ol className="guide-steps">
+          <li>Filtra por código y fecha. Suma los tickets una sola vez y busca entregas del proveedor que falten en la hoja.</li>
+          <li>Si las 17 ventas están comprobadas y encuentras una recepción omitida de 6 unidades, escribe 6 en Entradas de Pintura. El saldo será 4.</li>
+          <li>Si en cambio se duplicó una salida de 2 unidades, conserva el folio de la corrección y prueba 15 salidas con 0 entradas. El saldo será 0. Aplica solo la corrección que puedas comprobar.</li>
+        </ol>
+        <p>Vuelve a contar. Si la diferencia persiste, guarda una copia del registro y documenta lo que falta por aclarar.</p>
+        <Link prefetch={false} className="block font-semibold text-green-800 underline" href="/software-para-ferreterias#cajas">Practicar con cajas y piezas en una ferretería y descargar una hoja en blanco</Link>
+      </section>
+      <StockVideo clip="saldos"/><Comparison/>
       <Link href="/software-de-inventario#comparar" className="block font-semibold text-green-800 underline">Comparar Excel, Capella Ops, Odoo y Zoho para reponer mercancía →</Link></>}
     <section className="space-y-4"><h2 className="text-2xl">Siguiente paso</h2>
       {item.next.map(slug=><Link key={slug} className="block font-semibold text-green-800 underline" href={"/"+slug}>

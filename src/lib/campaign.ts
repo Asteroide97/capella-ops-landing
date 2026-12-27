@@ -6,7 +6,7 @@ export function allowed() {
 }
 
 export function campaignKey(value: string | null) {
-  return value && /^(google|bing|facebook|instagram|meta|linkedin|whatsapp|newsletter|chatgpt|g2|capterra)\/(cpc|paid_social|social|email|referral|organic)\/[a-z][a-z0-9_-]{0,39}$/.test(value) ? value : "-";
+  return value && /^(google|bing|facebook|instagram|meta|linkedin|whatsapp|newsletter|chatgpt|g2|capterra|comparasoftware|canaco)\/(cpc|paid_social|social|email|referral|organic)\/[a-z][a-z0-9_-]{0,39}$/.test(value) ? value : "-";
 }
 
 export function isTestCampaign(source: string) {

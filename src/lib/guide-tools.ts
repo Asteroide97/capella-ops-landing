@@ -75,13 +75,15 @@ export const tools: Record<Exclude<GuideSlug, "software-para-tiendas">, Tool> = 
   },
   "software-para-ferreterias": {
     title: "Convierte cajas en piezas",
-    instruction: "Calcula cuántas cajas completas quedan si recibes una presentación y vendes por pieza.",
-    fields: [["Cajas recibidas", 3], ["Piezas por caja", 50, 1], ["Piezas vendidas", 18]],
-    solve: ([boxes, size, sold]) => {
+    instruction: "Calcula cuántas cajas completas quedan al vender por pieza. Incluye en el conteo las piezas sueltas y las que siguen en cajas cerradas.",
+    fields: [["Cajas recibidas", 3], ["Piezas por caja", 50, 1], ["Piezas vendidas", 18], ["Piezas contadas en total", 128]],
+    solve: ([boxes, size, sold, counted]) => {
       const left = boxes * size - sold;
+      const delta = counted - left;
       return { label: left < 0 ? "Piezas faltantes" : "Piezas disponibles", value: quantity(Math.abs(left)),
         note: left < 0 ? "La venta supera las piezas recibidas. Comprueba si había saldo previo." : "Se supone que todas las cajas tienen el mismo contenido y que el saldo inicial era cero.",
-        rows: left < 0 ? [] : [["Cajas completas", quantity(Math.floor(left/size))], ["Piezas sueltas", quantity(left % size)]] };
+        rows: left < 0 ? [] : [["Cajas completas según registro", quantity(Math.floor(left/size))], ["Piezas sueltas según registro", quantity(left % size)],
+          ["Conteo menos saldo", delta === 0 ? "El conteo cuadra" : (delta < 0 ? "Faltante de " : "Sobrante de ") + units(Math.abs(delta))]] };
     }
   },
   "gestion-de-compras": {

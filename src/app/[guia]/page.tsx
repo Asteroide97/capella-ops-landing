@@ -4,6 +4,7 @@ import { LearningPage } from "@/components/sections/learning";
 import { Comparison } from "@/components/sections/stock-practice";
 import { ProjectGuide } from "@/components/sections/project-guide";
 import { GuideTool } from "@/components/sections/guide-tool";
+import { HardwareLesson } from "@/components/sections/hardware-lesson";
 import catalog from "@/lib/commercial.json";
 import { planByCode, money } from "@/lib/pricing";
 import Link from "next/link";
@@ -54,6 +55,7 @@ export default async function GuidePage(props: Props) {
 
           <p className="text-lg leading-8">{guide.description}</p>
           <a className="button-primary" href="#herramienta">{guide.action}</a>
+          {guide.slug==="software-para-ferreterias" && <p><a className="font-semibold text-green-800 underline" href="#cajas">Ver el ejercicio y descargar la plantilla de Excel</a></p>}
           {guide.slug==="gestion-de-proyectos" && <nav aria-label="Recursos del proyecto" className="flex flex-wrap gap-x-5 gap-y-3 font-semibold text-green-800 underline underline-offset-4">
             <a href="#plantillas-proyecto">Plantillas de Excel</a>
             <a href="#avance">Calcular avance</a>
@@ -68,6 +70,7 @@ export default async function GuidePage(props: Props) {
           </ol>
         </section>
         <GuideTool key={guide.slug} slug={guide.slug} />
+        {guide.slug==="software-para-ferreterias" && <HardwareLesson />}
         {guide.slug==="gestion-de-proyectos" && <ProjectGuide />}
         {guide.slug==="software-de-inventario" && <><StockVideo clip="reorden"/><Replenishment/><Comparison/></>}
         {readings.length>0 && <section className="space-y-3"><h2 className="text-2xl">Recursos relacionados</h2>
