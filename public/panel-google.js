@@ -132,7 +132,8 @@
     const load = async end => {
       const result = new Map();
       // Split the query list to keep each RE2 expression below Google's limit.
-      const groups = [terms.slice(0,50),terms.slice(50)];
+      const groups = [];
+      for (let i=0; i<terms.length; i+=35) groups.push(terms.slice(i,i+35));
       for (const group of groups) {
         const rows = await query("https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Acapellaops.com/searchAnalytics/query",{
           startDate:ago(end+6),endDate:ago(end),type:"web",dimensions:["query"],rowLimit:1000,
@@ -155,14 +156,14 @@
       if (signal.aborted) return;
       const table = byId("weekly-data").querySelector("tbody");
       table.replaceChildren();
-      const totals = [0,0,0,0,0];
       for (const [path,list] of Object.entries(targets)) for (const term of list) {
         const row = current.get(normalized(term)), prior = previous.get(normalized(term));
         const rank = row?.impressions ? row.sum/row.impressions : null;
         const group = !rank ? 5 : rank<=3 ? 1 : rank<=10 ? 2 : rank<=20 ? 3 : 4;
-        totals[group-1]++;
+
         const tr = table.insertRow();
         tr.dataset.group = String(group);
+        tr.dataset.topic = path;
         const cell = tr.insertCell();
         const small = document.createElement("small");
         small.textContent = path;
@@ -171,11 +172,19 @@
           tr.insertCell().textContent = value;
       }
       const select = byId("weekly-filter");
-      select.value = "0";
-      select.onchange = ()=> {
-        for (const row of table.rows) row.hidden = select.value!=="0" && row.dataset.group!==select.value;
+      const topic = byId("weekly-topic");
+      const update = () => {
+        const totals = [0,0,0,0,0];
+        for (const row of table.rows) {
+          const included = !topic.value || row.dataset.topic === topic.value;
+          if (included) totals[Number(row.dataset.group)-1]++;
+          row.hidden = !included || (select.value!=="0" && row.dataset.group!==select.value);
+        }
+        byId("weekly-focus").hidden = Boolean(topic.value);
+        byId("weekly-totals").textContent = totals.map((n,i)=>select.options[i+1].text+" · "+n).join("   /   ");
       };
-      byId("weekly-totals").textContent = totals.map((n,i)=>select.options[i+1].text+" · "+n).join("   /   ");
+      select.onchange = topic.onchange = update;
+      update();
       byId("weekly-focus").textContent = "Consulta adicional «Software de inventarios para pymes en México» · Posición "+
         position(current.get(focus))+" · Anterior "+position(previous.get(focus));
       state.textContent = ago(10)+" a "+ago(4)+" frente a "+ago(17)+" a "+ago(11);

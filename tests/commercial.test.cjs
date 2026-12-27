@@ -962,7 +962,7 @@ test("El inicio de la prueba coincide con el registro por correo en el portal", 
   }
 });
 
-test("Seguimiento privado de 100 consultas y páginas objetivo públicas", () => {
+test("Seguimiento privado de 150 consultas y páginas objetivo públicas", () => {
   const {campaignKey}=load("@/lib/campaign");
   for (const origin of ["capterra","g2"]) {
     const key=origin+"/referral/perfil_inventarios";
@@ -971,8 +971,10 @@ test("Seguimiento privado de 100 consultas y páginas objetivo públicas", () =>
   const targets = require("../src/lib/seo-targets.json");
   const {publicRoutes} = load("@/lib/public-pages");
   const terms = Object.values(targets).flat();
-  assert.equal(terms.length,100);
-  assert.equal(new Set(terms.map(t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,""))).size,100);
+  assert.equal(terms.length,150);
+  assert.equal(targets["/gestion-de-proyectos"].length,54);
+  assert.ok(targets["/gestion-de-proyectos"].includes("gestión de proyectos"));
+  assert.equal(new Set(terms.map(t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,""))).size,terms.length);
   for(const term of terms) assert.match(term,/^[a-záéíóúñ ]+$/);
   for(const url of Object.keys(targets)) assert.ok(publicRoutes.includes(url));
   const {entry} = load("@/app/metricas/view");

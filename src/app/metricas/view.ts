@@ -89,12 +89,13 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, sea
 </section>
 <section id="weekly" data-targets="${escape(JSON.stringify(targets))}">
 <div class="tag">México · Búsqueda web · www.capellaops.com</div>
-<h2>Posición semanal de 100 búsquedas</h2>
+<h2>Posición semanal de ${Object.values(targets).flat().length} búsquedas</h2>
 <p>Compara dos periodos de siete días hasta cuatro días atrás, en hora del Pacífico. Este informe usa todas las páginas públicas y es independiente de los filtros superiores.</p>
 <button type="button" disabled id="weekly-load">Consultar semanas en Search Console</button>
 <p role="status" id="weekly-state">Conecta Google para consultar las posiciones.</p>
 <div id="weekly-data" hidden>
 <p id="weekly-focus"></p><p id="weekly-totals"></p>
+<label>Grupo de búsquedas<select id="weekly-topic"><option value="">Todos los temas</option><option value="/gestion-de-proyectos">Gestión de proyectos (${targets["/gestion-de-proyectos"].length})</option></select></label>
 <label>Filtrar por posición<select id="weekly-filter">${["Todas","1 a 3","Más de 3 a 10","Más de 10 a 20","Más de 20","Sin datos"].map((t,i)=>`<option value="${i}">${t}</option>`).join("")}</select></label>
 <div class="search-table" tabindex="0" role="region" aria-label="Posición por consulta"><table><thead><tr><th>Consulta y página objetivo</th><th>Posición</th><th>Anterior</th><th>Impresiones</th><th>Clics</th></tr></thead><tbody></tbody></table></div>
 <p>La posición corresponde al mejor resultado del sitio en promedio. La página objetivo es la que queremos posicionar. Google puede ocultar consultas de poco volumen. Una raya indica que faltan datos.</p>
