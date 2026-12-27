@@ -789,8 +789,18 @@ test("El informe pagina los archivos privados, filtra fechas, páginas y campañ
   assert.equal(all.demos,1);
   assert.equal(all.organicDemos,1);
   assert.equal(all.interactions.tool_completed,1);
-  assert.match(dashboard(parse(q), all), /Todas las páginas \(29\)/);
+  assert.match(dashboard(parse(q), all), /Todas las páginas \(31\)/);
   assert.match(dashboard(parse(q), all), /Inicio<small>\/<\/small>/);
+  const unified = dashboard(parse(q), all);
+  assert.equal((unified.match(/data-page="/g)||[]).length,31);
+  assert.ok(unified.includes("/panel-google.js"));
+  for (const path of ["/politica-de-privacidad","/terminos-de-servicio"]) {
+    const filter = parse(q + "&pagina=" + encodeURIComponent(path));
+    const html = dashboard(filter, await report(filter));
+    assert.equal((html.match(/data-page="/g)||[]).length,1);
+    assert.ok(html.includes('data-page="' + path + '"'));
+    assert.ok(!html.includes('class="stats"'));
+  }
   for (const route of routes) {
     const single = await report(parse(q + "&pagina=" + encodeURIComponent(route)));
     assert.equal(single.pages.size, 1);

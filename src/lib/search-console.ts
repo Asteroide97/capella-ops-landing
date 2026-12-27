@@ -1,6 +1,6 @@
 import { getVercelOidcToken } from "@vercel/oidc";
 import type { Filters } from "./web-report";
-import { pages } from "./public-pages";
+import { publicRoutes } from "./public-pages";
 
 type Row = {keys?:string[]; clicks:number; impressions:number; ctr:number; position:number};
 const property = "https://www.capellaops.com/";
@@ -38,7 +38,7 @@ export async function searchReport(f:Filters) {
   try {
     const signal=AbortSignal.timeout(12000);
     const token=await accessToken(signal);
-    const paths = f.page ? [f.page] : [...pages,"/politica-de-privacidad","/terminos-de-servicio"];
+    const paths = f.page ? [f.page] : publicRoutes;
     const expression = "^https://www[.]capellaops[.]com("+paths.join("|")+")$";
     const dateAgo = (d:string) => new Date(Date.parse(d)-f.days.length*86400000).toISOString().slice(0,10);
     const previous = {startDate:dateAgo(f.start),endDate:dateAgo(f.end)};

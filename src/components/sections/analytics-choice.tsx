@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { choice, disableAnalytics, pageView, preference, publicBrowser, trackAnalytics } from "@/lib/web-analytics";
-import { pages } from "@/lib/public-pages";
+import { publicRoutes } from "@/lib/public-pages";
 
 export function AnalyticsChoice(){
   const path = usePathname();
@@ -17,7 +17,7 @@ export function AnalyticsChoice(){
     setEnabled(true);
     const refresh = () => {
       const saved = choice();
-      setOpen(pages.includes(path) && saved !== "yes" && saved !== "no");
+      setOpen(publicRoutes.includes(path) && saved !== "yes" && saved !== "no");
       if (saved === "yes") pageView(path);
       else if (saved === "no") disableAnalytics();
     };

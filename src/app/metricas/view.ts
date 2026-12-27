@@ -1,4 +1,4 @@
-import { engagement, type Engagement } from "@/lib/public-pages";
+import { publicRoutes, engagement, type Engagement } from "@/lib/public-pages";
 import type { HistoryRow } from "@/lib/search-history";
 import type { SearchReport } from "@/lib/search-console";
 import { routes, type Counts, type Filters, type report } from "@/lib/web-report";
@@ -51,7 +51,7 @@ function table(rows: Map<string, Counts>, campaign = false) {
 export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, search?: SearchReport, history?: HistoryRow | null) {
   const max = Math.max(1, ...[...r.days.values()].flatMap(d => [d.views, d.clicks]));
   const campaignCount = r.campaigns.size - Number(r.campaigns.has("-"));
-  const options = routes.map(p => `<option value="${p}" ${p === f.page ? "selected" : ""}>${label(p)}</option>`).join("");
+  const options = publicRoutes.map(p => `<option value="${p}" ${p === f.page ? "selected" : ""}>${label(p)}</option>`).join("");
   const bars = [...r.days].map(([d, c]) => {
     const text = `${d} · ${c.views} visitas · ${c.clicks} clics`;
     return `<div title="${text}"><svg role="img" aria-label="${text}" viewBox="0 0 60 120" preserveAspectRatio="none">
@@ -61,17 +61,38 @@ export function dashboard(f: Filters, r: Awaited<ReturnType<typeof report>>, sea
     }).join("")}</svg><small>${d.slice(8)}/${d.slice(5,7)}</small></div>`;
   }).join("");
   return `<div class="tag">Sitio público · www.capellaops.com</div><h1>Actividad web</h1>
-<form class="filters" method="get"><label>Desde · UTC<input type="date" name="desde" value="${f.start}" required></label>
-<label>Hasta · UTC<input type="date" name="hasta" value="${f.end}" required></label>
-<label>Página<select name="pagina"><option value="">Todas las páginas (${routes.length})</option>${options}</select></label>
+<form class="filters" method="get"><label>Desde<input type="date" name="desde" value="${f.start}" required></label>
+<label>Hasta<input type="date" name="hasta" value="${f.end}" required></label>
+<label>Página<select name="pagina"><option value="">Todas las páginas (${publicRoutes.length})</option>${options}</select></label>
 <label class="check"><input type="checkbox" name="qa" value="1" ${f.qa ? "checked" : ""}> Incluir pruebas</label>
 <button>Aplicar filtros</button><a href="/metricas">Restablecer</a></form>
-<div class="stats">${[["Visitas",r.total.views],["Clics",r.total.clicks],["Campañas", campaignCount]].map(([name,n]) =>
+<section id="google-report" data-from="${f.start}" data-to="${f.end}" data-qa="${Number(f.qa)}">
+<div class="tag">Google Analytics 4 · Search Console</div>
+<h2>De la búsqueda a la solicitud de demo</h2>
+<p id="google-status" role="status">Conecta tu cuenta de Google para consultar ambas fuentes en modo lectura. El acceso dura solo durante esta sesión y no se guarda.</p>
+<button disabled id="google-connect" type="button">Conectar con Google</button>
+<button id="google-end" type="button" hidden>Desconectar</button>
+<p id="ga-state" role="status"></p><p id="sc-state" role="status"></p>
+<div class="history-grid" id="ga-summary"></div>
+<div class="search-table" tabindex="0" role="region" aria-label="Resultados por página">
+<table class="unified"><thead><tr><th>Página</th><th>Vistas GA4</th><th>Descargas</th><th>Interacciones</th><th>Conversiones</th><th>Impresiones</th><th>Clics Google</th><th>CTR</th><th>Posición</th></tr></thead>
+<tbody>${publicRoutes.filter(p=>!f.page || p===f.page).map(p=>{
+  const row=search?.state==="ready" ? search.urls.find(v=>v.keys?.[0]==="https://www.capellaops.com"+p) : undefined;
+  return `<tr data-page="${p}"><td>${label(p)}<small>${p}</small></td><td>—</td><td>—</td><td>—</td><td>—</td>${row?
+    `<td>${number(row.impressions)}</td><td>${number(row.clicks)}</td><td>${(row.ctr*100).toFixed(2)}%</td><td>${row.position.toFixed(1)}</td>`:
+    "<td>—</td>".repeat(4)}</tr>`;
+}).join("")}</tbody></table></div>
+<details><summary>Cómo interpretar las cifras</summary>
+<p>GA4 cuenta vistas con consentimiento, clics de descarga, acciones en herramientas y enlaces, y demos aceptadas en /demo. Las descargas y conversiones no se suman a las interacciones. Una raya indica que no hay datos disponibles. La medición de las dos páginas legales comienza con esta versión.</p>
+<p>GA4 usa la hora de Monterrey. Search Console usa la del Pacífico y puede omitir filas. La opción de pruebas filtra campañas qa_ en GA4 y en la web. Los informes recientes pueden estar incompletos.</p></details>
+</section>
+<script defer src="/panel-google.js"></script>
+<h2>Medición propia · UTC</h2>
+${f.page && !routes.includes(f.page) ? "<section>Esta página legal solo se mide en Google con las condiciones indicadas arriba.</section>" : `<div class="stats">${[["Visitas",r.total.views],["Clics",r.total.clicks],["Campañas", campaignCount]].map(([name,n]) =>
     `<section><span>${name}</span><b>${number(Number(n))}</b></section>`).join("")}</div>
 <section><h2>Solicitudes de demo aceptadas</h2>
 <p>${r.demos} en total, ${r.organicDemos} atribuidas a Google orgánico. Se cuentan en /demo desde el inicio de esta medición. La atribución por campaña o referencia del navegador es aproximada.</p></section>
-${organicTable(f,search)}
-${historyPanel(history)}
+
 ${!r.total.views && !r.total.clicks && !r.demos && !Object.values(r.interactions).some(Boolean) ? "<p>Sin actividad para estos filtros.</p>" : ""}
 ${r.excluded ? `<p>${r.excluded} eventos de prueba excluidos. Activa «Incluir pruebas» para consultarlos.</p>` : ""}
 <section><div class="legend"><h2>Actividad diaria</h2><span>Visitas</span><span>Clics</span></div>
@@ -86,7 +107,9 @@ ${Object.entries({Demo:r.actions.demo_click,Planes:r.actions.plans_click,Contact
 ${Object.entries(engagement).map(([key,label])=>`<div class="action"><span>${label}</span><b>${number(r.interactions[key as Engagement])}</b></div>`).join("")}
 <div class="action"><span>Demos confirmadas</span><b>${number(r.demos)}</b></div>
 <p>Los resultados cuentan el primer cambio válido por ejercicio. Las descargas cuentan pulsaciones, no archivos guardados. Estas interacciones se separan de los clics comerciales.</p></section>
-<p>Las visitas cuentan vistas de página. Los clics indican intención. Las fechas incluyen ambos extremos y admiten hasta 31 días por consulta.</p>`;
+<p>Las visitas cuentan vistas de página. Los clics indican intención. Las fechas incluyen ambos extremos y admiten hasta 31 días por consulta.</p>`}
+<div id="server-search">${organicTable(f,search)}</div>
+${historyPanel(history)}`;
 }
 
 function organicTable(f:Filters,s?:SearchReport) {

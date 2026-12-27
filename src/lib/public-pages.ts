@@ -1,3 +1,4 @@
+import { legalLinks } from "./site";
 import { learningPaths } from "./learning";
 
 export const guideSlugs = [
@@ -30,6 +31,8 @@ export const pages = [
   ...guideSlugs.map(slug => "/" + slug),
   ...infoLinks.map(link => link.href)
 ];
+
+export const publicRoutes = [...pages, ...legalLinks.map(link => link.href)];
 
 export const engagement = {
   tool_started: "Herramientas iniciadas", tool_completed: "Resultados calculados",

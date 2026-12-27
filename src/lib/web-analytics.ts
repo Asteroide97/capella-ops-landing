@@ -1,5 +1,5 @@
-import { allowed, campaign, pages, isTestCampaign } from "./campaign";
-import type { WebClick } from "./public-pages";
+import { allowed, campaign, isTestCampaign } from "./campaign";
+import { publicRoutes, type WebClick } from "./public-pages";
 
 const id = "G-T2263SP0C7";
 const origin = "https://www.capellaops.com";
@@ -35,7 +35,7 @@ function context(path: string) {
 }
 
 export function pageView(path: string) {
-  if (!publicBrowser() || !pages.includes(path) || choice() !== "yes" || path === lastPage) return;
+  if (!publicBrowser() || !publicRoutes.includes(path) || choice() !== "yes" || path === lastPage) return;
   const source = campaign();
   const [mediumSource,medium,name] = source.split("/");
   const params = {
@@ -71,7 +71,7 @@ export function pageView(path: string) {
 }
 
 export function trackAnalytics(event: WebClick | "register_click" | "generate_lead",path:string) {
-  if (!initialized || !publicBrowser() || choice() !== "yes" || !pages.includes(path)) return;
+  if (!initialized || !publicBrowser() || choice() !== "yes" || !publicRoutes.includes(path)) return;
   command("event",event,{send_to:id,page_location:origin+path,page_title:document.title});
 }
 

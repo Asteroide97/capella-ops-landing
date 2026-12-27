@@ -20,8 +20,13 @@ const headers = {
   "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 };
 function html(body: string, status = 200, active = false) {
+  const privateHeaders: Record<string,string> = active && status === 200 ? {
+    "Content-Security-Policy": headers["Content-Security-Policy"] +
+      "; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://analyticsdata.googleapis.com https://www.googleapis.com; style-src-elem 'self' https://accounts.google.com/gsi/style",
+    "Cross-Origin-Opener-Policy": "same-origin-allow-popups"
+  } : {};
   return new NextResponse(documentHTML(body, active), {
-    status, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" }
+    status, headers: { ...headers, ...privateHeaders, "Content-Type": "text/html; charset=utf-8" }
   });
 }
 function redirect(token: string) {

@@ -1,6 +1,6 @@
 import { get, list } from "@vercel/blob";
 import { campaignKey, isTestCampaign } from "./campaign";
-import { pages as routes, isWebClick, engagement, type Engagement } from "./public-pages";
+import { pages as routes, publicRoutes, isWebClick, engagement, type Engagement } from "./public-pages";
 
 export { routes };
 const day = 86400000;
@@ -13,7 +13,7 @@ export function filters(params: URLSearchParams, now = Date.now()) {
   const page = params.get("pagina") || "";
   const qa = params.get("qa") === "1";
   if (!date(start) || !date(end) || start > end || end > iso(now) ||
-      Date.parse(end) - Date.parse(start) >= 31 * day || (page && !routes.includes(page))) return null;
+      Date.parse(end) - Date.parse(start) >= 31 * day || (page && !publicRoutes.includes(page))) return null;
   const days = [];
   for (let d = Date.parse(start); d <= Date.parse(end); d += day) days.push(iso(d));
   return { start, end, page, qa, days };
