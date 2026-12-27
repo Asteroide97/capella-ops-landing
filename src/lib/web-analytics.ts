@@ -51,6 +51,10 @@ export function pageView(path: string) {
     initialized = true;
     (window as AnalyticsWindow)["ga-disable-G-T2263SP0C7"] = false;
     command("consent","default",{ analytics_storage:"granted", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied" });
+    command("set",{
+      ...params, send_page_view:false, cookie_domain:"none", cookie_prefix:"capella",
+      cookie_flags:"SameSite=Lax;Secure", allow_google_signals:false, allow_ad_personalization_signals:false
+    });
     command("js",new Date());
     command("config",id,{
       ...params, send_page_view:false, cookie_domain:"none", cookie_prefix:"capella",
